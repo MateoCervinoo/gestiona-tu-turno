@@ -6,7 +6,7 @@ jobs:
   validar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Preparar entorno efímero
         run: |
           umask 077
@@ -23,7 +23,7 @@ jobs:
       - run: docker compose exec -T frontend npm test
       - run: docker compose exec -T frontend npm run build
       - run: curl --fail http://localhost:5173/api/v1/health/ | jq -e '.status == "ok"'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with: {node-version: '26.15.0'}
       - working-directory: frontend
         run: |

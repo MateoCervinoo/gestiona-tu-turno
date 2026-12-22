@@ -9,8 +9,10 @@ Estados: PENDIENTE, EN CURSO, BLOQUEADA, COMPLETADA. Solo marcar COMPLETADA con 
 | F0-04 | Compose, configuración local y documentación | COMPLETADA | Tres servicios healthy y portada conectada |
 | F0-05 | Tests, lint, build y CI | BLOQUEADA | Pytest y Vitest verdes. Pendientes Playwright y ejecución de CI |
 | F0-06 | Validar criterios de aceptación y preparar cierre de fase | BLOQUEADA | F0-05 |
+| F0-08 | Actualizar checkout y setup-node para Node 24 | COMPLETADA | Manifiestos node24 y comparación estructural del YAML con HEAD aprobados |
 | F1 | Identidad y organizaciones | PENDIENTE | Aprobación de fase 0 |
-| F2 | Configuración y torneos | PENDIENTE | F1 |
+| F2 | Configuración y torneos | PENDIENTE | F0-08 | Actualizar checkout y setup-node para Node 24 | COMPLETADA | Manifiestos node24 y comparación estructural del YAML con HEAD aprobados |
+| F1 |
 | F3 | Inscripciones y fiscalización | PENDIENTE | F2 |
 | F4 | Pagos | PENDIENTE | F3 |
 | F5 | Motor competitivo | PENDIENTE | F4 |
