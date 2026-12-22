@@ -58,3 +58,24 @@ Con la configuración local del apartado anterior, ejecutar `docker compose up -
 La sesión utiliza cookies HttpOnly y CSRF del mismo origen. Los formularios mantienen datos privados en memoria mientras están montados. El servidor indica qué organizaciones puede consultar cada cuenta en cada petición. El límite de intentos anónimos de cuenta usa la caché Django del proceso local. Para probarlo sin consumir el límite de la sesión manual, ejecutar el caso automatizado `test_recovery_rate_limit_and_expired_session`.
 
 Para repetir la verificación, ejecutar los comandos de Compose del apartado anterior, más `docker compose exec backend ruff check .`, `docker compose exec backend python manage.py check`, `docker compose exec frontend npm run lint`, `docker compose exec frontend npm run typecheck` y, desde frontend en el host con Chromium instalado, `npm run e2e`.
+
+## Validación local de la Fase 2
+
+Desde la raíz, con el archivo de entorno local preparado según las instrucciones anteriores:
+
+```sh
+docker compose up --build --wait
+docker compose exec -T backend python manage.py showmigrations accounts tournaments
+docker compose exec -T backend python manage.py makemigrations --check --dry-run
+docker compose exec -T backend python manage.py migrate --check
+docker compose exec -T backend pytest
+cd frontend
+npm run typecheck && npm run lint && npm test && npm run build && npm run e2e
+```
+
+1. En una sesión de administrador, abrir `/administracion` para las categorías y `/administracion/deporte` para crear las divisiones, el formato, las sedes y sus canchas. Agregar franjas semanales o excepciones por fecha y guardar el club. Los formatos se cargan con los parámetros decididos por el administrador.
+2. Con rol organizador y membresía activa, abrir `/organizaciones/torneos`. Crear un borrador con días futuros y zona del torneo. Ingresar el precio en centavos ARS y elegir por persona o por pareja. Seleccionar una ventana de cancha dentro del horario del club. El wizard indica la zona del navegador para el ingreso y la del torneo para la revisión.
+3. Agregar Libre de Tercera a Séptima y Femenino de Tercera a Quinta. Asignar cupos y un precio propio a una competencia. Guardar, modificar el precio base y verificar los ocho importes en la revisión. Publicar, abrir y cerrar desde el último paso. La administración excepcional pide motivo.
+4. En otra ventana sin sesión, abrir `/torneos`. Buscar por fecha, sede, división o categoría, alternar lista/calendario y consultar el detalle. Un borrador debe quedar fuera del explorador. Una edición del borrador de un torneo ya publicado solo cambia el detalle público al publicar la nueva revisión.
+
+El importe cero permite publicar una competencia gratuita. Una vez comenzada la primera ventana de cancha publicada, el backend bloquea ulteriores cambios de configuración y publicación.

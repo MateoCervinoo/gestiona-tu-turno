@@ -33,3 +33,23 @@ F1-01 a F1-05: implementados alta, perfil, sesión, recuperación, organizacione
 ## Cierre verificado de Fase 1
 
 Fase 1 completada localmente en feat/fase-1 sobre 4a79ddd. Seis migraciones aplicadas en PostgreSQL local. Ruff, Django check, check --deploy, makemigrations --check --dry-run y migrate --check aprobados. Pytest 18/18, Vitest 3/3, Playwright 2/2. ESLint, typecheck y build aprobados con dos advertencias conocidas de React Router. Se compararon las 19 rutas Django con OpenAPI y se resolvieron las referencias internas. No se ejecutó CI para estos cambios locales. El índice conserva el checkpoint documental que ya estaba staged al retomar. Verificar el diff completo contra HEAD antes del commit. Fase 2 pendiente de autorización.
+
+## Inicio autorizado de Fase 2
+
+Rama feat/fase-2, HEAD 130291a, árbol inicialmente limpio. F1 integrada por PR #4. F2-01 en curso. Repetir regresión antes de implementar RF05–08. Continuar según F2-02 a F2-06 en TASKS.md. P01 mantiene pendiente la composición mixta.
+
+F2-01 completada. Compose PostgreSQL 17.7: Ruff, Django check y deploy check, makemigrations y migrate --check verdes; pytest 18/18. Frontend ESLint, typecheck/build, Vitest 3/3 y Playwright 2/2 verdes. Persisten dos avisos conocidos de React Router. F2-02 en curso: preservar revisiones de categorías en el catálogo existente. P01 mixto consultado.
+
+F2-02 parcial: historial de categorías y géneros implementado en accounts/models.py, accounts/migrations/0006_catalog_revision.py y organizations/catalog.py. Prueba ampliada en tests/test_organizations.py. Ruff, makemigrations --check --dry-run y pytest 18/18 aprobados con PostgreSQL; migración aplicada en BD de pruebas. Siguiente: divisiones y formatos configurables; P01 mixta confirmada. TC04 completo y TC05 pendientes.
+
+F2-03 parcial (backend): clubes, canchas identificadas por club, horarios semanales y excepciones por fecha. Carga transaccional y escritura exclusiva de admin. tournaments/0001 aplicada en PostgreSQL de pruebas. Ruff y pytest 19/19. Pendientes selección de ventanas de torneo, pantallas y contrato. F2-02 continúa con divisiones y formatos.
+
+F2-02 verificación backend completa: divisiones y formatos con revisiones inmutables, validación de parámetros, permisos admin, conflicto ante revisión obsoleta. Sin seeds deportivos adicionales. Ruff y pytest 20/20 en PostgreSQL; tournaments/0002 aplicada en BD de pruebas. Continúa F2-03: seleccionar ventanas de cancha para torneo y verificar límites de apertura.
+
+F2-03/04/05: RF06–08 verificados en backend, incluidos TC05, reintento de publicación, límites de apertura y aislamiento. tests/test_tournaments.py, módulo tournaments y config/urls.py. Ruff, Django check, makemigrations --check y pytest 21/21 en PostgreSQL. Avanzar con F2-06 React, OpenAPI, comprobaciones finales.
+
+F2-06 en validación final. Contrato de 34 rutas, filtros del explorador sobre todas las revisiones públicas, wizard React de cinco pasos y administración deportiva. Backend con 22 pruebas en la ejecución previa; frontend Vitest 5/5 y Playwright 3/3 previos. Repetir incluyendo wizard con DTO simulados, cambios de plazos y cierre automático. RN09: gratuidad consultada al usuario antes de fijar la guarda de publicación.
+
+## Cierre de Fase 2
+
+Fase 2 completada localmente en feat/fase-2 sobre 130291a. F2-01 a F2-06 verificadas. RF05–08, RN02/03/08, parámetros de RN05 y gratuidad RN09; TC04 (catálogos y snapshots) y TC05. PostgreSQL 17.7: pytest 22/22, incluido reintento concurrente; Ruff, Django check, check --deploy, makemigrations --check --dry-run y migrate --check aprobados. Seis migraciones aplicadas en desarrollo. ESLint, typecheck, build y Vitest 5/5 aprobados; Playwright 4/4, incluido wizard con DTO simulados. OpenAPI 34/34 rutas, referencias resueltas. Sin cambios de dependencias. Inventario de 39 archivos y comandos Git en docs/devlog/2026-12-22-02.md. Cambios locales sin staging. Siguiente acción: revisión manual y commit por el usuario. Fase 3 pendiente de autorización.

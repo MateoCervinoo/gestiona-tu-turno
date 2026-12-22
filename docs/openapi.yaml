@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: PádelID
-  version: 0.2.0
+  version: 0.3.0
 paths:
   /health/:
     get:
@@ -713,6 +713,791 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/v1/admin/clubs:
+    get:
+      summary: Listar clubs
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear clubs
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Club'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                map_url:
+                  type: string
+                  format: uri
+                timezone:
+                  type: string
+                active:
+                  type: boolean
+                openings:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/ClubOpening'
+              required:
+              - name
+              - map_url
+              - timezone
+  /api/v1/admin/clubs/{id}:
+    post:
+      summary: Actualizar clubs
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Club'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                map_url:
+                  type: string
+                  format: uri
+                timezone:
+                  type: string
+                active:
+                  type: boolean
+                openings:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/ClubOpening'
+  /api/v1/admin/sport-rules:
+    get:
+      summary: Listar sport-rules
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SportRuleRevision'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear sport-rules
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SportRuleRevision'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                kind:
+                  type: string
+                  enum:
+                  - division
+                  - format
+                label:
+                  type: string
+                active:
+                  type: boolean
+                parameters:
+                  oneOf:
+                  - $ref: '#/components/schemas/DivisionParameters'
+                  - $ref: '#/components/schemas/MatchFormatParameters'
+              required:
+              - kind
+              - label
+              - parameters
+  /api/v1/admin/sport-rules/{id}:
+    post:
+      summary: Actualizar sport-rules
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SportRuleRevision'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                kind:
+                  type: string
+                  enum:
+                  - division
+                  - format
+                label:
+                  type: string
+                active:
+                  type: boolean
+                parameters:
+                  oneOf:
+                  - $ref: '#/components/schemas/DivisionParameters'
+                  - $ref: '#/components/schemas/MatchFormatParameters'
+                expected_version:
+                  type: integer
+              required:
+              - expected_version
+              - label
+              - parameters
+  /api/v1/admin/clubs/{club_id}/courts/{id}:
+    post:
+      summary: Guardar cancha
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Court'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: club_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                active:
+                  type: boolean
+  /api/v1/admin/clubs/{club_id}/courts:
+    post:
+      summary: Guardar cancha
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Court'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: club_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                active:
+                  type: boolean
+              required:
+              - name
+  /api/v1/org/tournaments/options:
+    get:
+      summary: Opciones de configuración por alcance
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentOptions'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/org/tournaments:
+    get:
+      summary: Torneos administrables
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    version:
+                      type: integer
+                    state:
+                      type: string
+                      enum:
+                      - DRAFT
+                      - PUBLISHED
+                      - REGISTRATION_OPEN
+                      - REGISTRATION_CLOSED
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear borrador institucional
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentCommandResult'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                timezone:
+                  type: string
+                dates:
+                  type: array
+                  items:
+                    type: string
+                    format: date
+                price_minor:
+                  type: integer
+                  minimum: 0
+                currency:
+                  type: string
+                  enum:
+                  - ARS
+                invitation_hours:
+                  type: integer
+                  minimum: 1
+                  default: 48
+                payment_hours:
+                  type: integer
+                  minimum: 1
+                  default: 24
+                unit:
+                  type: string
+                  enum:
+                  - pair
+                  - player
+                policy:
+                  type: string
+                closes_at:
+                  type: string
+                  format: date-time
+                  nullable: true
+                organization:
+                  type: integer
+                reason:
+                  type: string
+              required:
+              - organization
+              - name
+              - timezone
+              - dates
+              - price_minor
+              - currency
+              - unit
+              - policy
+  /api/v1/org/tournaments/{id}:
+    get:
+      summary: Consultar configuración de trabajo
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizerTournament'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /api/v1/org/tournaments/{id}/configure:
+    post:
+      summary: Guardar configuración
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentCommandResult'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expected_version:
+                  type: integer
+                reason:
+                  type: string
+                general:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    timezone:
+                      type: string
+                    dates:
+                      type: array
+                      items:
+                        type: string
+                        format: date
+                    price_minor:
+                      type: integer
+                      minimum: 0
+                    currency:
+                      type: string
+                      enum:
+                      - ARS
+                    invitation_hours:
+                      type: integer
+                      minimum: 1
+                      default: 48
+                    payment_hours:
+                      type: integer
+                      minimum: 1
+                      default: 24
+                    unit:
+                      type: string
+                      enum:
+                      - pair
+                      - player
+                    policy:
+                      type: string
+                    closes_at:
+                      type: string
+                      format: date-time
+                      nullable: true
+                windows:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CourtWindow'
+                competitions:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CompetitionSelection'
+              required:
+              - expected_version
+  /api/v1/org/tournaments/{id}/publish:
+    post:
+      summary: Publicar revisión idempotente
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentCommandResult'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expected_version:
+                  type: integer
+                reason:
+                  type: string
+                key:
+                  type: string
+                  format: uuid
+              required:
+              - expected_version
+              - key
+  /api/v1/org/tournaments/{id}/open:
+    post:
+      summary: Abrir inscripción
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentCommandResult'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expected_version:
+                  type: integer
+                reason:
+                  type: string
+              required:
+              - expected_version
+  /api/v1/org/tournaments/{id}/close:
+    post:
+      summary: Cerrar inscripción
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentCommandResult'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expected_version:
+                  type: integer
+                reason:
+                  type: string
+              required:
+              - expected_version
+  /api/v1/tournaments:
+    get:
+      summary: Buscar torneos publicados
+      security: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PublicTournament'
+                  filters:
+                    type: object
+                    properties:
+                      club:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/LabeledResource'
+                      category:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/LabeledResource'
+                      division:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/LabeledResource'
+                required:
+                - count
+                - results
+                - filters
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: club
+        in: query
+        schema:
+          type: integer
+      - name: division
+        in: query
+        schema:
+          type: integer
+      - name: category
+        in: query
+        schema:
+          type: integer
+      - name: date
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: page
+        in: query
+        schema:
+          type: integer
+  /api/v1/tournaments/{id}:
+    get:
+      summary: Consultar la última revisión publicada
+      security: []
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicTournament'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
 components:
   schemas:
     Error:
@@ -1070,6 +1855,374 @@ components:
       - name
       - description
       - logo_url
+    NamedResource:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+      - id
+      - name
+    LabeledResource:
+      type: object
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+      required:
+      - id
+      - label
+    ClubOpening:
+      type: object
+      properties:
+        weekday:
+          type: integer
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        start:
+          type: string
+          nullable: true
+        end:
+          type: string
+          nullable: true
+    Court:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        active:
+          type: boolean
+    Club:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        map_url:
+          type: string
+          format: uri
+        timezone:
+          type: string
+        active:
+          type: boolean
+        openings:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClubOpening'
+        courts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Court'
+    DivisionParameters:
+      type: object
+      properties:
+        composition:
+          type: string
+          enum:
+          - libre
+          - femenino
+          - mixta
+        minimum_age:
+          type: integer
+          nullable: true
+        maximum_age:
+          type: integer
+          nullable: true
+      required:
+      - composition
+    MatchFormatParameters:
+      type: object
+      properties:
+        sets_to_win:
+          type: integer
+        games_per_set:
+          type: integer
+        tiebreak_points:
+          type: integer
+          nullable: true
+        deciding_supertiebreak_points:
+          type: integer
+          nullable: true
+      required:
+      - sets_to_win
+      - games_per_set
+      - tiebreak_points
+      - deciding_supertiebreak_points
+    SportRuleRevision:
+      type: object
+      properties:
+        id:
+          type: integer
+        rule:
+          type: integer
+        kind:
+          type: string
+          enum:
+          - division
+          - format
+        label:
+          type: string
+        active:
+          type: boolean
+        parameters:
+          oneOf:
+          - $ref: '#/components/schemas/DivisionParameters'
+          - $ref: '#/components/schemas/MatchFormatParameters'
+    CourtWindow:
+      type: object
+      properties:
+        court:
+          type: integer
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
+      required:
+      - court
+      - start
+      - end
+    PublishedCourtWindow:
+      type: object
+      properties:
+        court:
+          type: integer
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
+        club:
+          type: integer
+        club_name:
+          type: string
+        map_url:
+          type: string
+          format: uri
+        court_name:
+          type: string
+    CompetitionSelection:
+      type: object
+      properties:
+        division:
+          type: integer
+        category:
+          type: integer
+        format:
+          type: integer
+        capacity:
+          type: integer
+          minimum: 1
+        price_override:
+          type: integer
+          nullable: true
+          minimum: 0
+      required:
+      - division
+      - category
+      - format
+      - capacity
+    CompetitionSnapshot:
+      type: object
+      properties:
+        division:
+          $ref: '#/components/schemas/SportRuleRevision'
+        category:
+          $ref: '#/components/schemas/LabeledResource'
+        format:
+          $ref: '#/components/schemas/SportRuleRevision'
+        capacity:
+          type: integer
+          minimum: 1
+        price_override:
+          type: integer
+          nullable: true
+          minimum: 0
+        id:
+          type: integer
+        effective_price:
+          type: integer
+    PublicTournament:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        timezone:
+          type: string
+        dates:
+          type: array
+          items:
+            type: string
+            format: date
+        price_minor:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          enum:
+          - ARS
+        invitation_hours:
+          type: integer
+          minimum: 1
+          default: 48
+        payment_hours:
+          type: integer
+          minimum: 1
+          default: 24
+        unit:
+          type: string
+          enum:
+          - pair
+          - player
+        policy:
+          type: string
+        closes_at:
+          type: string
+          format: date-time
+          nullable: true
+        organization:
+          $ref: '#/components/schemas/NamedResource'
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - PUBLISHED
+          - REGISTRATION_OPEN
+          - REGISTRATION_CLOSED
+        windows:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublishedCourtWindow'
+        competitions:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompetitionSnapshot'
+      required:
+      - id
+      - name
+      - timezone
+      - dates
+      - price_minor
+      - currency
+      - invitation_hours
+      - payment_hours
+      - unit
+      - policy
+      - closes_at
+      - organization
+      - state
+      - windows
+      - competitions
+    OrganizerTournament:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        timezone:
+          type: string
+        dates:
+          type: array
+          items:
+            type: string
+            format: date
+        price_minor:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          enum:
+          - ARS
+        invitation_hours:
+          type: integer
+          minimum: 1
+          default: 48
+        payment_hours:
+          type: integer
+          minimum: 1
+          default: 24
+        unit:
+          type: string
+          enum:
+          - pair
+          - player
+        policy:
+          type: string
+        closes_at:
+          type: string
+          format: date-time
+          nullable: true
+        organization:
+          $ref: '#/components/schemas/NamedResource'
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - PUBLISHED
+          - REGISTRATION_OPEN
+          - REGISTRATION_CLOSED
+        windows:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublishedCourtWindow'
+        competitions:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompetitionSnapshot'
+        version:
+          type: integer
+    TournamentOptions:
+      type: object
+      properties:
+        admin:
+          type: boolean
+        organizations:
+          type: array
+          items:
+            $ref: '#/components/schemas/NamedResource'
+        clubs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Club'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/LabeledResource'
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/SportRuleRevision'
+    TournamentCommandResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        version:
+          type: integer
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - PUBLISHED
+          - REGISTRATION_OPEN
+          - REGISTRATION_CLOSED
+      required:
+      - id
+      - version
   securitySchemes:
     session:
       type: apiKey

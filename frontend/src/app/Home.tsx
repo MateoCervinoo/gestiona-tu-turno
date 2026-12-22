@@ -18,7 +18,7 @@ export function Home() {
   return (
     <main>
       <header>{import.meta.env.VITE_BRAND || "PádelID"}</header>
-      <nav><a href="/cuenta/login">Ingresar</a></nav>
+      <nav><a href="/torneos">Explorar torneos</a> · <a href="/cuenta/login">Ingresar</a></nav>
       <section>
         <h1>Estado del servicio</h1>
         <p role="status">{state}</p>

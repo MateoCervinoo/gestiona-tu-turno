@@ -123,3 +123,11 @@ Cada fila conserva el sentido de la respuesta, incluidas las aclaraciones poster
 Géneros iniciales Masculino y Femenino. Categorías desde Octava hasta Primera. Administración central puede crear, modificar y eliminar valores, conservando referencias históricas según RN03. Solo el administrador del sistema puede corregir género o nacimiento. Evidencia para la corrección consultada. Regla de composición mixta pendiente para su fase.
 
 Para correcciones de género o nacimiento alcanza registrar actor identificado por su cuenta, fecha y motivo. Autogestión del jugador propuesta para versiones futuras.
+
+P01 · Fase 2, 22/12/2026. El usuario confirma que la división mixta exige una persona con género Masculino y otra con género Femenino, sin excepción.
+
+RF08 · Fase 2. Se aprueba separar publicación de apertura manual. Cierre manual o por fecha, sin reapertura en esta fase.
+
+RN08/09 · Fase 2. El usuario confirma la publicación de competencias gratuitas con importe cero explícito, tanto en el precio base como en el precio propio. Un override vacío hereda el importe general. Los importes se expresan en centavos ARS.
+
+RN03 · Fase 2. El usuario confirma como instante de inicio la primera ventana de cancha publicada del torneo. A partir de ese instante el servidor bloquea la configuración y las nuevas publicaciones.

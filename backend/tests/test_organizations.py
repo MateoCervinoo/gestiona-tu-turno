@@ -51,11 +51,16 @@ def test_sensitive_correction_and_catalog():
     assert api.post(path, update).status_code == 204
     trace = IdentityCorrection.objects.get()
     assert trace.actor == user and trace.created_at and trace.reason == update["reason"]
-    value = api.post("/api/v1/admin/identity-values", {"kind": "category", "label": "Test", "position": 11})
+    value = api.post("/api/v1/admin/identity-values", {"kind": "category", "label": "Test", "position": 11}, format="json")
     assert value.status_code == 201
     item = f"/api/v1/admin/identity-values/{value.json()['id']}"
     assert api.patch(item, {"label": "Test 2"}, format="json").status_code == 200
     assert api.delete(item).status_code == 204
+    revisions = CatalogValue.objects.get(pk=value.json()["id"]).revisions.order_by("id")
+    assert list(revisions.values_list("label", "active")) == [
+        ("Test", True), ("Test 2", True), ("Test 2", False)
+    ]
+    assert gender.revisions.filter(label="Masculino", actor=None).exists()
     assert value.json()["id"] not in [v["id"] for v in api.get("/api/v1/accounts/options").json()]
 
 
