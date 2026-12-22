@@ -3,6 +3,7 @@ from uuid import uuid4
 from django.db import DatabaseError, connection
 from django.http import JsonResponse
 from rest_framework.decorators import api_view, permission_classes
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny
 from rest_framework.views import exception_handler
 
@@ -23,6 +24,8 @@ def handle_exception(exc, context):
     response = exception_handler(exc, context)
     if response is None:
         return None
+    if isinstance(exc, ValidationError) and isinstance(response.data, list):
+        return error(400, "validation_error", "Revisá los datos del formulario.", {"non_field_errors": response.data})
     if response.status_code == 400 and isinstance(response.data, dict):
         return error(400, "validation_error", "Revisá los datos del formulario.", response.data)
     messages = {

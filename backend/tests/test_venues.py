@@ -23,6 +23,16 @@ def test_club_windows_and_courts():
     assert api.post(club + "/courts", {"name": "A"}, format="json").status_code == 201
     assert api.post(club + "/courts", {"name": "A"}, format="json").status_code == 400
     response = api.post(club, {"openings": [{"date": "2030-01-01"}]}, format="json")
+    assert response.json()["timezone"] == "UTC"
+    weekly = [{"weekday": d, "start": "14:00", "end": "23:00"} for d in (0, 2, 4)]
+    default_club = {"name": "Otra sede", "map_url": data["map_url"], "openings": weekly}
+    created = api.post(url, default_club, format="json")
+    assert created.status_code == 201
+    assert created.json()["timezone"] == "America/Argentina/Cordoba"
+    weekly[1]["end"] = "10:00"
+    invalid = api.post(url, default_club, format="json")
+    assert invalid.status_code == 400
+    assert "posterior" in invalid.json()["field_errors"]["openings"][1]["end"][0]
     assert response.json()["openings"] == [{"date": "2030-01-01", "weekday": None, "start": None, "end": None}]
 
 

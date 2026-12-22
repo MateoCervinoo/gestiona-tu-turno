@@ -19,7 +19,7 @@ class DivisionParameters(serializers.Serializer):
     def validate(self, attrs):
         low, high = attrs["minimum_age"], attrs["maximum_age"]
         if low is not None and high is not None and low > high:
-            raise serializers.ValidationError("La edad mínima supera la máxima.")
+            raise serializers.ValidationError({"maximum_age": "Debe ser igual o mayor que la edad mínima."})
         return attrs
 
 
@@ -55,7 +55,7 @@ class Rules(APIView):
         if pk is not None:
             rule = get_object_or_404(SportRule.objects.select_for_update(), pk=pk)
             if request.data.get("expected_version") != rule.revisions.latest("pk").pk:
-                return error(409, "stale_version", "Recargá la versión actual.")
+                return error(409, "stale_version", "Otra persona guardó una versión más reciente. Recargá la página y revisá los cambios antes de guardar.")
         else:
             kind = serializers.ChoiceField(choices=["division", "format"]).run_validation(request.data.get("kind"))
             rule = SportRule.objects.create(kind=kind)

@@ -770,6 +770,7 @@ paths:
                   format: uri
                 timezone:
                   type: string
+                  default: America/Argentina/Cordoba
                 active:
                   type: boolean
                 openings:
@@ -779,7 +780,6 @@ paths:
               required:
               - name
               - map_url
-              - timezone
   /api/v1/admin/clubs/{id}:
     post:
       summary: Actualizar clubs

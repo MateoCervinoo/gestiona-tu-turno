@@ -1,3 +1,5 @@
+import { responseMessage } from "./apiErrors";
+
 export interface Session {
   email: string | null;
   csrf: string;
@@ -13,29 +15,37 @@ export async function apiRequest<T>(
     signal?: AbortSignal;
   } = {},
 ): Promise<T> {
-  const response = await fetch(`/api/v1/${endpoint}`, {
-    method: options.method ?? "GET",
-    credentials: "same-origin",
-    cache: "no-store",
-    signal: options.signal,
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRFToken": options.csrf ?? "",
-    },
-    body: options.body && JSON.stringify(options.body),
-  });
-  if (response.status === 204) return undefined as T;
-  const data = await response.json();
-  if (!response.ok) {
-    const details = Object.values(data.field_errors ?? {})
-      .flat()
-      .join(" ");
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1/${endpoint}`, {
+      method: options.method ?? "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: options.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": options.csrf ?? "",
+      },
+      body: options.body && JSON.stringify(options.body),
+    });
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
     throw new Error(
-      [data.message || "No se pudo completar la solicitud.", details]
-        .filter(Boolean)
-        .join(" "),
+      "No se pudo conectar con el servicio. Comprobá tu conexión y volvé a intentar.",
     );
   }
+  if (response.status === 204) return undefined as T;
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
+    if (response.ok)
+      throw new Error(
+        "El servicio envió una respuesta ilegible. Recargá la página.",
+      );
+  }
+  if (!response.ok) throw new Error(responseMessage(response.status, data));
   return data as T;
 }
 
