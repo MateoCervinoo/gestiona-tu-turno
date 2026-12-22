@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info: {title: PádelID, version: 0.1.0}
+paths:
+  /health/:
+    get: &health
+      summary: Disponibilidad del servicio y su conexión a PostgreSQL
+      responses:
+        '200':
+          description: Servicio disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties: {status: {type: string, enum: [ok]}}
+        '503':
+          description: Servicio temporalmente indisponible
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, message, field_errors, correlation_id]
+                properties:
+                  code: {type: string, enum: [unavailable]}
+                  message: {type: string}
+                  field_errors: {type: object}
+                  correlation_id: {type: string, format: uuid}
+  /api/v1/health/:
+    get: *health

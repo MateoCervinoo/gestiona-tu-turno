@@ -1,0 +1,12 @@
+Django==5.2.9
+djangorestframework==3.16.1
+asgiref==3.11.0
+sqlparse==0.5.4
+psycopg2-binary==2.9.12
+pytest==9.0.2
+pytest-django==4.11.1
+iniconfig==2.3.0
+packaging==25.0
+pluggy==1.6.0
+Pygments==2.19.2
+ruff==0.17.2

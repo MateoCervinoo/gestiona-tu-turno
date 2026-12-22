@@ -1,0 +1,32 @@
+name: Fase 0
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar entorno efímero
+        run: |
+          umask 077
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)" > .env
+          echo "DJANGO_SECRET_KEY=$(openssl rand -hex 48)" >> .env
+      - run: docker compose up --build --wait
+      - run: docker compose exec -T backend ruff check .
+      - run: docker compose exec -T backend python manage.py check
+      - run: docker compose exec -T backend python manage.py check --deploy --settings=config.settings.prod --fail-level WARNING
+      - run: docker compose exec -T backend python manage.py makemigrations --check --dry-run
+      - run: docker compose exec -T backend python manage.py migrate --check
+      - run: docker compose exec -T backend pytest
+      - run: docker compose exec -T frontend npm run lint
+      - run: docker compose exec -T frontend npm test
+      - run: docker compose exec -T frontend npm run build
+      - run: curl --fail http://localhost:5173/api/v1/health/ | jq -e '.status == "ok"'
+      - uses: actions/setup-node@v4
+        with: {node-version: '26.15.0'}
+      - working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run e2e

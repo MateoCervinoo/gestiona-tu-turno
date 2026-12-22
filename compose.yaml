@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:17.7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-padelid}
+      POSTGRES_DB: ${POSTGRES_DB:-padelid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Completar .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  backend:
+    build: ./backend
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Completar .env}
+      POSTGRES_USER: ${POSTGRES_USER:-padelid}
+      POSTGRES_DB: ${POSTGRES_DB:-padelid}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Completar .env}
+    depends_on:
+      db: {condition: service_healthy}
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend: {condition: service_healthy}
+    environment:
+      API_ORIGIN: http://backend:8000
+      VITE_BRAND: ${VITE_BRAND:-PádelID}
+    ports: ["127.0.0.1:5173:5173"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:5173/api/v1/health/').then(async r=>process.exit(r.ok && (await r.json()).status==='ok'?0:1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+volumes:
+  pgdata:

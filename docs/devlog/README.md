@@ -1,0 +1,2 @@
+# Bitácora de desarrollo
+Crear un archivo por sesión (`AAAA-MM-DD-NN.md`), al iniciar la sesión, y agregar entradas por tarea/checkpoint. No sobrescribir entradas anteriores. Registrar fecha, objetivo, fase/ID, rama/commit, archivos, decisiones/ADR, comandos y resultados reales, fallos, cambios sin commit y siguiente acción. No incluir secretos, datos personales ni volcados completos de logs. Si una sesión se interrumpe, la siguiente agrega una entrada de recuperación con lo comprobado mediante Git y pruebas.

@@ -1,0 +1,119 @@
+# Registro de decisiones
+
+> Versión 1.1 · 21/12/2026
+
+## Trazabilidad de las tres rondas
+Cada fila conserva el sentido de la respuesta, incluidas las aclaraciones posteriores.
+| Pregunta | Decisión | Estado |
+|---|---|---|
+|1|MVP inscripciones, fiscalización, resultados, grupos, cuadro y horarios|CONFIRMADO|
+|2|Organizadores independientes|CONFIRMADO|
+|3|Múltiples roles, adicionales autorizados exclusivamente por admin; identidad institucional separada (15)|CONFIRMADO por comentario|
+|4|Invitación de compañero por correo o WhatsApp|CONFIRMADO|
+|5|Confirmación de ambos|CONFIRMADO|
+|6|Catálogo de categorías y orden administrado centralmente|CONFIRMADO|
+|7|Divisiones configurables por admin; libre cualquier género, femenino solo femenino, mixto uno de cada género según regla definida; edad admite excepción|CONFIRMADO; representación exacta de género pendiente|
+|8|Fiscal interviene por derivación del organizador, excepto conflicto propio obligatorio (63)|CONFIRMADO|
+|9|Transferencia manual con comprobante|CONFIRMADO|
+|10|Grupos + eliminación o eliminación directa|CONFIRMADO|
+|11|Propuesta automática editable|CONFIRMADO|
+|12|Resultados por sets en vivo|CONFIRMADO|
+|13|Ranking y reputación después del MVP|CONFIRMADO|
+|14|Hasta 500 jugadores inicialmente|CONFIRMADO|
+|15|Cuenta personal vinculada a organización con correo propio|CONFIRMADO|
+|16|Colaboradores autorizados por admin|CONFIRMADO|
+|17|Fiscal asignado por admin a organización o torneo|CONFIRMADO|
+|18|Organizador puede gestionar su inscripción; fiscalización independiente obligatoria (63)|CONFIRMADO|
+|19|Torneo contiene divisiones con categorías y configuración propia|CONFIRMADO|
+|20|Precio base de torneo, modificable por competencia; cupo por competencia|CONFIRMADO|
+|21|Varias sedes posibles|CONFIRMADO|
+|22|Días múltiples, no necesariamente consecutivos|CONFIRMADO|
+|23|Cierre por fecha o manual|CONFIRMADO|
+|24|Cambios relevantes requieren reconfirmación; bloqueados después de iniciar|CONFIRMADO|
+|25|Categoría declarada y validada opcionales; validada privada incluso para propio jugador en interfaz ordinaria|CONFIRMADO|
+|26|Pareja de diferentes niveles puede solicitar cualquier categoría, revisión cuando corresponda|CONFIRMADO|
+|27|Múltiples competencias excepcionalmente|CONFIRMADO|
+|28|Excepción de edad autorizada por organizador|CONFIRMADO|
+|29|Incumplimiento de género bloquea, sin excepción|CONFIRMADO|
+|30|Invitación configurable, 48h por defecto; vencimiento cancela y avisa a ambos|CONFIRMADO|
+|31|Reserva temporal desde aprobación deportiva|CONFIRMADO|
+|32|Lista de espera por orden|CONFIRMADO|
+|33|Cambio de compañero previo al inicio; durante competencia solo por lesión, gestionado por organizador|CONFIRMADO|
+|34|Resolución de inscripción independiente de categoría global|CONFIRMADO|
+|35|Rechazo puede proponer otra competencia|CONFIRMADO|
+|36|Solicitud de información o validación provisional|CONFIRMADO; efecto exacto pendiente|
+|37|Revisión ante admin|CONFIRMADO|
+|38|Precio individual o por pareja|CONFIRMADO|
+|39|Pagos parciales múltiples|CONFIRMADO|
+|40|Plazo configurable, 24h por defecto|CONFIRMADO|
+|41|Comprobante rechazado permite reintento dentro del plazo|CONFIRMADO|
+|42|Devolución según política del organizador|CONFIRMADO|
+|43|Pago tardío se revisa manualmente sin recuperar cupo automáticamente|CONFIRMADO|
+|44|Grupos de 3 o 4 y clasificados configurables|CONFIRMADO|
+|45|Sorteo, cabezas de serie, edición previa a publicación|CONFIRMADO|
+|46|Victorias, directo cuando corresponda, diferencia sets, games, desempate final|CONFIRMADO|
+|47|Formatos predefinidos por fase, super tie-break|CONFIRMADO|
+|48|Preferencias individuales de horarios|CONFIRMADO|
+|49|Estados especiales de WO, abandono, suspensión|CONFIRMADO; efecto deportivo pendiente|
+|50|Corrección auditada; admin si afecta partidos posteriores disputados|CONFIRMADO|
+|51|Correo y contraseña elegida con enlace de activación|CONFIRMADO|
+|52|Nombre, apellido, email, teléfono, género, fecha nacimiento; foto/categoría posteriores|CONFIRMADO|
+|53|Verificación de correo|CONFIRMADO|
+|54|Fusión de duplicados por admin con historial|CONFIRMADO|
+|55|Solo mayores de 18 en MVP|CONFIRMADO|
+|56|Misma seguridad base para todos, sin MFA obligatorio|CONFIRMADO; riesgo registrado|
+|57|Perfiles/historial para registrados; resultados públicos|CONFIRMADO|
+|58|Categoría declarada visible a quienes acceden al perfil|CONFIRMADO|
+|59|Acceso privado de organización limitado a inscripción/solicitud vinculada|CONFIRMADO|
+|60|Notas privadas con etiquetas, texto, autor, fecha, motivo|CONFIRMADO|
+|61|Corrección de notas versionada|CONFIRMADO|
+|62|Fiscal autorizado cambia categoría global; admin revisa|CONFIRMADO|
+|63|Organizador jugador en propio torneo: fiscal independiente obligatorio|CONFIRMADO|
+|64|Desactivación/anonimización según base legítima, conservar historial cuando proceda|CONFIRMADO; política legal pendiente|
+|65|Inscripción asistida con confirmación de ambos|CONFIRMADO|
+|66|Múltiple participación requiere autorización y compatibilidad horaria|CONFIRMADO|
+|67|Edad deportiva calculada al inicio de competencia|CONFIRMADO|
+|68|Disponibilidad, preferencia, imposibilidad, sede preferida, organizador puede cargar; módulo independiente|CONFIRMADO|
+|69|Edición del jugador antes de presentar; después solicitud y gestión organizador|PROPUESTA a partir del comentario, no cerrada|
+|70|Sustitución por lesión en cualquier fase bajo condiciones|CONFIRMADO; condiciones pendientes|
+|71|Historial según jugador que realmente disputó cada partido|CONFIRMADO|
+|72|Espera orden solicitud original entre elegibles|CONFIRMADO|
+|73|Admin gestiona formatos, organizador elige por fase|CONFIRMADO|
+|74|Grupos equilibrados de 3/4|CONFIRMADO|
+|75|Byes para llaves incompletas|CONFIRMADO; criterio pendiente|
+|76|Directo solo empate de dos; múltiple usa otros criterios|CONFIRMADO|
+|77|Desempate final manual documentado|CONFIRMADO|
+|78|Sets finalizados en vivo, resultado completo al final|CONFIRMADO|
+|79|Resultado oficial del organizador sin confirmación de jugadores|CONFIRMADO|
+|80|Organizador decide cómo continuar suspensión, con motivo|CONFIRMADO|
+|81|Algoritmo entrega propuesta parcial, organizador completa; no publicar inválido|CONFIRMADO por comentario|
+|82|Explorador público, cuenta para inscribir|CONFIRMADO|
+|83|Notificación in-app, email automático, WhatsApp manual preparado|CONFIRMADO|
+|84|Avisar publicación y cambios de horarios|CONFIRMADO|
+|85|Identidad institucional pública seleccionada|CONFIRMADO|
+|86|Diseño completamente nuevo|CONFIRMADO|
+|87|Nombre definitivo|PENDIENTE|
+|88|Desarrollo principalmente usuario con Codex|CONFIRMADO|
+|89|Stack confirmado posteriormente: React + TypeScript + Vite + Django REST Framework (Python) + PostgreSQL|CONFIRMADO|
+|90|USD 15–50, preferencia 15–20|CONFIRMADO|
+|91|Local y producción; pruebas locales|CONFIRMADO|
+|92|RPO objetivo 1h en torneo activo sujeto a presupuesto|CONFIRMADO como objetivo, no garantía|
+|93|GitHub privado personal|CONFIRMADO|
+|94|Transferencias directamente a organización|CONFIRMADO|
+|95|Tarifa por torneo inicial, considerar por cantidad de inscriptos|CONFIRMADO como hipótesis inicial, política final pendiente|
+
+## Pendientes bloqueantes por módulo (no bloquean fundaciones)
+- P01 Identidad: categorías iniciales exactas (1–7 vs 1–8), valores de género y regla mixta explícita; quién puede editar datos sensibles y qué evidencia pide admin. No imponer valores no aprobados fuera de seeds de desarrollo.
+- P02 Inscripciones: confirmar corte de edición (69); efecto de validación provisional; criterios de derivación deportiva, visibilidad de notas de otras organizaciones y alcance fiscal tras cierre; si ausencia de categoría declarada obliga a revisión. No autoasignar categoría.
+- P03 Cupos/pagos: caducidad en cierre de inscripciones, comprobante enviado a tiempo pero aún sin validar, pagos parciales al vencer, plazo de reconfirmación y reservas durante cambios. Propuesta: retener reserva hasta revisión con límite explícito; nunca liberar dinero ni confirmar automáticamente fuera de reglas acordadas.
+- P04 Formatos: catálogo exacto de puntuación, tie-break y super tie-break; contabilización WO/abandono, desempate tras exclusión, grupos imposibles (1,2,5 parejas), cantidad mínima, criterios de cabezas de serie y byes, cruce evitando revancha. Bloquea motor oficial.
+- P05 Sustitución: límite de reemplazos, elegibilidad del sustituto, impedir jugador ya eliminado, lesión en partido iniciado, efectos sobre clasificación y fiscalización, consentimientos. Bloquea sustitución durante juego.
+- P06 Programación: duración por fase, descanso mínimo, buffers, tiempo de traslado entre sedes, restricciones duras vs preferencias, horarios de cruces aún no definidos. Bloquea publicación automática real hasta parametrizar.
+- P07 Legal/operación: privacidad y retención, derecho de acceso/rectificación, términos, responsable de datos, tratamiento de comprobantes, reclamos; política de cancelación y reembolso por torneo. Revisar con profesional argentino antes de piloto.
+- P08 Técnica: elegir proveedores y topología de despliegue; fijar versiones compatibles, capacidad real, RTO, frecuencia de copias de archivos, umbrales de monitoreo; comprobar RPO en restauración real. MFA recomendado especialmente para administradores, no obligatorio según respuesta.
+- P09 Marca: nombre, dominio, identidad visual, verificación de marcas. P10 Comercial: monto, unidad facturable (persona única vs inscripción vs pareja), fecha de corte, bajas/devoluciones, impuestos y facturación. No implementar cobro de servicio en MVP.
+
+## Decisión posterior a las tres rondas — 21/12/2026
+- D96 CONFIRMADO: React + TypeScript + Vite en frontend; Python + Django REST Framework en backend; PostgreSQL. Sustituye el stack candidato de v1.0. No modifica las 95 respuestas ni sus aclaraciones.
+- PROPUESTA técnica: monorepo, React Router, TanStack Query, Tailwind, sesiones Django y CSRF de mismo origen, OpenAPI, Docker Compose, CI; OR-Tools candidato para fase 6. Render candidato, no contratado. Librerías concretas y versiones se verifican al implementar.
+- P02 (pregunta 69) continúa pendiente: propuesta de edición libre hasta presentar preinscripción y cambios posteriores gestionados por organizador. P09 nombre/identidad sigue pendiente.
