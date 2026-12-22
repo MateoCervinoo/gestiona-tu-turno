@@ -117,3 +117,9 @@ Cada fila conserva el sentido de la respuesta, incluidas las aclaraciones poster
 - D96 CONFIRMADO: React + TypeScript + Vite en frontend; Python + Django REST Framework en backend; PostgreSQL. Sustituye el stack candidato de v1.0. No modifica las 95 respuestas ni sus aclaraciones.
 - PROPUESTA técnica: monorepo, React Router, TanStack Query, Tailwind, sesiones Django y CSRF de mismo origen, OpenAPI, Docker Compose, CI; OR-Tools candidato para fase 6. Render candidato, no contratado. Librerías concretas y versiones se verifican al implementar.
 - P02 (pregunta 69) continúa pendiente: propuesta de edición libre hasta presentar preinscripción y cambios posteriores gestionados por organizador. P09 nombre/identidad sigue pendiente.
+
+### P01 · confirmación del usuario, 22/12/2026
+
+Géneros iniciales Masculino y Femenino. Categorías desde Octava hasta Primera. Administración central puede crear, modificar y eliminar valores, conservando referencias históricas según RN03. Solo el administrador del sistema puede corregir género o nacimiento. Evidencia para la corrección consultada. Regla de composición mixta pendiente para su fase.
+
+Para correcciones de género o nacimiento alcanza registrar actor identificado por su cuenta, fecha y motivo. Autogestión del jugador propuesta para versiones futuras.

@@ -20,6 +20,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-padelid}
       POSTGRES_DB: ${POSTGRES_DB:-padelid}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Completar .env}
+      LOCAL_FILE_MAIL: ${LOCAL_FILE_MAIL:-0}
+      ACCOUNT_SITE_ORIGIN: ${ACCOUNT_SITE_ORIGIN:-http://localhost:5173}
+      ACCOUNT_LINK_TTL: ${ACCOUNT_LINK_TTL:-3600}
     depends_on:
       db: {condition: service_healthy}
     command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"

@@ -4,3 +4,12 @@ Sin incidencias de implementación verificadas: todavía no se ha inspeccionado 
 Registrar por incidencia: ID, fecha, severidad, tarea/RF/RN/TC afectado, pasos de reproducción, evidencia sin datos sensibles, solución temporal, estado y criterio de cierre.
 
 - F0, 22/12/2026. Sandbox sin acceso al socket Docker, sin Django ni servidor PostgreSQL instalados, DNS de paquetes inaccesible. Chromium aborta al iniciar por permisos. Ejecutar el workflow de verificación en un host con Docker. Las advertencias de directivas «use client» de React Router no impidieron el build.
+
+## 22/12/2026 · Preparación de Fase 1
+
+F0-05/06 · Verificación local de 4a79ddd aprobada. Ruff, Django check y check --deploy, makemigrations --check --dry-run, migrate --check, pytest (5), ESLint, Vitest (2), TypeScript/build y Playwright (1) pasaron con Compose y PostgreSQL 17.7. Dos advertencias conocidas de React Router. GitHub CLI carece de sesión para consultar CI privada. Siguiente acción: verificar el resultado del job validar de ese commit antes de iniciar F1-01. Inicio de Fase 1 autorizado. P01 sigue abierto.
+
+Usuario confirma Actions verde en 4a79ddd. F0 cerrada. F1-01 en curso: servicio de alta y activación en accounts, persistencia y pruebas en backend/tests. P01 consultado antes de fijar el contrato de género.
+
+- F1. Las opciones de foto y logo aceptan una URL; todavía no hay almacenamiento privado de archivos. El buzón opcional es exclusivamente local. El límite anónimo por IP usa caché por proceso en desarrollo. Revisar caché compartida y proxy de confianza al definir topología de producción (P08).
+- F1. Un alcance de torneo es una referencia institucional persistida. La creación de torneos y su vinculación a ese alcance se implementan en RF05–08. P01 de identidad quedó confirmado; composición mixta sigue pendiente para elegibilidad.
