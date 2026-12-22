@@ -4,10 +4,24 @@ from apps.accounts import players, views
 from apps.common.views import health, missing
 from apps.organizations import catalog
 from apps.organizations import views as org
+from apps.tournaments import rules, venues
+from apps.tournaments import views as tournaments
 
 handler404 = missing
 
 urlpatterns = [
+    path("api/v1/tournaments", tournaments.Explorer.as_view()),
+    path("api/v1/tournaments/<int:pk>", tournaments.Explorer.as_view()),
+    path("api/v1/org/tournaments/options", tournaments.Options.as_view()),
+    path("api/v1/org/tournaments", tournaments.Manage.as_view()),
+    path("api/v1/org/tournaments/<int:pk>", tournaments.Manage.as_view(http_method_names=["get"])),
+    *[path("api/v1/org/tournaments/<int:pk>/" + command, tournaments.Manage.as_view(http_method_names=["post"]), {"command": command}) for command in ("configure", "publish", "open", "close")],
+    path("api/v1/admin/sport-rules", rules.Rules.as_view()),
+    path("api/v1/admin/sport-rules/<int:pk>", rules.Rules.as_view(http_method_names=["post"])),
+    path("api/v1/admin/clubs", venues.Clubs.as_view()),
+    path("api/v1/admin/clubs/<int:pk>", venues.Clubs.as_view(http_method_names=["post"])),
+    path("api/v1/admin/clubs/<int:club_id>/courts", venues.Courts.as_view()),
+    path("api/v1/admin/clubs/<int:club_id>/courts/<int:pk>", venues.Courts.as_view()),
     path("health/", health),
     path("api/v1/health/", health),
     path("api/v1/accounts/session", views.SessionView.as_view()),

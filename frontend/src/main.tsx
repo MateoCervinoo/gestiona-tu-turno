@@ -5,6 +5,9 @@ import { Workspace } from "./app/Workspace";
 import { PublicInstitution, PublicProfile } from "./app/PublicProfile";
 import { Account } from "./app/Account";
 import { Home } from "./app/Home";
+import { Explorer } from "./app/Explorer";
+import { Wizard } from "./app/Wizard";
+import { SportAdmin } from "./app/SportAdmin";
 import "./style.css";
 if (typeof BroadcastChannel !== "undefined") {
   new BroadcastChannel("account-session").onmessage = () =>
@@ -16,6 +19,10 @@ window.addEventListener("pageshow", (event) => {
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Routes>
+      <Route path="/torneos" element={<Explorer />} />
+      <Route path="/torneos/:id" element={<Explorer />} />
+      <Route path="/organizaciones/torneos" element={<Wizard />} />
+      <Route path="/administracion/deporte" element={<SportAdmin />} />
       {(["login", "activate", "recover", "recovery"] as const).map((mode) => (
         <Route
           key={mode}

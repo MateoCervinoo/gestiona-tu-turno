@@ -11,7 +11,7 @@ Estados: PENDIENTE, EN CURSO, BLOQUEADA, COMPLETADA. Solo marcar COMPLETADA con 
 | F0-06 | Validar criterios de aceptación y preparar cierre de fase | COMPLETADA | F0-05 |
 | F0-08 | Actualizar checkout y setup-node para Node 24 | COMPLETADA | Manifiestos node24 y comparación estructural del YAML con HEAD aprobados |
 | F1 | Identidad y organizaciones | COMPLETADA | RF01–04 y F1-01–06 verificados, evidencia en bitácora |
-| F2 | Configuración y torneos | PENDIENTE | F1 |
+| F2 | Configuración y torneos | COMPLETADA | F2-01–06 y verificación local en bitácora |
 | F3 | Inscripciones y fiscalización | PENDIENTE | F2 |
 | F4 | Pagos | PENDIENTE | F3 |
 | F5 | Motor competitivo | PENDIENTE | F4 |
@@ -35,3 +35,20 @@ Desglosar cada fase antes de iniciarla y vincular RF/RN/TC y pendientes de docs/
 F1-01, primer checkpoint. Servicio de enlaces de un uso y migración 0002 verificados con Ruff, makemigrations --check --dry-run y pytest (7 aprobadas en PostgreSQL). Siguiente paso: verificar endpoints y completar alta según P01.
 
 F1-01 validada en backend: pytest (11) con alta concurrente, duplicado normalizado, edad mínima y visibilidad. RF03/04: primera prueba de denegación, conflicto y revocación aprobada. P01 confirmado para identidad. Continúan pantallas, auditoría y contrato.
+
+## Fase 2 · criterios de aceptación
+
+| ID | Estado | Criterio |
+|---|---|---|
+| F2-01 | COMPLETADA | Verificar F1 en HEAD con PostgreSQL, frontend y E2E. |
+| F2-02 | COMPLETADA | RF05/RN03/TC04: catálogos con versiones, desactivación e historial. |
+| F2-03 | COMPLETADA | RF06: clubes, canchas y ventanas multisedes con permisos. |
+| F2-04 | COMPLETADA | RF07/TC05: torneo institucional, ocho competencias del ejemplo y overrides persistentes. |
+| F2-05 | COMPLETADA | RF08/RN03: publicar revisión, cierre y búsqueda pública sin borradores. |
+| F2-06 | COMPLETADA | RF05–08: operar panel, wizard y explorador con DTO y verificar OpenAPI, E2E y regresión. |
+
+F2-02 parcial: historial de categorías y géneros implementado en accounts/models.py, accounts/migrations/0006_catalog_revision.py y organizations/catalog.py. Prueba ampliada en tests/test_organizations.py. Ruff, makemigrations --check --dry-run y pytest 18/18 aprobados con PostgreSQL; migración aplicada en BD de pruebas. Siguiente: divisiones y formatos configurables; P01 mixta confirmada. TC04 completo y TC05 pendientes.
+
+F2-03 parcial (backend): clubes, canchas identificadas por club, horarios semanales y excepciones por fecha. Carga transaccional y escritura exclusiva de admin. tournaments/0001 aplicada en PostgreSQL de pruebas. Ruff y pytest 19/19. Pendientes selección de ventanas de torneo, pantallas y contrato. F2-02 continúa con divisiones y formatos.
+
+Cierre: seis tareas completadas; resultados finales e inventario en docs/devlog/2026-12-22-02.md. Sin bloqueos de Fase 2.

@@ -10,6 +10,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.accounts",
     "apps.organizations",
+    "apps.tournaments",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

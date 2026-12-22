@@ -66,3 +66,12 @@ class IdentityCorrection(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     reason = models.CharField(max_length=500)
     fields_changed = models.CharField(max_length=40)
+
+
+class CatalogRevision(models.Model):
+    value = models.ForeignKey(CatalogValue, on_delete=models.PROTECT, related_name="revisions")
+    label = models.CharField(max_length=80)
+    position = models.PositiveIntegerField()
+    active = models.BooleanField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    actor = models.ForeignKey(User, null=True, on_delete=models.PROTECT)

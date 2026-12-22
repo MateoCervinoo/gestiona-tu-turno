@@ -13,3 +13,7 @@ Usuario confirma Actions verde en 4a79ddd. F0 cerrada. F1-01 en curso: servicio 
 
 - F1. Las opciones de foto y logo aceptan una URL; todavía no hay almacenamiento privado de archivos. El buzón opcional es exclusivamente local. El límite anónimo por IP usa caché por proceso en desarrollo. Revisar caché compartida y proxy de confianza al definir topología de producción (P08).
 - F1. Un alcance de torneo es una referencia institucional persistida. La creación de torneos y su vinculación a ese alcance se implementan en RF05–08. P01 de identidad quedó confirmado; composición mixta sigue pendiente para elegibilidad.
+
+- F2, 22/12/2026. P01 mixta resuelta en docs/00-decisiones.md. La migración accounts/0006 inicia el historial con el estado disponible al actualizar desde F1. Los cambios anteriores a esa migración carecen de revisiones recuperables.
+
+- Cierre F2. Sin incidencia funcional abierta identificada en la suite local. El build conserva las dos advertencias de React Router. El recorrido positivo del wizard usa DTO simulados en Chromium; los comandos reales y la concurrencia se prueban por API en PostgreSQL. CI remota pendiente del envío por el usuario. P02–P08 conservan el alcance definido para las fases posteriores.
