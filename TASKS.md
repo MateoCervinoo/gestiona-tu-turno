@@ -52,3 +52,5 @@ F2-02 parcial: historial de categorías y géneros implementado en accounts/mode
 F2-03 parcial (backend): clubes, canchas identificadas por club, horarios semanales y excepciones por fecha. Carga transaccional y escritura exclusiva de admin. tournaments/0001 aplicada en PostgreSQL de pruebas. Ruff y pytest 19/19. Pendientes selección de ventanas de torneo, pantallas y contrato. F2-02 continúa con divisiones y formatos.
 
 Cierre: seis tareas completadas; resultados finales e inventario en docs/devlog/2026-12-22-02.md. Sin bloqueos de Fase 2.
+
+| F2-07 | COMPLETADA | RF05–08/TC04–05: mostrar campo y fila de errores anidados, conflictos y fallos de conexión; crear clubes con zona de Córdoba y preservar zonas existentes al editar. |

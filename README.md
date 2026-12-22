@@ -79,3 +79,5 @@ npm run typecheck && npm run lint && npm test && npm run build && npm run e2e
 4. En otra ventana sin sesión, abrir `/torneos`. Buscar por fecha, sede, división o categoría, alternar lista/calendario y consultar el detalle. Un borrador debe quedar fuera del explorador. Una edición del borrador de un torneo ya publicado solo cambia el detalle público al publicar la nueva revisión.
 
 El importe cero permite publicar una competencia gratuita. Una vez comenzada la primera ventana de cancha publicada, el backend bloquea ulteriores cambios de configuración y publicación.
+
+El alta de clubes desde el panel usa automáticamente la zona `America/Argentina/Cordoba`. Al editar un club se conserva su zona. La API sigue aceptando una zona IANA explícita. Cuando falla una validación, el panel identifica el campo y, para horarios, franjas y competencias, la fila que requiere corrección.

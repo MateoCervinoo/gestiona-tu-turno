@@ -2,6 +2,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers
 from rest_framework.response import Response
+from rest_framework.validators import UniqueTogetherValidator
 from rest_framework.views import APIView
 
 from apps.accounts.models import (
@@ -19,6 +20,10 @@ class ValueData(serializers.ModelSerializer):
     class Meta:
         model = CatalogValue
         fields = ["id", "kind", "label", "position", "active"]
+        validators = [UniqueTogetherValidator(
+            queryset=CatalogValue.objects.all(), fields=("kind", "label"),
+            message="Ya existe un valor con ese nombre en este catálogo. Elegí otro nombre.",
+        )]
 
 
 def archive(value, actor):

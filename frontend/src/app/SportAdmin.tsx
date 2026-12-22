@@ -35,14 +35,31 @@ export function SportAdmin() {
       })
       .catch((e) => setStatus(e.message));
   }, []);
+  const [failure, setFailure] = useState<{
+    url: string;
+    message: string;
+  } | null>(null);
+  const clubUrl = club ? "admin/clubs/" + club.id : "admin/clubs";
+  const ruleUrl = rule ? "admin/sport-rules/" + rule.rule : "admin/sport-rules";
+  function problem(url: string) {
+    return failure?.url === url ? <p role="alert">{failure.message}</p> : null;
+  }
   async function save(url: string, body: Record<string, unknown>) {
+    setFailure(null);
+    setStatus("");
     setBusy(true);
     try {
       await post(url, body);
-      await refresh();
-      setStatus("Cambios guardados.");
+      try {
+        await refresh();
+        setStatus("Cambios guardados.");
+      } catch {
+        setStatus(
+          "Los cambios se guardaron. Recargá la página para actualizar la lista.",
+        );
+      }
     } catch (e) {
-      setStatus((e as Error).message);
+      setFailure({ url, message: (e as Error).message });
     } finally {
       setBusy(false);
     }
@@ -61,6 +78,7 @@ export function SportAdmin() {
               value={ruleId}
               onChange={(e) => {
                 const id = Number(e.target.value);
+                setFailure(null);
                 setRule(id);
                 setKind(rules.find((r) => r.rule === id)?.kind ?? "division");
               }}
@@ -75,7 +93,7 @@ export function SportAdmin() {
             </select>
           </label>
           <form
-            key={rule?.id ?? 0}
+            key={`regla-${rule?.id ?? "nueva"}`}
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
@@ -95,7 +113,7 @@ export function SportAdmin() {
                         "deciding_supertiebreak_points",
                       ),
                     };
-              void save("admin/sport-rules" + (rule ? "/" + rule.rule : ""), {
+              void save(ruleUrl, {
                 kind,
                 label: f.get("label"),
                 parameters,
@@ -165,6 +183,7 @@ export function SportAdmin() {
                 defaultChecked={rule?.active ?? true}
               />
             </label>
+            {problem(ruleUrl)}
             <button>Guardar versión</button>
           </form>
           <h2>Clubes y canchas</h2>
@@ -174,6 +193,7 @@ export function SportAdmin() {
               value={clubId}
               onChange={(e) => {
                 const id = Number(e.target.value);
+                setFailure(null);
                 setClub(id);
                 setHours(clubs.find((c) => c.id === id)?.openings ?? []);
               }}
@@ -258,14 +278,13 @@ export function SportAdmin() {
             <button>Agregar horario al formulario</button>
           </form>
           <form
-            key={clubId}
+            key={`club-${clubId || "nuevo"}`}
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
-              void save("admin/clubs" + (club ? "/" + club.id : ""), {
+              void save(clubUrl, {
                 name: f.get("name"),
                 map_url: f.get("map_url"),
-                timezone: f.get("timezone"),
                 active: f.has("active"),
                 openings: hours,
               });
@@ -285,17 +304,6 @@ export function SportAdmin() {
               />
             </label>
             <label>
-              Zona IANA
-              <input
-                name="timezone"
-                defaultValue={
-                  club?.timezone ??
-                  Intl.DateTimeFormat().resolvedOptions().timeZone
-                }
-                required
-              />
-            </label>
-            <label>
               Activo
               <input
                 type="checkbox"
@@ -303,6 +311,7 @@ export function SportAdmin() {
                 defaultChecked={club?.active ?? true}
               />
             </label>
+            {problem(clubUrl)}
             <button>Guardar club y horarios</button>
           </form>
           {club && (
@@ -333,6 +342,7 @@ export function SportAdmin() {
                       defaultChecked={c.active}
                     />
                   </label>
+                  {problem(clubUrl + "/courts" + (c.id ? "/" + c.id : ""))}
                   <button>Guardar cancha</button>
                 </form>
               ))}

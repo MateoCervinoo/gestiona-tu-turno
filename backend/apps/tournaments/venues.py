@@ -38,12 +38,16 @@ class OpeningData(serializers.ModelSerializer):
         start, end = attrs.get("start"), attrs.get("end")
         if start is None and end is None and attrs.get("date"):
             return attrs
-        if start is None or end is None or start >= end:
-            raise serializers.ValidationError("La apertura debe preceder al cierre.")
+        if start is None or end is None:
+            field = "start" if start is None else "end"
+            raise serializers.ValidationError({field: "Completá la hora de apertura y la de cierre."})
+        if start >= end:
+            raise serializers.ValidationError({"end": "El cierre debe ser posterior a la apertura del mismo día."})
         return attrs
 
 
 class ClubData(serializers.ModelSerializer):
+    timezone = serializers.CharField(default="America/Argentina/Cordoba", max_length=80)
     courts = CourtData(many=True, read_only=True)
     openings = OpeningData(many=True, required=False, default=list)
     validate_timezone = staticmethod(valid_zone)
@@ -54,14 +58,14 @@ class ClubData(serializers.ModelSerializer):
 
     def validate_openings(self, windows):
         groups = {}
-        for window in windows:
+        for number, window in enumerate(windows, 1):
             group = groups.setdefault((window.get("weekday"), window.get("date")), [])
-            for other in group:
+            for other_number, other in group:
                 if not window.get("start") or not other.get("start") or (
                     window["start"] < other["end"] and other["start"] < window["end"]
                 ):
-                    raise serializers.ValidationError("Hay horarios superpuestos.")
-            group.append(window)
+                    raise serializers.ValidationError(f"Los horarios {other_number} y {number} se superponen. Revisá ambos intervalos.")
+            group.append((number, window))
         return windows
 
     def save_club(self):

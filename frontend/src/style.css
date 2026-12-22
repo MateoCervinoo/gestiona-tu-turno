@@ -44,3 +44,5 @@ nav, details { margin: 1rem 0; }
 summary { cursor: pointer; font-weight: 650; }
 a { color: #14583f; }
 button:disabled { opacity: .65; }
+
+[role="status"], [role="alert"] { white-space: pre-line; }

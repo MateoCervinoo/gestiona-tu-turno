@@ -41,30 +41,32 @@ class Window(serializers.Serializer):
 
 def check_windows(tournament, windows):
     intervals = {}
-    for window in windows:
+    for number, window in enumerate(windows, 1):
         court, start, end = window["court"], window["start"], window["end"]
         zone = ZoneInfo(tournament.timezone)
         if start >= end or any(v.astimezone(zone).date().isoformat() not in tournament.dates for v in (start, end)):
-            raise serializers.ValidationError({"windows": "Revisá el intervalo y las fechas del torneo."})
+            raise serializers.ValidationError({"windows": f"Franja {number}: el fin debe ser posterior al inicio y ambas fechas deben pertenecer al torneo."})
         local_start, local_end = [v.astimezone(ZoneInfo(court.club.timezone)) for v in (start, end)]
         day = local_start.date()
         openings = court.club.openings.filter(date=day)
         if not openings.exists():
             openings = court.club.openings.filter(weekday=day.weekday())
         if day != local_end.date() or not openings.filter(start__lte=local_start.time(), end__gte=local_end.time()).exists():
-            raise serializers.ValidationError({"windows": "La cancha está fuera del horario del club."})
+            raise serializers.ValidationError({"windows": f"Franja {number}: elegí un intervalo dentro del horario de apertura del club."})
         spans = intervals.setdefault(court.pk, [])
         other_tournaments = PublishedWindow.objects.filter(court=court, start__lt=end, end__gt=start).exclude(tournament=tournament)
         if any(start < b and a < end for a, b in spans) or other_tournaments.exists():
-            raise serializers.ValidationError({"windows": "La cancha tiene ventanas superpuestas."})
+            raise serializers.ValidationError({"windows": f"Franja {number}: la cancha ya tiene otra franja en ese horario."})
         spans.append((start, end))
 
 
 def configure(tournament, payload):
     windows = Window(data=payload.get("windows"), many=True)
-    windows.is_valid(raise_exception=True)
+    if not windows.is_valid():
+        raise serializers.ValidationError({"windows": windows.errors})
     choices = Selection(data=payload.get("competitions"), many=True)
-    choices.is_valid(raise_exception=True)
+    if not choices.is_valid():
+        raise serializers.ValidationError({"competitions": choices.errors})
     check_windows(tournament, windows.validated_data)
     keys = [(c["division"].pk, c["category"].pk) for c in choices.validated_data]
     if len(keys) != len(set(keys)):

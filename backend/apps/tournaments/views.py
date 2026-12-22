@@ -81,6 +81,13 @@ class Options(APIView):
         })
 
 
+class Intervention(serializers.Serializer):
+    reason = serializers.CharField(max_length=500, error_messages={
+        "required": "Indicá por qué intervenís como administrador.",
+        "blank": "Indicá por qué intervenís como administrador.",
+    })
+
+
 class Manage(APIView):
     def get(self, request, pk=None):
         rows = Tournament.objects.filter(scope__organization__in=organizations(request.user))
@@ -95,7 +102,9 @@ class Manage(APIView):
         orgs = organizations(request.user)
         reason = ""
         if active(request.user).filter(kind=Grant.Kind.ADMIN).exists():
-            reason = serializers.CharField(max_length=500).run_validation(request.data.get("reason"))
+            intervention = Intervention(data=request.data)
+            intervention.is_valid(raise_exception=True)
+            reason = intervention.validated_data["reason"]
         if pk is None:
             org_id = serializers.IntegerField(min_value=1).run_validation(request.data.get("organization"))
             org = get_object_or_404(orgs, pk=org_id)
@@ -115,11 +124,11 @@ class Manage(APIView):
             if previous:
                 return Response({"id": t.pk, "version": previous.version})
         if t.version != request.data.get("expected_version"):
-            return error(409, "stale_version", "Recargá el torneo antes de guardar.")
+            return error(409, "stale_version", "El torneo cambió. Usá «Recargar versión guardada» y revisá los datos antes de volver a guardar.")
         state = effective_state(t)
         started = t.published_windows.filter(start__lte=timezone.now()).exists()
         if command in ("configure", "publish") and started:
-            return error(409, "configuration_locked", "La configuración está cerrada.")
+            return error(409, "configuration_locked", "Ya comenzó la primera franja publicada. La configuración del torneo está cerrada.")
         if command == "configure":
             data = General(t, data=request.data.get("general", {}), partial=True)
             data.is_valid(raise_exception=True)
@@ -151,7 +160,9 @@ class Manage(APIView):
         elif command == "close" and state == "REGISTRATION_OPEN":
             t.state = "REGISTRATION_CLOSED"
         else:
-            return error(409, "invalid_transition", "Transición no disponible.")
+            message = ("Para abrir la inscripción, el torneo debe estar publicado y el plazo de cierre vigente."
+                       if command == "open" else "Solo se puede cerrar una inscripción abierta.")
+            return error(409, "invalid_transition", message)
         t.version += 1
         t.save()
         TournamentChange.objects.create(tournament=t, actor=request.user, command=command, reason=reason, version=t.version)

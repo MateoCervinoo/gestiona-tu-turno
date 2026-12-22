@@ -92,7 +92,7 @@ export function Wizard() {
       <h1>Gestionar torneos</h1>
       {message && <p role="alert">{message}</p>}
       {!options ? (
-        <p>{message ? "Acceso no disponible" : "Cargando…"}</p>
+        message ? null : <p>Cargando…</p>
       ) : (
         <fieldset disabled={busy}>
           {options.admin && (
