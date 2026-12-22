@@ -1,8 +1,10 @@
 openapi: 3.0.3
-info: {title: PádelID, version: 0.1.0}
+info:
+  title: PádelID
+  version: 0.2.0
 paths:
   /health/:
-    get: &health
+    get:
       summary: Disponibilidad del servicio y su conexión a PostgreSQL
       responses:
         '200':
@@ -11,19 +13,1065 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [status]
-                properties: {status: {type: string, enum: [ok]}}
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
         '503':
           description: Servicio temporalmente indisponible
           content:
             application/json:
               schema:
                 type: object
-                required: [code, message, field_errors, correlation_id]
+                required:
+                - code
+                - message
+                - field_errors
+                - correlation_id
                 properties:
-                  code: {type: string, enum: [unavailable]}
-                  message: {type: string}
-                  field_errors: {type: object}
-                  correlation_id: {type: string, format: uuid}
+                  code:
+                    type: string
+                    enum:
+                    - unavailable
+                  message:
+                    type: string
+                  field_errors:
+                    type: object
+                  correlation_id:
+                    type: string
+                    format: uuid
   /api/v1/health/:
-    get: *health
+    get:
+      summary: Disponibilidad del servicio y su conexión a PostgreSQL
+      responses:
+        '200':
+          description: Servicio disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+        '503':
+          description: Servicio temporalmente indisponible
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - code
+                - message
+                - field_errors
+                - correlation_id
+                properties:
+                  code:
+                    type: string
+                    enum:
+                    - unavailable
+                  message:
+                    type: string
+                  field_errors:
+                    type: object
+                  correlation_id:
+                    type: string
+                    format: uuid
+  /api/v1/accounts/register:
+    post:
+      summary: Solicitar activación
+      security: []
+      responses:
+        '202':
+          description: Solicitar activación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/accounts/options:
+    get:
+      summary: Opciones activas de identidad
+      security: []
+      responses:
+        '200':
+          description: Opciones activas de identidad
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Option'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/accounts/session:
+    get:
+      summary: Consultar sesión y obtener CSRF
+      security: []
+      responses:
+        '200':
+          description: Consultar sesión y obtener CSRF
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Ingresar
+      security: []
+      responses:
+        '200':
+          description: Ingresar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: Cerrar sesión
+      security: []
+      responses:
+        '200':
+          description: Cerrar sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/accounts/recovery:
+    post:
+      summary: Solicitar enlace de acceso
+      security: []
+      responses:
+        '202':
+          description: Solicitar enlace de acceso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/accounts/activate:
+    post:
+      summary: Consumir enlace y guardar contraseña
+      security: []
+      responses:
+        '200':
+          description: Consumir enlace y guardar contraseña
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkPassword'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/accounts/reset:
+    post:
+      summary: Consumir enlace y guardar contraseña
+      security: []
+      responses:
+        '200':
+          description: Consumir enlace y guardar contraseña
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkPassword'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/accounts/profile:
+    get:
+      summary: Consultar perfil propio
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Consultar perfil propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      summary: Editar perfil propio
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Editar perfil propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileEdit'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/players/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Consultar perfil deportivo
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Consultar perfil deportivo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/organizations:
+    get:
+      summary: Organizaciones en alcance
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Organizaciones en alcance
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Organization'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear organización
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Crear organización
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrganization'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/organizations/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    patch:
+      summary: Actualizar organización
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Actualizar organización
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditOrganization'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/users:
+    post:
+      summary: Buscar cuenta verificada por correo
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Buscar cuenta verificada por correo
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Person'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/grants:
+    get:
+      summary: Concesiones activas
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Concesiones activas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Grant'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Conceder rol, membresía o asignación
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Conceder rol, membresía o asignación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGrant'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/grants/{id}/revoke:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    post:
+      summary: Revocar concesión
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Revocar concesión
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/players/{id}/correct:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    post:
+      summary: Corregir datos sensibles
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Corregir datos sensibles
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Correction'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/identity-values:
+    get:
+      summary: Todos los valores de identidad
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Todos los valores de identidad
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Value'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear valor
+      security:
+      - session: []
+      responses:
+        '201':
+          description: Crear valor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Value'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateValue'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/identity-values/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    patch:
+      summary: Modificar valor
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Modificar valor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Value'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditValue'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: Retirar valor de selección
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Retirar valor de selección
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/v1/institutions/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Identidad institucional pública
+      security: []
+      responses:
+        '200':
+          description: Identidad institucional pública
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Institution'
+        default:
+          description: Solicitud rechazada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        field_errors:
+          type: object
+        correlation_id:
+          type: string
+          format: uuid
+      required:
+      - code
+      - message
+      - field_errors
+      - correlation_id
+    Session:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          nullable: true
+        csrf:
+          type: string
+        admin:
+          type: boolean
+      required:
+      - email
+      - csrf
+    Registration:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        first_name:
+          type: string
+        last_name:
+          type: string
+        phone:
+          type: string
+        birth_date:
+          type: string
+          format: date
+        gender:
+          type: integer
+      required:
+      - email
+      - first_name
+      - last_name
+      - phone
+      - birth_date
+      - gender
+    Credentials:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required:
+      - email
+      - password
+    Email:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    LinkPassword:
+      type: object
+      properties:
+        token:
+          type: string
+        password:
+          type: string
+      required:
+      - token
+      - password
+    Status:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - accepted
+          - ok
+      required:
+      - status
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+        category_label:
+          type: string
+          nullable: true
+        first_name:
+          type: string
+        last_name:
+          type: string
+        category:
+          type: integer
+          nullable: true
+        photo:
+          type: string
+      required:
+      - id
+      - first_name
+      - last_name
+      - category
+      - photo
+      - category_label
+    ProfileEdit:
+      type: object
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        category:
+          type: integer
+          nullable: true
+        photo:
+          type: string
+    Organization:
+      type: object
+      properties:
+        id:
+          type: integer
+        can_edit:
+          type: boolean
+        name:
+          type: string
+        description:
+          type: string
+        contact_email:
+          type: string
+          format: email
+        phone:
+          type: string
+        logo_url:
+          type: string
+      required:
+      - id
+      - name
+      - contact_email
+    CreateOrganization:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        contact_email:
+          type: string
+          format: email
+        phone:
+          type: string
+        logo_url:
+          type: string
+      required:
+      - name
+      - contact_email
+    EditOrganization:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        contact_email:
+          type: string
+          format: email
+        phone:
+          type: string
+        logo_url:
+          type: string
+    Option:
+      type: object
+      properties:
+        id:
+          type: integer
+        kind:
+          type: string
+          enum:
+          - gender
+          - category
+        label:
+          type: string
+      required:
+      - id
+      - kind
+      - label
+    Value:
+      type: object
+      properties:
+        id:
+          type: integer
+        kind:
+          type: string
+          enum:
+          - gender
+          - category
+        label:
+          type: string
+        position:
+          type: integer
+        active:
+          type: boolean
+      required:
+      - id
+      - kind
+      - label
+      - position
+      - active
+    CreateValue:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+          - gender
+          - category
+        label:
+          type: string
+        position:
+          type: integer
+        active:
+          type: boolean
+      required:
+      - kind
+      - label
+      - position
+    EditValue:
+      type: object
+      properties:
+        label:
+          type: string
+        position:
+          type: integer
+        active:
+          type: boolean
+    Grant:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        kind:
+          type: string
+          enum:
+          - admin
+          - organizer
+          - fiscal
+          - membership
+          - assignment
+        organization_id:
+          type: integer
+          nullable: true
+        tournament_id:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - user_id
+      - kind
+      - organization_id
+      - tournament_id
+    CreateGrant:
+      type: object
+      properties:
+        user:
+          type: integer
+        kind:
+          type: string
+          enum:
+          - admin
+          - organizer
+          - fiscal
+          - membership
+          - assignment
+        organization:
+          type: integer
+        tournament:
+          type: integer
+        reason:
+          type: string
+      required:
+      - user
+      - kind
+      - reason
+    Id:
+      type: object
+      properties:
+        id:
+          type: integer
+      required:
+      - id
+    Reason:
+      type: object
+      properties:
+        reason:
+          type: string
+      required:
+      - reason
+    Correction:
+      type: object
+      properties:
+        reason:
+          type: string
+        birth_date:
+          type: string
+          format: date
+        gender:
+          type: integer
+      required:
+      - reason
+    Person:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+          format: email
+        player__id:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - email
+      - player__id
+    Institution:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        logo_url:
+          type: string
+      required:
+      - id
+      - name
+      - description
+      - logo_url
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: sessionid

@@ -8,3 +8,7 @@
 - Actualizados ADR, arquitectura, mapa de repositorio, contratos REST, seguridad de integración, prompts, CI y pruebas técnicas.
 - Preservadas respuestas 1–95, RF/RNF, RN, TC01–30 y pendientes deportivos/comerciales. No se aprueba hosting ni herramientas auxiliares por extensión.
 - No hay código ejecutable ni pruebas de runtime; costos heredados de v1.0, no nueva cotización. Se mantiene v1.0 sin cambios.
+
+## Fase 1 · identidad y organizaciones
+
+Registro adulto y activación por correo, recuperación, perfil deportivo, sesiones con CSRF y paneles institucionales. Concesión y revocación auditada por alcance. Correcciones sensibles por administrador con actor, fecha y motivo. Nuevas migraciones de accounts y organizations, contrato en docs/openapi.yaml y verificación manual en README.

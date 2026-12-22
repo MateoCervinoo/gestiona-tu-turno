@@ -9,9 +9,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "rest_framework",
     "apps.accounts",
+    "apps.organizations",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.common.middleware.PrivateResponseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -33,6 +35,7 @@ DATABASES = {
     }
 }
 REST_FRAMEWORK = {
+    "NUM_PROXIES": 0,
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication"
@@ -44,3 +47,15 @@ REST_FRAMEWORK = {
 USE_TZ = True
 TIME_ZONE = "UTC"
 SESSION_COOKIE_HTTPONLY = True
+
+ACCOUNT_LINK_TTL = int(os.environ.get("ACCOUNT_LINK_TTL", "3600"))
+ACCOUNT_SITE_ORIGIN = os.environ.get("ACCOUNT_SITE_ORIGIN", "http://localhost:5173").rstrip("/")
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": f"django.contrib.auth.password_validation.{validator}"}
+    for validator in (
+        "MinimumLengthValidator", "CommonPasswordValidator",
+        "NumericPasswordValidator", "UserAttributeSimilarityValidator",
+    )
+]
+
+CSRF_FAILURE_VIEW = "apps.common.views.csrf_failure"

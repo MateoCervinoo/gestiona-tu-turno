@@ -37,3 +37,10 @@ button {
   font: inherit;
   cursor: pointer;
 }
+form { display: grid; gap: 1rem; margin: 1.5rem 0; max-width: 34rem; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input, select, textarea { box-sizing: border-box; width: 100%; border: 1px solid #73877d; border-radius: .4rem; padding: .7rem; font: inherit; background: white; color: inherit; }
+nav, details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 650; }
+a { color: #14583f; }
+button:disabled { opacity: .65; }
