@@ -15,3 +15,5 @@
 - F0-07 corregido en código. Compose config, lint, 2 Vitest y build/TypeScript pasaron. Pendiente reconstruir frontend y comprobar 200 en host con Docker.
 - Confirmación del usuario en su host: la portada muestra «Servicio disponible» tras corregir el proxy. F0-03 y F0-07 verificadas. Ejecutó los checks de migraciones, pytest, npm test, build y down. Resultados y códigos de salida locales pendientes de confirmar para el cierre de F0.
 - Verificación aportada por el usuario en Compose: No changes detected, pytest 5 passed (0.60 s), Vitest 2 passed, TypeScript completado y Vite generó dist con dos advertencias de React Router. F0-02 y F0-04 completadas. Pendientes Playwright y ejecución de CI.
+
+F0-08 completada. CI usa checkout@v7.0.1 y setup-node@v7.2.0. Ambos manifiestos declaran node24. La comparación del YAML con HEAD confirmó que solo cambian las dos referencias. Con Node 26.15.0 pasaron lint, Vitest (2 pruebas) y build con TypeScript y las dos advertencias conocidas de React Router.
