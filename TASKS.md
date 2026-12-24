@@ -54,3 +54,19 @@ F2-03 parcial (backend): clubes, canchas identificadas por club, horarios semana
 Cierre: seis tareas completadas; resultados finales e inventario en docs/devlog/2026-12-22-02.md. Sin bloqueos de Fase 2.
 
 | F2-07 | COMPLETADA | RF05–08/TC04–05: mostrar campo y fila de errores anidados, conflictos y fallos de conexión; crear clubes con zona de Córdoba y preservar zonas existentes al editar. |
+
+F2.5-01 EN CURSO · Contexto autorizado por sesión, navegación por rol y organización. F2.5-02 pendiente · Seed ficticio y acceso rápido exclusivamente local. F2.5-03 pendiente · Validar aislamiento, build y continuidad.
+
+F2.5-01 · Backend de contexto implementado, verificación pendiente. F2.5-02 EN CURSO · Seed transaccional y login restringido a identidades marcadas.
+
+F2.5-01/02 implementadas, pendientes de verificación. F2.5-03 EN CURSO · Regresión PostgreSQL, frontend, documentación y entrega.
+
+F2.5-03 · Primer pytest 19/26. Se restauró el límite para la sesión anónima y se explicitó el módulo local en el fixture de settings. Repetir regresión. Build, lint y Vitest 10/10 aprobados previamente.
+
+F2.5-03 · Pytest 27/27, seed ejecutado dos veces y checks Django/Ruff aprobados. Chromium detectó dos carreras, de navegación entre pestañas y de inicialización CSRF. Se corrigieron en el canal de sesión y la carga inicial. Repetir E2E.
+
+F2.5-03 · Chromium 6/6 tras corregir navegación y CSRF. Se agregó verificación de independencia entre sesiones concurrentes de la misma cuenta. Repetir controles finales.
+
+F2.5-01 COMPLETADA · Selector, alcance, revocación, navegación y sesiones independientes verificados.
+F2.5-02 COMPLETADA · Diez usuarios, dos organizaciones, seed repetible y acceso local verificados.
+F2.5-03 COMPLETADA · 27 pytest, 10 Vitest y 6 Playwright aprobados. Entrega para revisión manual en la bitácora del 24/12. Fase 3 pendiente de autorización.

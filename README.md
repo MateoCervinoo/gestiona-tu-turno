@@ -81,3 +81,18 @@ npm run typecheck && npm run lint && npm test && npm run build && npm run e2e
 El importe cero permite publicar una competencia gratuita. Una vez comenzada la primera ventana de cancha publicada, el backend bloquea ulteriores cambios de configuración y publicación.
 
 El alta de clubes desde el panel usa automáticamente la zona `America/Argentina/Cordoba`. Al editar un club se conserva su zona. La API sigue aceptando una zona IANA explícita. Cuando falla una validación, el panel identifica el campo y, para horarios, franjas y competencias, la fila que requiere corrección.
+
+## Fase 2.5 · Contexto y cuentas locales
+
+Después de ingresar, abrí «Mi panel». En la barra superior elegí el rol y, para organizadores, la organización. La sesión conserva la selección y el próximo ingreso recupera la última preferencia válida. Si se revoca una selección, elegí otra entre las disponibles.
+
+Para usar las cuentas ficticias en Compose, configurá en el archivo local `.env` las variables `ENABLE_DEV_TOOLS=true` y `DEV_ACCOUNT_PASSWORD` con una contraseña generada localmente (por ejemplo con `openssl rand -hex 32`). Conservá ese valor entre ejecuciones. El seed conserva las contraseñas de cuentas ya creadas.
+
+```sh
+docker compose up --build --wait
+docker compose exec -T backend python manage.py seed_dev_data
+```
+
+Abrí http://localhost:5173/cuenta/login y elegí «Cuenta de prueba local». Desde «Mi cuenta» podés cambiar de usuario. Para probar el ingreso manual usá el alias seguido de `@dev.example.invalid` y la contraseña local. Los alias son `admin`, `organizador-1`, `organizador-2`, `fiscal-1`, `fiscal-2`, `jugador-1` a `jugador-4` y `multirrol`. Cada organizador y fiscal numerado pertenece a la organización correspondiente. Multirrol tiene perfil de jugador y membresía en ambas organizaciones.
+
+Para ejecutar el recorrido integrado, con el seed preparado y Chromium de Playwright instalado, corré `E2E_DEV_ACCOUNTS=1 npm run e2e` desde `frontend/`. Para deshabilitar los accesos rápidos configurá `ENABLE_DEV_TOOLS=false` y recreá el backend. Los datos ficticios se conservan en la base local.

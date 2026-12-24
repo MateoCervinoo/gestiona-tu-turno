@@ -11,7 +11,7 @@ from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
 from apps.common.views import error
-from apps.organizations.models import Grant
+from apps.organizations.context import context, matches
 
 from .links import consume_link, issue_link
 from .models import AccountLink, User
@@ -45,11 +45,21 @@ class AccountView(APIView):
 
 
 class SessionView(AccountView):
+    def get_throttles(self):
+        # La lectura de contexto acompaña la navegación y no consume intentos de acceso.
+        return [] if self.request.method == "GET" and self.request.user else super().get_throttles()
+
     def get(self, request):
+        access = context(request.user) if request.user else None
+        selected = access.selected if access else None
+        if selected and "active_context" not in request.session:
+            request.session["active_context"] = {key: selected[key] for key in ("role", "organization")}
         return JsonResponse({
+            "choices": access.choices if access else [],
+            "active": selected,
             "email": request.user.email if request.user else None,
             "csrf": get_token(request),
-            "admin": bool(request.user and Grant.objects.filter(user=request.user, kind="admin", revoked_at=None).exists()),
+            "admin": bool(selected and selected["role"] == "admin"),
         })
 
     def post(self, request):
@@ -62,6 +72,19 @@ class SessionView(AccountView):
         if user is None:
             return error(403, "invalid_credentials", "Revisá tus credenciales.")
         login(request, user)
+        return self.get(request)
+
+    def patch(self, request):
+        if not request.user or not isinstance(request.data, dict):
+            return error(403, "context_denied", "Contexto no autorizado.")
+        selected = next((item for item in context(request.user).choices
+                         if matches(item, request.data)), None)
+        if selected is None:
+            return error(403, "context_denied", "Contexto no autorizado.")
+        preference = {key: selected[key] for key in ("role", "organization")}
+        request.user.last_context = request.user.session_context = preference
+        request.user.save(update_fields=["last_context"])
+        request.session["active_context"] = preference
         return self.get(request)
 
     def delete(self, request):

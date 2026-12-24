@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.urls import path
 
 from apps.accounts import players, views
@@ -42,3 +43,9 @@ urlpatterns = [
     path("api/v1/admin/identity-values", catalog.Catalog.as_view()),
     path("api/v1/admin/identity-values/<int:pk>", catalog.Value.as_view()),
 ]
+
+
+if settings.SETTINGS_MODULE == "config.settings.local" and settings.ENABLE_DEV_TOOLS:
+    from apps.accounts.dev_accounts import DevAccounts
+
+    urlpatterns.append(path("api/v1/accounts/dev-accounts", DevAccounts.as_view()))

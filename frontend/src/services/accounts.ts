@@ -4,6 +4,8 @@ export interface Session {
   email: string | null;
   csrf: string;
   admin?: boolean;
+  active?: RoleContext | null;
+  choices?: RoleContext[];
 }
 
 export async function apiRequest<T>(
@@ -54,4 +56,19 @@ export function accountRequest<T>(
   options?: Parameters<typeof apiRequest>[1],
 ) {
   return apiRequest<T>(`accounts/${endpoint}`, options);
+}
+
+export interface RoleContext {
+  role: "admin" | "organizer" | "fiscal" | "player";
+  organization: number | null;
+  name: string;
+}
+
+export const sessionChannel = typeof window !== "undefined" && "BroadcastChannel" in window
+  ? new window.BroadcastChannel("account-session")
+  : null;
+
+export function reloadSession(path: string) {
+  sessionChannel?.postMessage("changed");
+  window.location.replace(path);
 }

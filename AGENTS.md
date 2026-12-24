@@ -25,3 +25,6 @@
 - Si se acerca el límite de sesión, priorizar dejar un checkpoint y detenerse en un punto consistente cuando sea posible. Si el corte fue abrupto, la próxima sesión reconcilia Git y pruebas; no repetir trabajo ni asumir que todo terminó.
 - No hacer commit ni push sin autorización explícita. Recomendar al usuario un commit pequeño al terminar una tarea verificable; conservar cambios locales. No incluir secretos ni datos personales en registros. No marcar pruebas o tareas como exitosas sin evidencia.
 - Para retomar utilizar RESUMIR-CODEX.md. Los registros no sustituyen la especificación ni autorizan cambios de alcance.
+
+## Fase 2.5 y continuidad de datos ficticios
+El contexto activo limita las concesiones vigentes en cada consulta privada. Mantener el selector de rol en todos los ambientes. Los accesos rápidos y seed requieren settings locales y habilitación explícita. En cada fase posterior ampliar idempotentemente los datos ficticios y sus pruebas según los flujos efectivamente implementados.

@@ -19,3 +19,5 @@ Usuario confirma Actions verde en 4a79ddd. F0 cerrada. F1-01 en curso: servicio 
 - Cierre F2. Sin incidencia funcional abierta identificada en la suite local. El build conserva las dos advertencias de React Router. El recorrido positivo del wizard usa DTO simulados en Chromium; los comandos reales y la concurrencia se prueban por API en PostgreSQL. CI remota pendiente del envío por el usuario. P02–P08 conservan el alcance definido para las fases posteriores.
 
 - F2-07 resuelta. Alta de clubes: el panel dependía de una zona horaria ingresada por el usuario y podía mostrar errores anidados sin identificar su causa. El backend aplica Córdoba si se omite al crear, preserva la zona al editar e informa las validaciones de horario. Cobertura y verificación en la bitácora 2026-12-22-03.
+
+- F2.5 · Corregidas y verificadas en Chromium dos carreras al ingresar: la recarga de la pestaña emisora interrumpía el acceso al panel y dos lecturas iniciales de sesión podían emitir cookies CSRF distintas. El canal compartido por documento y la inicialización secuencial se cubren con los recorridos de contexto y registro.
