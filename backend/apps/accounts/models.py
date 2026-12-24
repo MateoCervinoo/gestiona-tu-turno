@@ -15,6 +15,8 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser):
     email = models.EmailField(unique=True)
+    dev_alias = models.CharField(max_length=32, null=True, unique=True, editable=False)
+    last_context = models.JSONField(default=dict, blank=True, editable=False)
     USERNAME_FIELD = "email"
     objects = UserManager()
     class Meta:

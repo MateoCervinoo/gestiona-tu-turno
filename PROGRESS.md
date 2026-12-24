@@ -59,3 +59,17 @@ F2-07 en curso sobre 10db323, rama feat/fase-2-manejo-errores. Cambio previo en 
 Checkpoint F2-07: validador de clubes, errores anidados del backend y presentación en el cliente implementados. ESLint, Vitest 10/10 y build/typecheck aprobados. Sigue verificación integrada con PostgreSQL y Chromium, incluidos los horarios lunes/miércoles/viernes de 14 a 23.
 
 F2-07 completada. Creación sin zona explícita y tres horarios 14–23 verificados en PostgreSQL. El panel indica campo/fila y conserva los datos rechazados. Ruff, checks Django y deploy, makemigrations --check --dry-run, migrate --check y pytest 22/22 aprobados; ESLint, Vitest 10/10, typecheck/build y Playwright 5/5 aprobados. El caso de error del club en Chromium usa respuesta simulada; el serializer real está cubierto en pytest. Contrato de creación de club verificado en OpenAPI. Sin dependencias ni migraciones nuevas. Revisión/commit/push a cargo del usuario en feat/fase-2-manejo-errores.
+
+F2.5-01 EN CURSO · Contexto autorizado por sesión, navegación por rol y organización. F2.5-02 pendiente · Seed ficticio y acceso rápido exclusivamente local. F2.5-03 pendiente · Validar aislamiento, build y continuidad.
+
+F2.5-01 · Backend de contexto implementado, verificación pendiente. F2.5-02 EN CURSO · Seed transaccional y login restringido a identidades marcadas.
+
+F2.5-01/02 implementadas, pendientes de verificación. F2.5-03 EN CURSO · Regresión PostgreSQL, frontend, documentación y entrega.
+
+F2.5-03 · Primer pytest 19/26. Se restauró el límite para la sesión anónima y se explicitó el módulo local en el fixture de settings. Repetir regresión. Build, lint y Vitest 10/10 aprobados previamente.
+
+F2.5-03 · Pytest 27/27, seed ejecutado dos veces y checks Django/Ruff aprobados. Chromium detectó dos carreras, de navegación entre pestañas y de inicialización CSRF. Se corrigieron en el canal de sesión y la carga inicial. Repetir E2E.
+
+F2.5-03 · Chromium 6/6 tras corregir navegación y CSRF. Se agregó verificación de independencia entre sesiones concurrentes de la misma cuenta. Repetir controles finales.
+
+Cierre de la ampliación F2.5 en feat/fase-2.5, base 4557674. Ruff, Django check, deploy check, migraciones, pytest 27/27 en PostgreSQL, ESLint, TypeScript, Vitest 10/10, build y Playwright 6/6 aprobados. Verificado el bloqueo del seed con settings de producción y flag habilitado. CI remota pendiente del flujo Git manual.

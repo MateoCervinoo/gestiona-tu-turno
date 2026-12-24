@@ -1,6 +1,14 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { accountRequest, type Session } from "../services/accounts";
+import {
+  accountRequest,
+  reloadSession,
+  type Session,
+} from "../services/accounts";
+
+const DevAccounts = import.meta.env.DEV
+  ? lazy(() => import("./DevAccounts"))
+  : null;
 
 type Mode = "login" | "activate" | "recover" | "recovery";
 
@@ -42,13 +50,16 @@ export function Account({ mode }: { mode: Mode }) {
     setMessage("");
     try {
       if (mode === "login") {
-        setSession(
-          await accountRequest<Session>("session", {
-            method: signedIn ? "DELETE" : "POST",
-            csrf: session.csrf,
-            body: signedIn ? undefined : body,
-          }),
-        );
+        const next = await accountRequest<Session>("session", {
+          method: signedIn ? "DELETE" : "POST",
+          csrf: session.csrf,
+          body: signedIn ? undefined : body,
+        });
+        setSession(next);
+        if (next.choices || session.choices) {
+          reloadSession(signedIn ? "/cuenta/login" : "/panel");
+          return;
+        }
         if (typeof BroadcastChannel !== "undefined") {
           const channel = new BroadcastChannel("account-session");
           channel.postMessage("changed");
@@ -83,18 +94,27 @@ export function Account({ mode }: { mode: Mode }) {
         {signedIn && (
           <>
             <p>{session?.email}</p>
-            <nav>
-              <Link to="/perfil">Mi perfil</Link>
-              {" · "}
-              <Link to="/organizaciones">Organizaciones</Link>
-              {session?.admin && (
-                <>
-                  {" · "}
-                  <Link to="/administracion">Administración</Link>
-                </>
-              )}
-            </nav>
+            {session?.choices ? (
+              <a href="/panel">Mi panel</a>
+            ) : (
+              <nav>
+                <Link to="/perfil">Mi perfil</Link>
+                {" · "}
+                <Link to="/organizaciones">Organizaciones</Link>
+                {session?.admin && (
+                  <>
+                    {" · "}
+                    <Link to="/administracion">Administración</Link>
+                  </>
+                )}
+              </nav>
+            )}
           </>
+        )}
+        {mode === "login" && session && DevAccounts && (
+          <Suspense>
+            <DevAccounts csrf={session.csrf} />
+          </Suspense>
         )}
         <form key={String(signedIn)} onSubmit={submit}>
           {!signedIn && !needsToken && (

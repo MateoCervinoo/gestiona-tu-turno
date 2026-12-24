@@ -1,0 +1,138 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import {
+  accountRequest,
+  reloadSession,
+  type RoleContext,
+  type Session,
+} from "../services/accounts";
+
+const labels = {
+  admin: "Administrador",
+  organizer: "Organizador",
+  fiscal: "Fiscal",
+  player: "Jugador",
+};
+const destinations = {
+  admin: [
+    ["Administración", "/administracion"],
+    ["Catálogos y sedes", "/administracion/deporte"],
+    ["Gestionar torneos", "/organizaciones/torneos"],
+  ],
+  organizer: [
+    ["Mi organización", "/organizaciones"],
+    ["Gestionar torneos", "/organizaciones/torneos"],
+  ],
+  fiscal: [["Organizaciones asignadas", "/organizaciones"]],
+  player: [["Mi perfil", "/perfil"]],
+};
+export function ContextShell({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const controller = new AbortController();
+    accountRequest<Session>("session", { signal: controller.signal })
+      .then(setSession)
+      .catch(() => { if (!controller.signal.aborted) setSession(null); });
+    return () => controller.abort();
+  }, []);
+  if (session === undefined) return <main aria-busy="true">Consultando sesión…</main>;
+  if (!session?.email || !session.choices) return <>{children}</>;
+  const choices = session.choices;
+  const active = session.active;
+  const links = active ? destinations[active.role] : [];
+  async function change(choice?: RoleContext) {
+    if (!choice || !session) return;
+    setBusy(true);
+    try {
+      await accountRequest("session", {
+        method: "PATCH",
+        body: { role: choice.role, organization: choice.organization },
+        csrf: session.csrf,
+      });
+      reloadSession("/panel");
+    } catch (e) {
+      setError(
+        e instanceof Error ? e.message : "Error al cambiar de contexto.",
+      );
+      setBusy(false);
+    }
+  }
+  const dashboard = (
+    <main>
+      <h1>
+        {active ? `Panel de ${labels[active.role].toLowerCase()}` : "Mi panel"}
+      </h1>
+      {active?.name && <p>{active.name}</p>}
+      {links.map(([label, path]) => (
+        <p key={path}>
+          <a href={path}>{label}</a>
+        </p>
+      ))}
+    </main>
+  );
+  return (
+    <>
+      <header className="context-bar">
+        <a href="/panel">{import.meta.env.VITE_BRAND || "PádelID"}</a>
+        <label>
+          Rol activo
+          <select
+            disabled={busy}
+            value={active?.role ?? ""}
+            onChange={(e) =>
+              void change(choices.find((c) => c.role === e.target.value))
+            }
+          >
+            {!active && <option value="">Seleccioná un rol</option>}
+            {[...new Set(choices.map((c) => c.role))].map((role) => (
+              <option key={role} value={role}>
+                {labels[role]}
+              </option>
+            ))}
+          </select>
+        </label>
+        {active?.role === "organizer" && active.organization && (
+          <label>
+            Organización activa
+            <select
+              disabled={busy}
+              value={active.organization}
+              onChange={(e) =>
+                void change(
+                  choices.find(
+                    (c) => c.organization === Number(e.target.value),
+                  ),
+                )
+              }
+            >
+              {choices
+                .filter((c) => c.role === "organizer")
+                .map((c) => (
+                  <option key={c.organization} value={c.organization!}>
+                    {c.name}
+                  </option>
+                ))}
+            </select>
+          </label>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </header>
+      <div className="context-layout">
+        <nav aria-label="Menú lateral">
+          <a href="/panel">Mi panel</a>
+          {links.map(([label, path]) => (
+            <a key={path} href={path}>
+              {label}
+            </a>
+          ))}
+          <a href="/torneos">Explorar torneos</a>
+          <a href="/cuenta/login">Mi cuenta</a>
+        </nav>
+        {!busy && (pathname === "/panel" ? dashboard : children)}
+      </div>
+    </>
+  );
+}

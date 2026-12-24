@@ -4,6 +4,7 @@ from django.db.models import Q
 
 
 class Organization(models.Model):
+    dev_alias = models.CharField(max_length=32, null=True, unique=True, editable=False)
     name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     contact_email = models.EmailField()

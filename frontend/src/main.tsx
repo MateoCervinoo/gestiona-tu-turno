@@ -8,9 +8,11 @@ import { Home } from "./app/Home";
 import { Explorer } from "./app/Explorer";
 import { Wizard } from "./app/Wizard";
 import { SportAdmin } from "./app/SportAdmin";
+import { ContextShell } from "./app/ContextShell";
 import "./style.css";
-if (typeof BroadcastChannel !== "undefined") {
-  new BroadcastChannel("account-session").onmessage = () =>
+import { sessionChannel } from "./services/accounts";
+if (sessionChannel) {
+  sessionChannel.onmessage = () =>
     window.location.reload();
 }
 window.addEventListener("pageshow", (event) => {
@@ -18,43 +20,56 @@ window.addEventListener("pageshow", (event) => {
 });
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
-    <Routes>
-      <Route path="/torneos" element={<Explorer />} />
-      <Route path="/torneos/:id" element={<Explorer />} />
-      <Route path="/organizaciones/torneos" element={<Wizard />} />
-      <Route path="/administracion/deporte" element={<SportAdmin />} />
-      {(["login", "activate", "recover", "recovery"] as const).map((mode) => (
+    <ContextShell>
+      <Routes>
         <Route
-          key={mode}
-          path={`/cuenta/${mode}`}
-          element={<Account key={mode} mode={mode} />}
+          path="/panel"
+          element={
+            <main>
+              <a href="/cuenta/login">Ingresar</a>
+            </main>
+          }
         />
-      ))}
-      <Route
-        path="/registro"
-        element={<IdentityForm key="register" register />}
-      />
-      <Route
-        path="/perfil"
-        element={<IdentityForm key="profile" register={false} />}
-      />
-      <Route path="/instituciones/:id" element={<PublicInstitution />} />
-      <Route path="/jugadores/:id" element={<PublicProfile />} />
-      <Route
-        path="/organizaciones"
-        element={<Workspace key="org" admin={false} />}
-      />
-      <Route path="/administracion" element={<Workspace key="admin" admin />} />
-      <Route path="/" element={<Home />} />
-      <Route
-        path="*"
-        element={
-          <main>
-            <h1>Página inexistente</h1>
-            <a href="/">Volver al inicio</a>
-          </main>
-        }
-      />
-    </Routes>
+        <Route path="/torneos" element={<Explorer />} />
+        <Route path="/torneos/:id" element={<Explorer />} />
+        <Route path="/organizaciones/torneos" element={<Wizard />} />
+        <Route path="/administracion/deporte" element={<SportAdmin />} />
+        {(["login", "activate", "recover", "recovery"] as const).map((mode) => (
+          <Route
+            key={mode}
+            path={`/cuenta/${mode}`}
+            element={<Account key={mode} mode={mode} />}
+          />
+        ))}
+        <Route
+          path="/registro"
+          element={<IdentityForm key="register" register />}
+        />
+        <Route
+          path="/perfil"
+          element={<IdentityForm key="profile" register={false} />}
+        />
+        <Route path="/instituciones/:id" element={<PublicInstitution />} />
+        <Route path="/jugadores/:id" element={<PublicProfile />} />
+        <Route
+          path="/organizaciones"
+          element={<Workspace key="org" admin={false} />}
+        />
+        <Route
+          path="/administracion"
+          element={<Workspace key="admin" admin />}
+        />
+        <Route path="/" element={<Home />} />
+        <Route
+          path="*"
+          element={
+            <main>
+              <h1>Página inexistente</h1>
+              <a href="/">Volver al inicio</a>
+            </main>
+          }
+        />
+      </Routes>
+    </ContextShell>
   </BrowserRouter>,
 );

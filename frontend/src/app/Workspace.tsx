@@ -142,7 +142,7 @@ export function Workspace({ admin }: { admin: boolean }) {
   }
   return (
     <main>
-      <nav><a href={admin ? "/administracion/deporte" : "/organizaciones/torneos"}>{admin ? "Catálogos deportivos y sedes" : "Gestionar torneos"}</a></nav>
+      {(admin || session?.active?.role === "organizer") && <nav><a href={admin ? "/administracion/deporte" : "/organizaciones/torneos"}>{admin ? "Catálogos deportivos y sedes" : "Gestionar torneos"}</a></nav>}
       <header>
         <Link to="/cuenta/login">Mi cuenta</Link>
       </header>

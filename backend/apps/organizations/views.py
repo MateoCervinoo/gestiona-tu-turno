@@ -12,11 +12,12 @@ from rest_framework.views import APIView
 from apps.accounts.models import User
 from apps.common.views import error
 
+from .context import context
 from .models import Grant, Organization, TournamentScope
 
 
 def active(user):
-    return Grant.objects.filter(user=user, revoked_at=None)
+    return context(user).scoped_grants()
 
 
 def require_admin(user):
