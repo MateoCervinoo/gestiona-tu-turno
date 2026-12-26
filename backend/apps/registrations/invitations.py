@@ -13,12 +13,16 @@ from apps.organizations.context import context
 from apps.tournaments.models import Tournament
 from apps.tournaments.views import effective_state
 
-from .models import Entry, Notice, Participant
+from .models import Entry, Notice, Participant, PaymentMail
+from .payment_mail import deliver
 
 
-def notify(participant, event, message):
-    _, created = Notice.objects.get_or_create(participant=participant, event=event)
-    if created:
+def notify(participant, event, message, *, economic=False):
+    notice, created = Notice.objects.get_or_create(participant=participant, event=event)
+    if created and economic:
+        item = PaymentMail.objects.create(notice=notice, message=message)
+        transaction.on_commit(lambda: deliver(item.pk), robust=True)
+    elif created:
         transaction.on_commit(
             lambda: send_mail(
                 "Inscripción al torneo",
@@ -81,6 +85,7 @@ def invite(user, tournament_id, competition, partner_email, first_email=None):
     if existing:
         return existing
     entry = Entry.objects.create(
+        agreed_publication=publication,
         publication=publication,
         competition=competition,
         creator=user,

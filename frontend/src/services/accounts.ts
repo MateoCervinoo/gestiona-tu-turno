@@ -12,7 +12,7 @@ export async function apiRequest<T>(
   endpoint: string,
   options: {
     method?: string;
-    body?: Record<string, unknown>;
+    body?: Record<string, unknown> | FormData;
     csrf?: string;
     signal?: AbortSignal;
   } = {},
@@ -25,10 +25,10 @@ export async function apiRequest<T>(
       cache: "no-store",
       signal: options.signal,
       headers: {
-        "Content-Type": "application/json",
+        ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
         "X-CSRFToken": options.csrf ?? "",
       },
-      body: options.body && JSON.stringify(options.body),
+      body: options.body instanceof FormData ? options.body : options.body && JSON.stringify(options.body),
     });
   } catch (error) {
     if (options.signal?.aborted) throw error;

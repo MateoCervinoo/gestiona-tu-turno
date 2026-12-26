@@ -33,23 +33,28 @@ test("dos consentimientos, disponibilidad individual y reserva del organizador",
     await first
       .getByLabel("Correo del compañero")
       .fill("jugador-2@dev.example.invalid");
+    const invitation = first.waitForResponse(
+      (r) =>
+        r.request().method() === "POST" &&
+        r.url().endsWith("/api/v1/registrations"),
+    );
     await first
       .getByRole("button", { name: "Confirmar mi participación e invitar" })
       .click();
     await expect(first.getByRole("status").first()).toHaveText(
       "Pendiente de consentimiento",
     );
+    const { id } = await (await invitation).json();
+    const pair = partner.getByTestId(`inscripcion-${id}`);
     await login(partner, "jugador-2");
     await partner
       .getByRole("main")
       .getByRole("link", { name: "Inscripciones" })
       .click();
-    await partner
+    await pair
       .getByRole("button", { name: "Aceptar estas condiciones y participar" })
       .click();
-    await expect(
-      partner.getByText(/Preinscripción presentada/).first(),
-    ).toBeVisible();
+    await expect(pair.getByText(/Preinscripción presentada/)).toBeVisible();
     await partner
       .getByRole("button", { name: /Disponibilidad de/ })
       .first()
@@ -67,12 +72,13 @@ test("dos consentimientos, disponibilidad individual y reserva del organizador",
       .getByRole("main")
       .getByRole("link", { name: "Inscripciones" })
       .click();
-    await organizer.getByLabel("Decisión").selectOption("approve");
-    await organizer.getByRole("button", { name: "Registrar decisión" }).click();
-    await expect(organizer.getByText(/Cupo reservado/).first()).toBeVisible();
-    await organizer.getByLabel("Decisión").selectOption("cancel");
-    await organizer.getByRole("button", { name: "Registrar decisión" }).click();
-    await expect(organizer.getByText(/Cancelada/).first()).toBeVisible();
+    const caseRow = organizer.getByTestId(`inscripcion-${id}`);
+    await caseRow.getByLabel("Decisión").selectOption("approve");
+    await caseRow.getByRole("button", { name: "Registrar decisión" }).click();
+    await expect(caseRow.getByText(/Cupo reservado/)).toBeVisible();
+    await caseRow.getByLabel("Decisión").selectOption("cancel");
+    await caseRow.getByRole("button", { name: "Registrar decisión" }).click();
+    await expect(caseRow.getByText(/Cancelada/)).toBeVisible();
   } finally {
     await Promise.all(contexts.map((c) => c.close()));
   }

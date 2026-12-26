@@ -3,6 +3,9 @@ from django.db import models
 
 class Entry(models.Model):
     publication = models.ForeignKey("tournaments.Publication", on_delete=models.PROTECT)
+    agreed_publication = models.ForeignKey(
+        "tournaments.Publication", related_name="+", null=True, on_delete=models.PROTECT
+    )
     competition = models.PositiveBigIntegerField()
     creator = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
     state = models.CharField(max_length=24, default="WAITING_PARTNER")
@@ -133,3 +136,86 @@ class RevisionConsent(models.Model):
                 fields=["participant", "publication"], name="one_consent_per_revision"
             )
         ]
+
+
+class BankAccount(models.Model):
+    organization = models.OneToOneField(
+        "organizations.Organization", on_delete=models.PROTECT
+    )
+    holder = models.CharField(max_length=160)
+    alias = models.CharField(max_length=80, blank=True)
+    account_number = models.CharField(max_length=22, blank=True)
+
+
+class Transfer(models.Model):
+    entry = models.ForeignKey(Entry, related_name="transfers", on_delete=models.PROTECT)
+    payer = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    submitted_by = models.ForeignKey(
+        "accounts.User", null=True, related_name="+", on_delete=models.PROTECT
+    )
+    submission_reason = models.CharField(max_length=500, blank=True)
+    amount = models.DecimalField(max_digits=22, decimal_places=2)
+    reference = models.CharField(max_length=100)
+    proof = models.BinaryField()
+    content_type = models.CharField(max_length=32)
+    key = models.UUIDField()
+    status = models.CharField(max_length=16, default="PENDING")
+    late = models.BooleanField(default=False)
+    reason = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    reviewer = models.ForeignKey(
+        "accounts.User", related_name="+", null=True, on_delete=models.PROTECT
+    )
+    reviewed_at = models.DateTimeField(null=True)
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.PROTECT
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["entry", "key"], name="transfer_request_once"
+            ),
+            models.UniqueConstraint(
+                fields=["organization", "reference"],
+                condition=models.Q(status="APPROVED"),
+                name="verified_bank_reference_once",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="transfer_positive"
+            ),
+        ]
+
+
+class Refund(models.Model):
+    transfer = models.ForeignKey(
+        Transfer, related_name="refunds", on_delete=models.PROTECT
+    )
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    amount = models.DecimalField(max_digits=22, decimal_places=2)
+    reason = models.TextField()
+    key = models.UUIDField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["transfer", "key"], name="refund_request_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="refund_positive"
+            ),
+        ]
+
+
+class BankChange(models.Model):
+    account = models.ForeignKey(BankAccount, on_delete=models.PROTECT)
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+
+class PaymentMail(models.Model):
+    notice = models.OneToOneField(Notice, on_delete=models.PROTECT)
+    message = models.TextField()
+    delivered_at = models.DateTimeField(null=True)

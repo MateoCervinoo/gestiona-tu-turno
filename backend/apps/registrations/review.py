@@ -135,7 +135,12 @@ def promote(tournament, competition):
         )
         entry.save(update_fields=["state", "reserved_until"])
         for participant in entry.participants.all():
-            notify(participant, "RESERVED", "Tu pareja tiene una reserva de cupo.")
+            notify(
+                participant,
+                "RESERVED",
+                "Tu pareja tiene una reserva de cupo. Consultá Pagos para ver el plazo y las instrucciones.",
+                economic=True,
+            )
 
 
 @transaction.atomic
@@ -199,7 +204,7 @@ def review(user, pk, action, reason):
         case.save()
         if action == "reopen_review":
             FiscalCase.objects.create(entry=entry, review_of=case)
-            if entry.state != "RESERVED":
+            if entry.state not in ("RESERVED", "CONFIRMED"):
                 entry.state = "FISCAL_REQUESTED"
     elif action == "take" and fiscal and case.status == "REQUESTED":
         case.status = "IN_REVIEW"
@@ -221,7 +226,17 @@ def review(user, pk, action, reason):
     ):
         case.status = "IN_REVIEW"
         case.save(update_fields=["status"])
-    elif action == "cancel" and organizer and entry.state in ("RESERVED", "WAITLISTED"):
+    elif (
+        action == "cancel"
+        and organizer
+        and entry.state in ("RESERVED", "WAITLISTED", "CONFIRMED")
+    ):
+        if (
+            entry.state == "CONFIRMED" or entry.transfers.exists()
+        ) and not reason.strip():
+            raise ValidationError(
+                "Registrá el motivo de la baja según la política pactada."
+            )
         entry.state = "CANCELLED"
         if case:
             case.status = "CANCELLED"
@@ -248,7 +263,7 @@ def review(user, pk, action, reason):
         or (
             fiscal
             and case.status != "ADMIN_REVIEW"
-            and entry.state in ("FISCAL_REQUESTED", "RESERVED")
+            and entry.state in ("FISCAL_REQUESTED", "RESERVED", "CONFIRMED")
         )
     ):
         if organizer and fiscal_required(entry, tournament):
@@ -263,7 +278,7 @@ def review(user, pk, action, reason):
             case.status = "APPROVED" if action == "approve" else "REJECTED"
             case.resolved_at = timezone.now()
             case.save()
-        if entry.state != "RESERVED":
+        if entry.state not in ("RESERVED", "CONFIRMED"):
             entry.state = "WAITLISTED" if action == "approve" else "REJECTED"
     else:
         raise ValidationError("La acción no corresponde al estado o rol actual.")
@@ -282,5 +297,6 @@ def review(user, pk, action, reason):
                     "reject": "Preinscripción rechazada.",
                     "cancel": "Baja confirmada.",
                 }[action],
+                economic=action in ("approve", "cancel"),
             )
     return entry

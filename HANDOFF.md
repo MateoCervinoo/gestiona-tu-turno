@@ -81,3 +81,17 @@ Reconciliación sobre 498f2d0, índice vacío. F3-02/04/05/06: cuatro casos de i
 ## Cierre verificado de Fase 3
 
 F3-01 a F3-07 completadas en feat/fase-3 sobre 498f2d0. RF09–13, notificaciones del flujo, RN01/02/03/04–07 y snapshot de RN08. TC06–10,29–30 en el alcance de inscripción. Ruff, Django check/deploy, makemigrations --check --dry-run, migrate --check y pytest 41/41 en PostgreSQL 17.7. ESLint, typecheck, Vitest 12/12, build y Chromium 7/7 aprobados. Seis migraciones aplicadas en base local aislada; seed repetido dos veces. Contrato 44/44 rutas, referencias internas resueltas. Sin nuevas dependencias. Inventario, comandos manuales y resultados en docs/devlog/2026-12-24-fase-3.md. Próxima acción: revisión local y commit del usuario. La Fase 4 requiere autorización.
+
+## Fase 4 · 26/12/2026
+
+Repetir controles sobre feat/fase-4. Luego trabajar sobre configuración económica y modelos privados, API, React y seed según TASKS.md. P03 exige baja expresa para liberar reserva.
+
+F4-01 completada. PostgreSQL 41/41, Vitest 12/12 y Chromium 7/7. Ruff, Django check, migraciones, ESLint, typecheck y build aprobados. F4-02 EN CURSO. Migración 0007 generada.
+
+F4-02 a F4-06 implementadas en primera versión. Migraciones 0007 y 0008 aplicadas en PostgreSQL aislado. Seed --payments ejecutado dos veces. F4-07 EN CURSO. Verificar saldos, permisos, interfaz y contrato antes del cierre.
+
+F4-02 a F4-06 verificadas en integración. Pytest 48/48 en PostgreSQL con cola de correo, concurrencia, archivos, carga asistida, baja y devolución. Siete E2E de regresión aprobados en base limpia con seed ampliado. F4-07 en curso para verificación final de contrato, roles en Chromium e inventario.
+
+## Entrega de Fase 4
+
+Verificada la versión local con 48 pytest, 12 Vitest, 9 E2E y 50 rutas OpenAPI. La siguiente acción es la revisión y el commit manual de los 38 archivos del inventario de docs/devlog/2026-12-26-fase-4.md. Rama feat/fase-4 con seguimiento de origin/feat/fase-4. Consultar KNOWN-ISSUES.md por P03/P07. Fase 5 queda pendiente de autorización.

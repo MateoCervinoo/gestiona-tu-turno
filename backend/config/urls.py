@@ -5,6 +5,7 @@ from apps.accounts import players, views
 from apps.common.views import health, missing
 from apps.organizations import catalog
 from apps.organizations import views as org
+from apps.registrations import payment_views
 from apps.registrations import views as registrations
 from apps.registrations.availability import ParticipantAvailability
 from apps.registrations.sporting import Records
@@ -14,6 +15,12 @@ from apps.tournaments import views as tournaments
 handler404 = missing
 
 urlpatterns = [
+    path("api/v1/payments", payment_views.Payments.as_view()),
+    path("api/v1/payments/bank", payment_views.Bank.as_view()),
+    path("api/v1/payments/<int:pk>/confirm", payment_views.Confirmation.as_view()),
+    path("api/v1/payments/<int:pk>/transfers", payment_views.Upload.as_view()),
+    path("api/v1/payments/<int:pk>/transfers/<int:transfer>/proof", payment_views.Proof.as_view()),
+    path("api/v1/payments/<int:pk>/transfers/<int:transfer>/review", payment_views.Verification.as_view()),
     path("api/v1/registrations", registrations.Entries.as_view()),
     path("api/v1/registrations/partners", registrations.Partners.as_view()),
     path("api/v1/registrations/consent", registrations.Consent.as_view()),
