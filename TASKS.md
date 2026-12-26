@@ -70,3 +70,29 @@ F2.5-03 · Chromium 6/6 tras corregir navegación y CSRF. Se agregó verificaci�
 F2.5-01 COMPLETADA · Selector, alcance, revocación, navegación y sesiones independientes verificados.
 F2.5-02 COMPLETADA · Diez usuarios, dos organizaciones, seed repetible y acceso local verificados.
 F2.5-03 COMPLETADA · 27 pytest, 10 Vitest y 6 Playwright aprobados. Entrega para revisión manual en la bitácora del 24/12. Fase 3 pendiente de autorización.
+
+## 24/12/2026 · Inicio de Fase 3
+
+Base 498f2d0 en feat/fase-3 verificada contra main, sin cambios previos. F3-01 en curso. Repetir regresión de F2.5, luego abordar RF09/TC06. P02 y P03 consultados.
+
+| ID | Estado | Criterio verificable |
+|---|---|---|
+| F3-01 | COMPLETADA | Repetir checks, suites PostgreSQL, React y Chromium sobre 498f2d0. |
+| F3-02 | COMPLETADA | RF09, TC06. Dos consentimientos personales, invitación individual o asistida, caducidad idempotente. |
+| F3-03 | COMPLETADA | RF10, TC07/30. Validar composición, edad al inicio, excepción motivada y participaciones múltiples. |
+| F3-04 | COMPLETADA | RF11, TC29. Registrar bloques y sedes por integrante y autor, tramitar cambios según P02. |
+| F3-05 | COMPLETADA | RF12, TC08/09. Revisar preinscripción, derivar por conflicto, resolver caso con privacidad y reconfirmación. |
+| F3-06 | COMPLETADA | RF13, TC10. Último cupo bajo concurrencia PostgreSQL, promoción FIFO y reservas según P03. |
+| F3-07 | COMPLETADA | Verificar contratos, navegación por rol, notificaciones, regresión y E2E de los cortes anteriores. |
+
+F3-01 completada. Compose: Ruff, Django check y deploy, makemigrations --check --dry-run, migrate --check, pytest 27/27. ESLint, typecheck, Vitest 10/10, build con dos advertencias conocidas. Chromium local E2E_DEV_ACCOUNTS=1, 6/6. F3-03 en curso: cálculo de edad deportiva según primera ventana publicada en zona torneo, pruebas de límites.
+
+F3-03 parcial: edad de competencia en zona publicada, seis casos nuevos y cálculo compartido con alta. Ruff y pytest 33/33 con backend montado en solo lectura en Compose. Pytest del host falló al cargar platformdirs.pytest_plugin. F3-02 en curso: persistencia y servicio de invitaciones/consentimientos.
+
+Checkpoint: invitación propia/asistida, consentimiento, disponibilidad por participante, revisión y reserva bajo lock del torneo implementadas parcialmente. Primera verificación de frontend: typecheck, ESLint, Vitest 10/10, build aprobados. Primer pytest integrado 33 aprobadas, 2 fallos por catálogo ausente tras flush del fixture transaccional; corregido el fixture. Siguiente: verificar carrera y completar privacidad, decisiones y contratos.
+
+Reconciliación sobre 498f2d0, índice vacío. F3-02/04/05/06: cuatro casos de integración PostgreSQL aprobados, incluida carrera real por el último cupo. Migraciones registrations/0001–0004 aplicadas en Compose aislado. Chromium 7/7 (flujo móvil con dos jugadores, disponibilidad y reserva real). Próximo: endurecer compatibilidad múltiple, comprobar contratos, cerrar regresión e inventario.
+
+## Cierre verificado de Fase 3
+
+F3-01 a F3-07 completadas en feat/fase-3 sobre 498f2d0. RF09–13, notificaciones del flujo, RN01/02/03/04–07 y snapshot de RN08. TC06–10,29–30 en el alcance de inscripción. Ruff, Django check/deploy, makemigrations --check --dry-run, migrate --check y pytest 41/41 en PostgreSQL 17.7. ESLint, typecheck, Vitest 12/12, build y Chromium 7/7 aprobados. Seis migraciones aplicadas en base local aislada; seed repetido dos veces. Contrato 44/44 rutas, referencias internas resueltas. Sin nuevas dependencias. Inventario, comandos manuales y resultados en docs/devlog/2026-12-24-fase-3.md. Próxima acción: revisión local y commit del usuario. La Fase 4 requiere autorización.

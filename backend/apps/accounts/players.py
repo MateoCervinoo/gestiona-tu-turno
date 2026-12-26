@@ -8,15 +8,14 @@ from rest_framework.views import APIView
 
 from apps.common.views import error
 
+from .age import age_on
 from .links import issue_link
 from .models import AccountLink, CatalogValue, Player, User
 from .views import AccountView
 
 
 def adult(value):
-    today = timezone.localdate()
-    years = today.year - value.year - ((today.month, today.day) < (value.month, value.day))
-    if years < 18:
+    if age_on(value, timezone.localdate()) < 18:
         raise serializers.ValidationError("Se requieren 18 años cumplidos.")
     return value
 

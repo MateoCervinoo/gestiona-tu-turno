@@ -12,3 +12,7 @@
 ## Fase 1 · identidad y organizaciones
 
 Registro adulto y activación por correo, recuperación, perfil deportivo, sesiones con CSRF y paneles institucionales. Concesión y revocación auditada por alcance. Correcciones sensibles por administrador con actor, fecha y motivo. Nuevas migraciones de accounts y organizations, contrato en docs/openapi.yaml y verificación manual en README.
+
+## 24/12/2026 · Fase 3
+
+Inscripción propia y asistida, consentimientos personales, disponibilidad independiente, validación deportiva, casos fiscales privados, cambio de competencia, reservas y lista de espera. Seis migraciones de registrations. Setup y recorridos en README.md.

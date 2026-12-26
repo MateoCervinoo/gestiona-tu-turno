@@ -46,3 +46,10 @@ P03–P06: tests dependientes de política se marcan explícitamente pendientes;
 - TEC05: polling respeta versión del resultado, termina al desmontar y no mezcla marcadores de partidos.
 - TEC06: producción sirve build estático, no dev server; secrets ausentes del bundle; prueba de rutas profundas y assets.
 
+
+## Evidencia de Fase 3
+
+- TC06, TC07 y TC30 · tests/test_registrations.py y tests/test_registration_age.py cubren consentimiento, caducidad, composición, edad a fecha local, excepción motivada y participación adicional con bloques posibles.
+- TC08–09 · Casos independientes, prohibición de autofiscalizar, notas versionadas, privacidad, apelación y consentimiento de cambio de competencia, incluido el registro individual por WhatsApp.
+- TC10 · Dos conexiones PostgreSQL compiten por el último lugar. Una prueba adicional aprueba en orden inverso y verifica la promoción por presentación original. La republicación conserva el cupo ocupado y requiere ambas aceptaciones.
+- TC29 · Preferencias individuales y solicitud tramitada por organizador, incluso con edición directa bloqueada. Vitest comprueba la acción habilitada según el corte. Playwright recorre dos consentimientos, disponibilidad y aprobación con sesiones independientes.

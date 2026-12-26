@@ -21,3 +21,7 @@
 
 ## Aplicación a v1.1
 Las invariantes se ejecutan en servicios Django y restricciones PostgreSQL cuando corresponde; validaciones React solo mejoran UX.
+
+### Precisiones confirmadas para Fase 3
+
+RN05–07. La derivación ordinaria depende de la duda deportiva del organizador. Su propia inscripción exige fiscal independiente. La decisión provisional espera resolución; el caso terminado se consulta y un reclamo abre otro caso. Los cambios de competencia requieren dos aceptaciones en 24 horas, personales o registradas individualmente por el organizador si las recibió por WhatsApp. La reserva ocupa lugar hasta la baja confirmada por el organizador. El jugador ajusta disponibilidad hasta la recepción del comprobante. A partir de ese corte solicita el cambio y lo gestiona el organizador.

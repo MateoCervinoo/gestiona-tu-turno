@@ -21,3 +21,7 @@ Usuario confirma Actions verde en 4a79ddd. F0 cerrada. F1-01 en curso: servicio 
 - F2-07 resuelta. Alta de clubes: el panel dependía de una zona horaria ingresada por el usuario y podía mostrar errores anidados sin identificar su causa. El backend aplica Córdoba si se omite al crear, preserva la zona al editar e informa las validaciones de horario. Cobertura y verificación en la bitácora 2026-12-22-03.
 
 - F2.5 · Corregidas y verificadas en Chromium dos carreras al ingresar: la recarga de la pestaña emisora interrumpía el acceso al panel y dos lecturas iniciales de sesión podían emitir cookies CSRF distintas. El canal compartido por documento y la inicialización secuencial se cubren con los recorridos de contexto y registro.
+
+- F3 · Integración posterior. La recepción de comprobantes pertenece a F4. Hasta integrar ese evento, el jugador edita disponibilidad en su inscripción activa. El plazo de reserva es informativo para revisión; la baja confirmada por el organizador libera el cupo. La programación periódica de expire_invitations corresponde al entorno de ejecución.
+
+- Cierre F3. Verificación local con PostgreSQL 17.7 y Chromium. La compatibilidad inicial usa los bloques imposibles y la autorización motivada; la comprobación de colisiones de partidos concretos corresponde al motor de F6. La comprobación de correo se realizó con backend local. La operación periódica de vencimientos y la entrega SMTP real quedan para el entorno operativo. Persisten las dos advertencias conocidas de React Router. CI remota pendiente del push manual.

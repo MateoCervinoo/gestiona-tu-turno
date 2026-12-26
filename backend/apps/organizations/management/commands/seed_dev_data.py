@@ -13,6 +13,9 @@ from apps.organizations.models import Grant, Organization
 class Command(BaseCommand):
     help = "Prepara cuentas ficticias en desarrollo local."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--registrations", action="store_true")
+
     @transaction.atomic
     def handle(self, *args, **options):
         if not enabled() or not settings.DEV_ACCOUNT_PASSWORD:
@@ -54,4 +57,8 @@ class Command(BaseCommand):
             Player.objects.get_or_create(user=accounts[alias], defaults={
                 "first_name": "Jugador", "last_name": f"Ficticio {i+1}", "birth_date": date(2000, 1, 1),
                 "gender": genders[i % 2], "category": categories[i % 4]})
+        if options.get("registrations"):
+            from apps.registrations.dev_scenario import seed_registration_tournament
+
+            seed_registration_tournament(accounts["admin"])
         self.stdout.write("Datos ficticios disponibles.")

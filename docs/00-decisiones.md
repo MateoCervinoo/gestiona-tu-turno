@@ -131,3 +131,15 @@ RF08 · Fase 2. Se aprueba separar publicación de apertura manual. Cierre manua
 RN08/09 · Fase 2. El usuario confirma la publicación de competencias gratuitas con importe cero explícito, tanto en el precio base como en el precio propio. Un override vacío hereda el importe general. Los importes se expresan en centavos ARS.
 
 RN03 · Fase 2. El usuario confirma como instante de inicio la primera ventana de cancha publicada del torneo. A partir de ese instante el servidor bloquea la configuración y las nuevas publicaciones.
+
+P02 · 24/12/2026. En el flujo ordinario el organizador solicita fiscalización cuando duda del nivel. La ausencia de categoría por sí sola no obliga a derivar. Organizadores y fiscales pueden consultar notas de otras organizaciones si el jugador participa o se preinscribe en el torneo que los vincula. Se consultó cómo conciliar la expresión «nunca obligatoria» con la decisión 63 y precisar el acceso tras el cierre.
+
+P03 · 24/12/2026. El cupo permanece ocupado hasta que el organizador confirma la baja. El cierre, el vencimiento del plazo o una propuesta de cambio no liberan el lugar automáticamente. No se fijó duración de reconfirmación.
+
+P02 · El usuario ratifica la regla 63. El jugador puede ajustar su disponibilidad hasta que el organizador recibe el comprobante de esa inscripción; después gestiona el organizador. La presentación de la preinscripción no produce este corte. La recepción de comprobantes se implementa en Fase 4.
+
+P02 · Una resolución provisional deja a la pareja a la espera de la decisión definitiva y conserva un cupo previamente ocupado. El caso resuelto pasa a histórico consultable por el fiscal vinculado; no se modifica. Las revisiones administrativas conservan la resolución original.
+
+P03 · Ambos integrantes tienen 24 horas para aceptar una propuesta de otra competencia. El organizador puede registrar una aceptación recibida por WhatsApp. Se conserva quién prestó cada consentimiento y quién lo registró, sin copiar la conversación privada.
+
+Las aclaraciones anteriores sustituyen para F3 la propuesta 69 y las interpretaciones previas de P02/P03 sobre edición, fiscalización, reconfirmación y liberación de cupos. El tratamiento contable de importes parciales o tardíos, comprobantes y devoluciones permanece en F4.

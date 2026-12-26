@@ -1,3 +1,4 @@
+import { origin } from "./origin";
 import { expect, test } from "@playwright/test";
 
 test("la cuenta ficticia cambia de organización y rol sin cerrar sesión", async ({
@@ -7,7 +8,7 @@ test("la cuenta ficticia cambia de organización y rol sin cerrar sesión", asyn
     process.env.E2E_DEV_ACCOUNTS !== "1",
     "Requiere el seed local habilitado.",
   );
-  await page.goto("http://localhost:5173/cuenta/login");
+  await page.goto(origin + "/cuenta/login");
   await page.getByLabel("Cuenta de prueba local").selectOption("multirrol");
   await expect(page).toHaveURL(/panel$/);
   const role = page.getByLabel("Rol activo");

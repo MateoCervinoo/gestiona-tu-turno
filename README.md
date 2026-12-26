@@ -96,3 +96,31 @@ docker compose exec -T backend python manage.py seed_dev_data
 Abrí http://localhost:5173/cuenta/login y elegí «Cuenta de prueba local». Desde «Mi cuenta» podés cambiar de usuario. Para probar el ingreso manual usá el alias seguido de `@dev.example.invalid` y la contraseña local. Los alias son `admin`, `organizador-1`, `organizador-2`, `fiscal-1`, `fiscal-2`, `jugador-1` a `jugador-4` y `multirrol`. Cada organizador y fiscal numerado pertenece a la organización correspondiente. Multirrol tiene perfil de jugador y membresía en ambas organizaciones.
 
 Para ejecutar el recorrido integrado, con el seed preparado y Chromium de Playwright instalado, corré `E2E_DEV_ACCOUNTS=1 npm run e2e` desde `frontend/`. Para deshabilitar los accesos rápidos configurá `ENABLE_DEV_TOOLS=false` y recreá el backend. Los datos ficticios se conservan en la base local.
+
+## Fase 3 · Validación local de inscripciones
+
+Usá las versiones y la configuración de desarrollo de la Fase 2.5. El escenario opcional crea una copa ficticia abierta con dos competencias de un cupo cada una. Se conserva entre ejecuciones. En el entorno local con los alias habilitados:
+
+```sh
+docker compose up -d --build --wait
+docker compose exec -T backend python manage.py migrate --check
+docker compose exec -T backend python manage.py seed_dev_data --registrations
+```
+
+1. **Inscripción propia.** En una sesión de jugador abrí Torneos, Copa de prueba de inscripciones, Inscribirse. Elegí un compañero registrado por nombre o ingresá su correo. Verificá que invitarte a vos mismo falle. Entrá con el segundo jugador en otro perfil del navegador y aceptá las condiciones en Inscripciones. La pareja pasa a preinscripción presentada. En un alta asistida usá el organizador de la primera organización e ingresá ambos integrantes. Cada uno debe aceptar personalmente.
+2. **Invitado nuevo y vencimiento.** Invitá una dirección ficticia sin cuenta. Registrá y activá la identidad con ese correo mediante el buzón local documentado en Fase 1. Abrí el enlace o la bandeja y confirmá. Otro usuario no puede consumirlo. Para verificar vencimientos ya alcanzados, ejecutá dos veces `docker compose exec -T backend python manage.py expire_invitations`. La segunda ejecución debe contar cero nuevas bajas si no vencieron más invitaciones. El enlace de WhatsApp abre el envío manual.
+3. **Disponibilidad.** Desde Inscripciones abrí Disponibilidad de tu integrante. Marcá un bloque imposible, otro como preferido si el torneo ofrece más de uno y una sede preferida. Guardá, recargá y verificá los valores. Probá también Solicitar cambio al organizador. Desde el organizador, revisá los bloques y aceptá o rechazá la solicitud. El compañero solo gestiona sus propios bloques. El corte por recepción de comprobante está cubierto por prueba de integración con el instante de bloqueo precargado.
+4. **Elegibilidad.** Creá con el wizard una competencia mixta y otra con edad mínima superior a la edad de un integrante. Una pareja incompatible por género queda bloqueada. Una pareja compatible fuera del límite de edad requiere autorización motivada antes de aprobar. Para participar en dos competencias, el organizador revisa los bloques de ambas parejas y autoriza expresamente la participación adicional. Un bloque imposible para toda la oferta impide aprobarla. El armado del horario corresponde a la fase de programación.
+5. **Fiscalización y privacidad.** Desde el organizador derivá una pareja. Usá fiscal-1 para abrir el caso de la primera organización y tomarlo. Probá pedir información, responder desde organización y dejar provisional. Registrá una observación y su corrección en Ficha deportiva privada. Cambiá la categoría validada en un acto separado y verificá que la declarada siga igual. El jugador no recibe esos registros. El fiscal de la segunda organización no accede al caso. Repetí con multirrol como jugador en su propio torneo y comprobá que el organizador necesita fiscal independiente.
+6. **Resolución y apelación.** Aprobá o rechazá desde el fiscal. El caso terminado queda para consulta. Solicitá revisión sobre el caso resuelto y abrí Revisión de inscripciones como administrador. Ratificá con motivo o reabrí en un caso nuevo. Verificá que el historial conserve el dictamen anterior.
+7. **Cambio de competencia.** Desde una pareja rechazada, elegí la otra competencia y proponé el cambio. Revisá el nuevo precio, condiciones y plazo de 24 horas. Un solo consentimiento no presenta la nueva pareja. Probá que cada jugador acepte desde su bandeja o que el organizador registre la aceptación individual recibida por WhatsApp. La propuesta queda vinculada a la inscripción original y vuelve al control deportivo y de cupo.
+8. **Reserva y cola.** Aprobá dos parejas en una competencia de capacidad uno. La primera ocupa el lugar y la otra queda en espera. Confirmá la baja de la reservada desde organización. La cola promueve por fecha de presentación y desempate por ID entre elegibles. El vencimiento del plazo, el cierre del torneo y una revisión provisional por sí solos conservan el cupo ocupado.
+9. **Republicación.** Con una pareja ya presentada, cambiá una condición en el wizard y publicá antes del inicio. Cada jugador ve la nueva oferta. Tras una aceptación se conserva la revisión pactada anterior. Tras ambas se registra la nueva. Una reserva existente permanece ocupada.
+
+Para ejecutar los siete recorridos de Chromium contra un entorno ficticio aislado, prepará el seed anterior y ejecutá desde `frontend/` el siguiente comando, ajustando ambas URL al origen de prueba:
+
+```sh
+E2E_ORIGIN=http://localhost:5173 E2E_REGISTRATIONS_ORIGIN=http://localhost:5173 E2E_DEV_ACCOUNTS=1 npm run e2e -- --workers=1
+```
+
+El recorrido de inscripción utiliza jugador-1 y jugador-2 sobre la primera competencia del escenario. Usá una base de prueba sin otra inscripción activa de esos jugadores. La tarea de vencimientos debe invocarse periódicamente en el entorno que opere el sistema. Los correos y el acceso rápido local respetan la configuración de desarrollo existente.
