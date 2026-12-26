@@ -12,3 +12,7 @@ La cabecera autenticada ofrece selectores nativos etiquetados para rol y organiz
 El cambio envía PATCH a la sesión con CSRF. La respuesta identifica el contexto autorizado por Django. La navegación vuelve a Mi panel, descarta el estado en memoria y avisa a las demás pestañas. Las respuestas privadas usan no-store. Una selección revocada requiere elegir otro contexto válido.
 
 El acceso rápido aparece en Mi cuenta con frontend de desarrollo y datos locales habilitados. Solo ofrece alias ficticios generados. Los pasos de configuración están en README.md. Cada fase posterior ampliará esos datos con escenarios correspondientes a sus funcionalidades implementadas.
+
+### Fase 3
+
+El jugador accede a Inscripciones desde el panel y a Inscribirse desde una competencia abierta. La tarjeta de inscripción muestra las condiciones aceptadas y las acciones personales. Disponibilidad agrupa bloques y sedes por integrante. El organizador usa Inscripciones en el contexto de su organización. El fiscal usa Fiscalización y el administrador Revisión de inscripciones. Los estados y errores se anuncian en el formulario. La ficha deportiva privada se consulta a través de un recurso separado y autorizado por el servidor.

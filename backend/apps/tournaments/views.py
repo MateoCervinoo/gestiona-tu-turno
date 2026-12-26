@@ -153,7 +153,10 @@ class Manage(APIView):
             PublishedWindow.objects.bulk_create([
                 PublishedWindow(tournament=t, court_id=w.court_id, start=w.start, end=w.end) for w in windows
             ])
-            Publication.objects.create(tournament=t, key=key, version=t.version + 1, actor=request.user, snapshot=snapshot(t))
+            from apps.registrations.revisions import publication_changed
+
+            publication = Publication.objects.create(tournament=t, key=key, version=t.version + 1, actor=request.user, snapshot=snapshot(t))
+            publication_changed(publication)
             t.state = "PUBLISHED" if state == "DRAFT" else state
         elif command == "open" and state == "PUBLISHED" and (not deadline(t) or deadline(t) > timezone.now()):
             t.state = "REGISTRATION_OPEN"

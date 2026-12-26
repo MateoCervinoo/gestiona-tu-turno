@@ -1,9 +1,10 @@
+import { origin } from "./origin";
 import { expect, test } from "@playwright/test";
 
 test("un visitante filtra el calendario y el servidor protege el wizard", async ({
   page,
 }) => {
-  await page.goto("http://localhost:5173");
+  await page.goto(origin);
   await page.getByRole("link", { name: "Explorar torneos" }).click();
   await page.getByLabel("Fecha").fill("1999-12-31");
   const searched = page.waitForResponse(
@@ -15,7 +16,7 @@ test("un visitante filtra el calendario y el servidor protege el wizard", async 
   expect((await searched).status()).toBe(200);
   await page.getByRole("button", { name: "Ver calendario" }).click();
   await expect(page.getByRole("button", { name: "Ver lista" })).toBeVisible();
-  await page.goto("http://localhost:5173/organizaciones/torneos");
+  await page.goto(origin + "/organizaciones/torneos");
   await expect(page.getByRole("alert")).toContainText("Sin permisos");
 });
 
@@ -48,7 +49,7 @@ test("el alta de club indica qué horario corregir y conserva los datos", async 
       },
     });
   });
-  await page.goto("http://localhost:5173/administracion/deporte");
+  await page.goto(origin + "/administracion/deporte");
   await page.getByLabel("Nombre del club").fill("Club de prueba");
   await page.getByLabel("Enlace al mapa").fill("https://example.invalid/map");
   await page.getByLabel("Apertura").fill("14:00");

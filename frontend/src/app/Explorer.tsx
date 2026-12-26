@@ -37,6 +37,7 @@ export function TournamentDetail({ item: t }: { item: Tournament }) {
             {c.division.parameters.maximum_age != null && (
               <> · Hasta {c.division.parameters.maximum_age} años</>
             )}
+          {t.state === "REGISTRATION_OPEN" && <a href={`/inscripciones?torneo=${t.id}&competencia=${c.id}`}> Inscribirse</a>}
           </li>
         ))}
       </ul>

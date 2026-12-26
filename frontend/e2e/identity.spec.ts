@@ -1,9 +1,10 @@
+import { origin } from "./origin";
 import { expect, test } from "@playwright/test";
 
 test("registro valida mayoría de edad en servidor y protege el panel", async ({
   page,
 }) => {
-  await page.goto("http://localhost:5173/registro");
+  await page.goto(origin + "/registro");
   await page.getByLabel("Nombre", { exact: true }).fill("Prueba");
   await page.getByLabel("Apellido").fill("Local");
   await page.getByLabel("Correo").fill("browser@example.invalid");
@@ -12,6 +13,6 @@ test("registro valida mayoría de edad en servidor y protege el panel", async ({
   await page.getByLabel("Género").selectOption({ label: "Femenino" });
   await page.getByRole("button", { name: "Solicitar activación" }).click();
   await expect(page.getByRole("status")).toContainText("18 años");
-  await page.goto("http://localhost:5173/administracion");
+  await page.goto(origin + "/administracion");
   await expect(page.getByRole("status")).toHaveText("Sin permisos.");
 });

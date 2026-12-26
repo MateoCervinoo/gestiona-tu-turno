@@ -5,12 +5,25 @@ from apps.accounts import players, views
 from apps.common.views import health, missing
 from apps.organizations import catalog
 from apps.organizations import views as org
+from apps.registrations import views as registrations
+from apps.registrations.availability import ParticipantAvailability
+from apps.registrations.sporting import Records
 from apps.tournaments import rules, venues
 from apps.tournaments import views as tournaments
 
 handler404 = missing
 
 urlpatterns = [
+    path("api/v1/registrations", registrations.Entries.as_view()),
+    path("api/v1/registrations/partners", registrations.Partners.as_view()),
+    path("api/v1/registrations/consent", registrations.Consent.as_view()),
+    path("api/v1/registrations/<int:pk>/participants/<int:member>/consent", registrations.InboxConsent.as_view()),
+    path("api/v1/registrations/<int:pk>/proposals", registrations.Proposals.as_view()),
+    path("api/v1/registrations/<int:pk>/participants/<int:member>/acceptance", registrations.RecordedAcceptance.as_view()),
+    path("api/v1/registrations/<int:pk>/participants/<int:member>/records", Records.as_view()),
+    path("api/v1/registrations/<int:pk>/participants/<int:member>/availability", ParticipantAvailability.as_view()),
+    path("api/v1/registrations/<int:pk>/revisions/<int:publication>/consent", registrations.Reconfirm.as_view()),
+    path("api/v1/registrations/<int:pk>/review", registrations.ReviewEntry.as_view()),
     path("api/v1/tournaments", tournaments.Explorer.as_view()),
     path("api/v1/tournaments/<int:pk>", tournaments.Explorer.as_view()),
     path("api/v1/org/tournaments/options", tournaments.Options.as_view()),

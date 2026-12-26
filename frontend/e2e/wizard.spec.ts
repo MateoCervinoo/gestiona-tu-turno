@@ -1,3 +1,4 @@
+import { origin } from "./origin";
 import { expect, test } from "@playwright/test";
 
 // Browser flow against the documented DTOs. PostgreSQL exercises the same commands in test_tournaments.
@@ -105,7 +106,7 @@ test("el wizard conserva la selección y envía un precio heredado", async ({
       });
     return route.abort();
   });
-  await page.goto("http://localhost:5173/organizaciones/torneos");
+  await page.goto(origin + "/organizaciones/torneos");
   await page.getByLabel("Nombre", { exact: true }).fill("Torneo de prueba");
   await page.getByLabel("Fechas (").fill("2035-05-04");
   await page.getByLabel("Precio base").fill("25000");

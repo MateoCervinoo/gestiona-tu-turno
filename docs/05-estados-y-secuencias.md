@@ -161,3 +161,5 @@ sequenceDiagram
 
 ## Aplicación a v1.1
 Los diagramas mantienen semántica funcional. Interacciones de usuario pasan por React y API DRF; estados oficiales solo se modifican mediante comandos autorizados del backend.
+
+En F3 PROVISIONAL conserva el caso abierto. APPROVED y REJECTED son resoluciones históricas. Una apelación genera ADMIN_REVIEW y puede abrir otro caso. El vencimiento de invitación cancela una pareja sin reserva; el del plazo de una reserva ocupada espera baja expresa. La reconfirmación conserva la publicación anterior hasta recibir las dos aceptaciones. Una propuesta alternativa crea una inscripción vinculada.
