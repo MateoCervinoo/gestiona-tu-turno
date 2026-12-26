@@ -1,3 +1,4 @@
+import { Payments } from "./app/Payments";
 import { Registrations } from "./app/Registrations";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -31,6 +32,7 @@ createRoot(document.getElementById("root")!).render(
             </main>
           }
         />
+        <Route path="/pagos" element={<Payments />} />
         <Route path="/inscripciones" element={<Registrations />} />
         <Route path="/torneos" element={<Explorer />} />
         <Route path="/torneos/:id" element={<Explorer />} />

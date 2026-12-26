@@ -16,3 +16,7 @@ Registro adulto y activación por correo, recuperación, perfil deportivo, sesio
 ## 24/12/2026 · Fase 3
 
 Inscripción propia y asistida, consentimientos personales, disponibilidad independiente, validación deportiva, casos fiscales privados, cambio de competencia, reservas y lista de espera. Seis migraciones de registrations. Setup y recorridos en README.md.
+
+## Fase 4 · Pagos de inscripciones
+
+Precio pactado por publicación, instrucciones bancarias privadas, comprobantes, transferencias parciales y devoluciones auditadas. Panel por rol, confirmación con reserva vigente, avisos de vencimiento y escenarios locales en dos organizaciones. Migraciones registrations 0007–0010.

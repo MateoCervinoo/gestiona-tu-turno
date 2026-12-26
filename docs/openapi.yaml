@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: PádelID
-  version: 0.3.0
+  version: 0.4.0
 paths:
   /health/:
     get:
@@ -2044,6 +2044,269 @@ paths:
               - kind
               - text
               - reason
+  /api/v1/payments:
+    get:
+      summary: Consultar inscripciones y resumen económico autorizado
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentReport'
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+  /api/v1/payments/bank:
+    get:
+      summary: Consultar instrucciones bancarias de la organización activa
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  holder:
+                    type: string
+                  alias:
+                    type: string
+                  account_number:
+                    type: string
+                nullable: true
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+    put:
+      summary: Configurar instrucciones bancarias
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankInstructions'
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                holder:
+                  type: string
+                alias:
+                  type: string
+                account_number:
+                  type: string
+              required:
+              - holder
+  /api/v1/payments/{pk}/confirm:
+    post:
+      summary: Confirmar una reserva elegible
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  state:
+                    type: string
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      parameters:
+      - name: pk
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+  /api/v1/payments/{pk}/transfers:
+    post:
+      summary: Presentar comprobante privado de hasta 5 MiB
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      parameters:
+      - name: pk
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                amount:
+                  $ref: '#/components/schemas/PaymentAmount'
+                reference:
+                  type: string
+                key:
+                  type: string
+                  format: uuid
+                proof:
+                  type: string
+                  format: binary
+                payer_id:
+                  type: integer
+                submission_reason:
+                  type: string
+              required:
+              - amount
+              - reference
+              - key
+              - proof
+  /api/v1/payments/{pk}/transfers/{transfer}/proof:
+    get:
+      summary: Descargar el comprobante autorizado
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      parameters:
+      - name: pk
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: transfer
+        in: path
+        required: true
+        schema:
+          type: integer
+  /api/v1/payments/{pk}/transfers/{transfer}/review:
+    post:
+      summary: Validar, rechazar o registrar devolución
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Operación realizada
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Sesión, rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      parameters:
+      - name: pk
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: transfer
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  enum:
+                  - approve
+                  - reject
+                  - refund
+                reason:
+                  type: string
+                amount:
+                  $ref: '#/components/schemas/PaymentAmount'
+                key:
+                  type: string
+                  format: uuid
+              required:
+              - action
 components:
   schemas:
     EntryResult:
@@ -2955,6 +3218,166 @@ components:
       required:
       - id
       - version
+    PaymentAmount:
+      type: string
+      pattern: ^[0-9]+(\.[0-9]{1,2})?$
+      description: Importe decimal en ARS.
+    BankInstructions:
+      type: object
+      properties:
+        holder:
+          type: string
+        alias:
+          type: string
+        account_number:
+          type: string
+    PaymentTransfer:
+      type: object
+      properties:
+        id:
+          type: integer
+        amount:
+          $ref: '#/components/schemas/PaymentAmount'
+        reference:
+          type: string
+        status:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+        reason:
+          type: string
+        late:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        reviewed_at:
+          type: string
+          format: date-time
+          nullable: true
+        reviewer_id:
+          type: integer
+          nullable: true
+        payer_id:
+          type: integer
+        submitted_by_id:
+          type: integer
+          nullable: true
+        submission_reason:
+          type: string
+        can_download:
+          type: boolean
+    PaymentRefund:
+      type: object
+      properties:
+        id:
+          type: integer
+        amount:
+          $ref: '#/components/schemas/PaymentAmount'
+        transfer_id:
+          type: integer
+        actor_id:
+          type: integer
+        reason:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    EconomicEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        tournament:
+          type: integer
+        name:
+          type: string
+        competition:
+          type: integer
+        state:
+          type: string
+        economic_state:
+          type: string
+          enum:
+          - FREE
+          - PAID
+          - PARTIAL
+          - OVERPAID
+          - UNPAID
+        deadline:
+          type: string
+          format: date-time
+          nullable: true
+        bank:
+          type: object
+          properties:
+            holder:
+              type: string
+            alias:
+              type: string
+            account_number:
+              type: string
+          nullable: true
+        can_report:
+          type: boolean
+        members:
+          type: array
+          items:
+            type: object
+            properties:
+              player__user_id:
+                type: integer
+              player__first_name:
+                type: string
+        timezone:
+          type: string
+        policy:
+          type: string
+        balances:
+          type: object
+          properties:
+            total:
+              $ref: '#/components/schemas/PaymentAmount'
+            reported:
+              $ref: '#/components/schemas/PaymentAmount'
+            validated:
+              $ref: '#/components/schemas/PaymentAmount'
+            pending:
+              $ref: '#/components/schemas/PaymentAmount'
+            refunded:
+              $ref: '#/components/schemas/PaymentAmount'
+            excess:
+              $ref: '#/components/schemas/PaymentAmount'
+        transfers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentTransfer'
+        refunds:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentRefund'
+    PaymentReport:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/EconomicEntry'
+        totals:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              reported:
+                $ref: '#/components/schemas/PaymentAmount'
+              validated:
+                $ref: '#/components/schemas/PaymentAmount'
+              refunded:
+                $ref: '#/components/schemas/PaymentAmount'
+              excess:
+                $ref: '#/components/schemas/PaymentAmount'
   securitySchemes:
     session:
       type: apiKey

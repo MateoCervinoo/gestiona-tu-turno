@@ -43,6 +43,7 @@ def propose(user, pk, competition, reason):
         )
     publication = latest_competition(tournament, competition)
     entry = Entry.objects.create(
+        agreed_publication=publication,
         publication=publication,
         competition=competition,
         creator=user,

@@ -460,3 +460,224 @@ def test_case_appeal_and_versioned_observations(fixture):
     assert (
         "Observación ficticia" not in api.get("/api/v1/registrations").content.decode()
     )
+
+
+@pytest.mark.django_db(transaction=True)
+def test_payment_lifecycle_and_private_receipts(fixture):
+    from decimal import Decimal
+
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.registrations.payments import balances
+
+    owner, tournament, publication = fixture
+    snapshot = publication.snapshot
+    snapshot.update(unit="player", policy="Devolución manual")
+    snapshot["competitions"][0]["effective_price"] = 5025
+    publication.save()
+    first, second = player("pagador-1"), player("pagador-2")
+    entry = invite(first, tournament.pk, 123, second.email)
+    consent(second, mail.outbox[-1].body.split("#")[-1])
+    review(owner, entry.pk, "approve", "")
+    entry.refresh_from_db()
+    assert balances(entry)["total"] == Decimal("100.50")
+    replacement = Publication.objects.create(
+        tournament=tournament,
+        actor=owner,
+        version=2,
+        key=uuid4(),
+        snapshot={
+            **snapshot,
+            "competitions": [{**snapshot["competitions"][0], "effective_price": 99999}],
+        },
+    )
+    entry.publication = replacement
+    entry.save(update_fields=["publication"])
+    assert balances(entry)["total"] == Decimal("100.50")
+    api = APIClient()
+    base = f"/api/v1/payments/{entry.pk}/transfers"
+
+    def upload(user, amount, reference, key=None):
+        api.force_login(user)
+        proof = SimpleUploadedFile(
+            "test.pdf", b"%PDF-1.4\n%%EOF", content_type="application/pdf"
+        )
+        return api.post(
+            base,
+            dict(
+                amount=amount, reference=reference, key=str(key or uuid4()), proof=proof
+            ),
+        )
+
+    def decide(pk, action, **extra):
+        api.force_login(owner)
+        return api.post(
+            f"{base}/{pk}/review", {"action": action, **extra}, format="json"
+        )
+
+    key = uuid4()
+    pk = upload(first, "40.50", "TEST-A", key).json()["id"]
+    assert upload(first, "40.50", "TEST-A", key).json()["id"] == pk
+    assert balances(entry)["validated"] == 0
+    assert decide(pk, "approve").status_code == 204
+    assert balances(entry)["pending"] == 60
+    duplicate = upload(second, "60.00", "test-a").json()["id"]
+    assert decide(duplicate, "approve").status_code == 400
+    assert decide(duplicate, "reject", reason="Duplicado").status_code == 204
+    final = upload(second, "60", "TEST-B").json()["id"]
+    proof = f"{base}/{final}/proof"
+    api.force_login(player("ajeno"))
+    assert api.get(proof).status_code == 404
+    outsider = User.objects.create(
+        email="ajeno-org@example.invalid", verified_at=timezone.now()
+    )
+    other_org = Organization.objects.create(name="Otra organización ficticia")
+    for kind, org in [("organizer", None), ("membership", other_org)]:
+        Grant.objects.create(
+            user=outsider,
+            kind=kind,
+            organization=org,
+            granted_by=owner,
+            reason="Prueba",
+        )
+    api.force_login(outsider)
+    assert api.get(proof).status_code == 404
+    api.force_login(first)
+    assert api.get(proof).status_code == 404
+    api.force_login(second)
+    assert api.get(proof).status_code == 200
+    assert decide(final, "approve").status_code == 204
+    entry.refresh_from_db()
+    assert entry.state == "CONFIRMED" and entry.availability_locked_at
+    review(owner, entry.pk, "cancel", "Solicitud según política")
+    refund = {"reason": "Baja acordada", "amount": "30.25", "key": str(uuid4())}
+    for _ in range(2):
+        assert decide(final, "refund", **refund).status_code == 204
+    assert balances(entry)["refunded"] == Decimal("30.25")
+    assert (
+        decide(
+            final, "refund", **{**refund, "amount": "30.00", "key": str(uuid4())}
+        ).status_code
+        == 400
+    )
+
+
+@pytest.mark.django_db(transaction=True)
+def test_payment_deadline_and_sporting_guards(fixture):
+    from apps.registrations.models import FiscalCase
+    from apps.registrations.payments import confirm
+
+    owner, tournament, publication = fixture
+    publication.snapshot.update(unit="pair", policy="Prueba")
+    publication.snapshot["competitions"][0]["effective_price"] = 0
+    publication.save()
+    first, second = player("gratis-a"), player("gratis-b")
+    entry = invite(first, tournament.pk, 123, second.email)
+    consent(second, mail.outbox[-1].body.split("#")[-1])
+    entry = review(owner, entry.pk, "approve", "")
+    case = FiscalCase.objects.create(entry=entry)
+    confirm(entry)
+    assert entry.state == "RESERVED"
+    case.status = "APPROVED"
+    case.resolved_at = timezone.now()
+    case.save()
+    entry.reserved_until = timezone.now() - timedelta(minutes=1)
+    entry.save()
+    for _ in range(2):
+        call_command("expire_payment_reservations")
+    confirm(entry)
+    assert (
+        entry.state == "RESERVED"
+        and Notice.objects.filter(event="PAYMENT_EXPIRED").count() == 2
+    )
+    entry.reserved_until = timezone.now() + timedelta(minutes=1)
+    entry.save()
+    confirm(entry)
+    assert entry.state == "CONFIRMED"
+
+    admin, fiscal = player("revisor"), player("fiscal-pago")
+    Grant.objects.create(user=admin, kind="admin", granted_by=owner, reason="Revisión")
+    for kind, org in [("fiscal", None), ("assignment", tournament.scope.organization)]:
+        Grant.objects.create(
+            user=fiscal,
+            kind=kind,
+            organization=org,
+            granted_by=owner,
+            reason="Revisión",
+        )
+    review(owner, entry.pk, "appeal", "Solicitada")
+    assert (
+        review(admin, entry.pk, "reopen_review", "Nueva evidencia").state == "CONFIRMED"
+    )
+    assert review(fiscal, entry.pk, "approve", "Ratificada").state == "CONFIRMED"
+
+
+@pytest.mark.django_db(transaction=True)
+def test_concurrent_transfer_verification(fixture):
+    from decimal import Decimal
+
+    from rest_framework.exceptions import ValidationError
+
+    from apps.registrations.payments import balances, decide, submit
+
+    owner, tournament, publication = fixture
+    publication.snapshot.update(unit="pair", policy="Prueba")
+    publication.snapshot["competitions"][0]["effective_price"] = 10000
+    publication.save()
+    first, second = player("conc-a"), player("conc-b")
+    entry = invite(first, tournament.pk, 123, second.email)
+    consent(second, mail.outbox[-1].body.split("#")[-1])
+    entry = review(owner, entry.pk, "approve", "")
+    ids = [
+        submit(
+            user,
+            entry.pk,
+            dict(amount=Decimal("25"), reference="MISMA", key=uuid4()),
+            b"test",
+            "image/png",
+        ).pk
+        for user in (first, second)
+    ]
+    barrier = Barrier(2)
+
+    def verify(pk):
+        close_old_connections()
+        try:
+            actor = User.objects.get(pk=owner.pk)
+            barrier.wait(timeout=5)
+            decide(actor, entry.pk, pk, "approve", "Verificación manual")
+            return True
+        except ValidationError:
+            return False
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        assert sorted(executor.map(verify, ids)) == [False, True]
+    assert balances(entry)["validated"] == 25
+
+
+@pytest.mark.django_db(transaction=True)
+def test_payment_email_retry(fixture, monkeypatch):
+    from smtplib import SMTPException
+
+    from apps.registrations import payment_mail
+    from apps.registrations.models import PaymentMail
+
+    owner, tournament, _ = fixture
+    first, second = player("mail-a"), player("mail-b")
+    entry = invite(first, tournament.pk, 123, second.email)
+    consent(second, mail.outbox[-1].body.split("#")[-1])
+
+    def broken(*args, **kwargs):
+        raise SMTPException("indisponible")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(payment_mail, "send_mail", broken)
+        assert review(owner, entry.pk, "approve", "").state == "RESERVED"
+        assert PaymentMail.objects.filter(delivered_at=None).count() == 4
+    count = len(mail.outbox)
+    call_command("deliver_payment_notices")
+    call_command("deliver_payment_notices")
+    assert len(mail.outbox) - count == 4
+    assert not PaymentMail.objects.filter(delivered_at=None).exists()

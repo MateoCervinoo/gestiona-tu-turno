@@ -47,6 +47,7 @@ const labels: Record<string, string> = {
   FISCAL_REQUESTED: "Derivada al fiscal",
   WAITLISTED: "En lista de espera",
   RESERVED: "Cupo reservado",
+  CONFIRMED: "Inscripción confirmada",
   REJECTED: "Rechazada",
   CANCELLED: "Cancelada",
 };
@@ -68,6 +69,20 @@ const actionLabels: Record<string, string> = {
   resolve_appeal: "Resolver revisión administrativa",
   whatsapp_acceptance: "Aceptación por WhatsApp",
 };
+function noticeText(event: string) {
+  const economic: Record<string, string> = {
+    RECEIVED: "Comprobante recibido",
+    PARTIAL: "Pago parcial validado",
+    APPROVED: "Pago validado",
+    REJECTED: "Comprobante rechazado",
+    REFUND: "Devolución registrada",
+    REVISION: "Nueva publicación para reconfirmar",
+  };
+  if (event === "PAYMENT_EXPIRED") return "Plazo de pago vencido";
+  if (event === "CONFIRMED") return "Inscripción confirmada";
+  const match = /^([A-Z]+)_\d+$/.exec(event);
+  return (match && economic[match[1]]) || noticeLabels[event] || event;
+}
 const caseLabels: Record<string, string> = {
   REQUESTED: "Solicitada",
   IN_REVIEW: "En revisión",
@@ -112,7 +127,7 @@ function actions(entry: Entry, role: string): string[] {
     result.push("age_exception", "multiple");
   if (entry.case === "NEEDS_INFO") result.push("info");
   if (entry.state === "RESERVED" && !entry.case) result.push("refer");
-  if (["WAITLISTED", "RESERVED"].includes(entry.state)) result.push("cancel");
+  if (["WAITLISTED", "RESERVED", "CONFIRMED"].includes(entry.state)) result.push("cancel");
   if (["APPROVED", "REJECTED", "RESOLVED"].includes(entry.case || ""))
     result.push("appeal");
   return result;
@@ -497,9 +512,7 @@ export function Registrations() {
                     <ul>
                       {e.notices.map((n) => (
                         <li key={n}>
-                          {n.startsWith("REVISION_")
-                            ? "Nueva publicación para reconfirmar"
-                            : noticeLabels[n] || n}
+                          {noticeText(n)}
                         </li>
                       ))}
                     </ul>

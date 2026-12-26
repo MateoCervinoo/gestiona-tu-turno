@@ -19,20 +19,26 @@ from apps.tournaments.models import (
 from apps.tournaments.views import snapshot
 
 
-def seed_registration_tournament(admin):
-    key = UUID("74cffaa2-9d8b-456e-b6b5-dafba6ac9a15")
+def seed_registration_tournament(
+    admin,
+    *,
+    key=UUID("74cffaa2-9d8b-456e-b6b5-dafba6ac9a15"),
+    organization="org-1",
+    name="Copa de prueba de inscripciones",
+    price=0,
+):
     if Publication.objects.filter(key=key, actor=admin).exists():
         return
-    org = Organization.objects.get(dev_alias="org-1")
+    org = Organization.objects.get(dev_alias=organization)
     day = timezone.localdate() + timedelta(days=30)
     tournament = Tournament.objects.create(
         scope=TournamentScope.objects.create(organization=org),
         timezone="UTC",
         dates=[day.isoformat()],
-        price_minor=0,
+        price_minor=price,
         currency="ARS",
         unit="pair",
-        name="Copa de prueba de inscripciones",
+        name=name,
         policy="Condiciones del escenario ficticio local.",
         state="REGISTRATION_OPEN",
     )

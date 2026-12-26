@@ -66,10 +66,22 @@ def revision_offer(entry, user):
     }
 
 
+def economic_conditions(entry):
+    publication = entry.agreed_publication or entry.publication
+    row = next(
+        c for c in publication.snapshot["competitions"] if c["id"] == entry.competition
+    )
+    return {
+        "amount": row.get("effective_price"),
+        "unit": publication.snapshot.get("unit"),
+        "policy": publication.snapshot.get("policy"),
+    }
+
+
 class Entries(APIView):
     def get(self, request):
         role = active_role(request.user)
-        entries = Entry.objects.select_related("publication")
+        entries = Entry.objects.select_related("publication", "agreed_publication")
         if role.get("role") == "player":
             entries = entries.filter(participants__email=request.user.email)
         elif role.get("role") == "admin":
@@ -105,9 +117,7 @@ class Entries(APIView):
                         "category": competition_data(e)
                         .get("category", {})
                         .get("label", ""),
-                        "amount": competition_data(e).get("effective_price"),
-                        "unit": e.publication.snapshot.get("unit"),
-                        "policy": e.publication.snapshot.get("policy"),
+                        **economic_conditions(e),
                         "revision": e.publication.version,
                     },
                     "state": e.state,

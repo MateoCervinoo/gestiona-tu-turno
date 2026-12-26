@@ -89,3 +89,17 @@ Reconciliación sobre 498f2d0, índice vacío. F3-02/04/05/06: cuatro casos de i
 ## Cierre verificado de Fase 3
 
 F3-01 a F3-07 completadas en feat/fase-3 sobre 498f2d0. RF09–13, notificaciones del flujo, RN01/02/03/04–07 y snapshot de RN08. TC06–10,29–30 en el alcance de inscripción. Ruff, Django check/deploy, makemigrations --check --dry-run, migrate --check y pytest 41/41 en PostgreSQL 17.7. ESLint, typecheck, Vitest 12/12, build y Chromium 7/7 aprobados. Seis migraciones aplicadas en base local aislada; seed repetido dos veces. Contrato 44/44 rutas, referencias internas resueltas. Sin nuevas dependencias. Inventario, comandos manuales y resultados en docs/devlog/2026-12-24-fase-3.md. Próxima acción: revisión local y commit del usuario. La Fase 4 requiere autorización.
+
+## Fase 4 · 26/12/2026
+
+Inicio autorizado sobre c229b35. F4-01 en curso. El cierre F3 documentó 41 pytest, 12 Vitest y 7 E2E.
+
+F4-01 completada. PostgreSQL 41/41, Vitest 12/12 y Chromium 7/7. Ruff, Django check, migraciones, ESLint, typecheck y build aprobados. F4-02 EN CURSO. Migración 0007 generada.
+
+F4-02 a F4-06 implementadas en primera versión. Migraciones 0007 y 0008 aplicadas en PostgreSQL aislado. Seed --payments ejecutado dos veces. F4-07 EN CURSO. Verificar saldos, permisos, interfaz y contrato antes del cierre.
+
+F4-02 a F4-06 verificadas en integración. Pytest 48/48 en PostgreSQL con cola de correo, concurrencia, archivos, carga asistida, baja y devolución. Siete E2E de regresión aprobados en base limpia con seed ampliado. F4-07 en curso para verificación final de contrato, roles en Chromium e inventario.
+
+## Cierre de Fase 4
+
+F4-01 a F4-07 completadas localmente en feat/fase-4 sobre c229b35. Backend 48/48 en PostgreSQL, Vitest 12/12, Chromium 9/9 en 16,3 s, contrato 50/50. Cuatro migraciones aplicadas, seed repetido y controles de lint, tipos y build aprobados. Los cambios están en el árbol de trabajo para revisión manual.

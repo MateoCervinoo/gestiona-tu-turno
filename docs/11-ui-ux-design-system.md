@@ -16,3 +16,7 @@ El acceso rápido aparece en Mi cuenta con frontend de desarrollo y datos locale
 ### Fase 3
 
 El jugador accede a Inscripciones desde el panel y a Inscribirse desde una competencia abierta. La tarjeta de inscripción muestra las condiciones aceptadas y las acciones personales. Disponibilidad agrupa bloques y sedes por integrante. El organizador usa Inscripciones en el contexto de su organización. El fiscal usa Fiscalización y el administrador Revisión de inscripciones. Los estados y errores se anuncian en el formulario. La ficha deportiva privada se consulta a través de un recurso separado y autorizado por el servidor.
+
+### Fase 4
+
+Pagos aparece en los paneles de jugador, organizador y administrador. Las instrucciones bancarias se muestran durante la reserva habilitada. El historial de la pareja distingue importe presentado, validado neto, saldo, devolución y excedente. El organizador puede filtrar por torneo, competencia y estado, ordenar la revisión por fecha de vencimiento y abrir el borrador manual de WhatsApp. La descarga de comprobantes pasa por autorización de recurso.

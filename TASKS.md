@@ -96,3 +96,21 @@ Reconciliación sobre 498f2d0, índice vacío. F3-02/04/05/06: cuatro casos de i
 ## Cierre verificado de Fase 3
 
 F3-01 a F3-07 completadas en feat/fase-3 sobre 498f2d0. RF09–13, notificaciones del flujo, RN01/02/03/04–07 y snapshot de RN08. TC06–10,29–30 en el alcance de inscripción. Ruff, Django check/deploy, makemigrations --check --dry-run, migrate --check y pytest 41/41 en PostgreSQL 17.7. ESLint, typecheck, Vitest 12/12, build y Chromium 7/7 aprobados. Seis migraciones aplicadas en base local aislada; seed repetido dos veces. Contrato 44/44 rutas, referencias internas resueltas. Sin nuevas dependencias. Inventario, comandos manuales y resultados en docs/devlog/2026-12-24-fase-3.md. Próxima acción: revisión local y commit del usuario. La Fase 4 requiere autorización.
+
+## Fase 4 · 26/12/2026
+
+- F4-01 COMPLETADA. Repetir regresión de las fases integradas en c229b35 con PostgreSQL y Chromium.
+- F4-02 COMPLETADA. RF14/RN08. Configurar cuenta privada y congelar deuda pactada por pareja o jugador.
+- F4-03 COMPLETADA. TC11/22/25/26. Recibir y revisar transferencias parciales con comprobante privado, aislamiento, auditoría e idempotencia.
+- F4-04 COMPLETADA. RN07/09, TC12. Confirmar con reserva vigente, tratar gratuidad y excepciones, notificar vencimiento y promover por orden tras baja expresa.
+- F4-05 COMPLETADA. RF15/20. Registrar bajas y devoluciones trazables y avisar a los integrantes.
+- F4-06 COMPLETADA. Entregar paneles por rol, contrato y WhatsApp manual con datos autorizados.
+- F4-07 COMPLETADA. Ampliar seed local, probar escenarios y cerrar regresión, documentación e inventario.
+
+F4-01 completada. PostgreSQL 41/41, Vitest 12/12 y Chromium 7/7. Ruff, Django check, migraciones, ESLint, typecheck y build aprobados. F4-02 EN CURSO. Migración 0007 generada.
+
+F4-02 a F4-06 implementadas en primera versión. Migraciones 0007 y 0008 aplicadas en PostgreSQL aislado. Seed --payments ejecutado dos veces. F4-07 EN CURSO. Verificar saldos, permisos, interfaz y contrato antes del cierre.
+
+F4-02 a F4-06 verificadas en integración. Pytest 48/48 en PostgreSQL con cola de correo, concurrencia, archivos, carga asistida, baja y devolución. Siete E2E de regresión aprobados en base limpia con seed ampliado. F4-07 en curso para verificación final de contrato, roles en Chromium e inventario.
+
+Cierre F4-07. Las siete tareas están completas. P03/P07 quedan documentadas para decisión operativa antes del piloto.

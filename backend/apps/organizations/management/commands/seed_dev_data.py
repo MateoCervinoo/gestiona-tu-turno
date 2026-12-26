@@ -14,6 +14,7 @@ class Command(BaseCommand):
     help = "Prepara cuentas ficticias en desarrollo local."
 
     def add_arguments(self, parser):
+        parser.add_argument("--payments", action="store_true")
         parser.add_argument("--registrations", action="store_true")
 
     @transaction.atomic
@@ -61,4 +62,8 @@ class Command(BaseCommand):
             from apps.registrations.dev_scenario import seed_registration_tournament
 
             seed_registration_tournament(accounts["admin"])
+        if options.get("payments"):
+            from apps.registrations.dev_payments import seed_payments
+
+            seed_payments(accounts)
         self.stdout.write("Datos ficticios disponibles.")

@@ -124,3 +124,28 @@ E2E_ORIGIN=http://localhost:5173 E2E_REGISTRATIONS_ORIGIN=http://localhost:5173 
 ```
 
 El recorrido de inscripción utiliza jugador-1 y jugador-2 sobre la primera competencia del escenario. Usá una base de prueba sin otra inscripción activa de esos jugadores. La tarea de vencimientos debe invocarse periódicamente en el entorno que opere el sistema. Los correos y el acceso rápido local respetan la configuración de desarrollo existente.
+
+## Fase 4 · Pagos manuales de inscripciones
+
+Con la configuración de desarrollo del apartado de cuentas de prueba, ejecutar desde la raíz del repositorio:
+
+```sh
+docker compose up -d --build
+docker compose exec backend python manage.py migrate --noinput
+docker compose exec backend python manage.py seed_dev_data --registrations --payments
+docker compose exec backend python manage.py expire_payment_reservations
+```
+
+El seed requiere settings locales, `ENABLE_DEV_TOOLS=true` y `DEV_ACCOUNT_PASSWORD` en el entorno local. La opción `--payments` crea doce torneos ficticios en dos organizaciones y trece inscripciones. Cada escenario tiene una publicación identificada por UUID estable. Repetir el comando conserva las revisiones, devoluciones y cambios que ya realizó el operador.
+
+En **Pagos**, el organizador edita el titular y el alias o número de cuenta. Las transferencias se registran en ARS con dos decimales. Los comprobantes PDF, JPEG y PNG de hasta 5 MiB se guardan en PostgreSQL junto con la presentación y se descargan mediante una sesión autorizada. Los respaldos de esa base incluyen los archivos privados. El panel muestra el saldo neto validado después de devoluciones.
+
+El comando de vencimientos se puede repetir. Envía un aviso por integrante y conserva la reserva hasta la baja expresa. El organizador revisa la política pactada y los movimientos antes de confirmar una baja desde **Inscripciones** y registrar una devolución desde **Pagos**. La programación periódica del comando corresponde al operador. Los botones de WhatsApp abren un borrador que requiere envío manual.
+
+Para el recorrido Chromium de pagos usar una base local exclusiva con el seed anterior y definir `E2E_PAYMENTS_ORIGIN` con el origen del frontend. El recorrido de inscripciones también utiliza `E2E_REGISTRATIONS_ORIGIN`. El origen general se define con `E2E_ORIGIN`. Usar `E2E_DEV_ACCOUNTS=1` para el escenario de contexto.
+
+Los eventos económicos conservan un envío pendiente si el correo falla. Para reintentar en desarrollo:
+
+```sh
+docker compose exec backend python manage.py deliver_payment_notices
+```
