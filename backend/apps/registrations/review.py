@@ -46,11 +46,15 @@ def competition_data(entry):
 
 def check_pair(entry):
     members = list(entry.participants.select_related("player__gender"))
+    return check_players(entry, [m.player for m in members])
+
+
+def check_players(entry, players):
     rules = competition_data(entry)["division"]["parameters"]
     genders = sorted(
-        m.player.gender.revisions.order_by("pk").values_list("label", flat=True).first()
-        or m.player.gender.label
-        for m in members
+        player.gender.revisions.order_by("pk").values_list("label", flat=True).first()
+        or player.gender.label
+        for player in players
     )
     composition = rules["composition"]
     if composition == "mixta" and genders != ["Femenino", "Masculino"]:
@@ -63,9 +67,9 @@ def check_pair(entry):
         )
     return any(
         requires_age_exception(
-            m.player.birth_date, start_date(entry.publication.snapshot), rules
+            player.birth_date, start_date(entry.publication.snapshot), rules
         )
-        for m in members
+        for player in players
     )
 
 

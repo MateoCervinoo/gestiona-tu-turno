@@ -1,3 +1,6 @@
+import { CorrectionCases } from "./app/CorrectionCases";
+import { PlayerCompetition, ReplacementList } from "./app/PlayerCompetition";
+import { GroupPreview } from "./app/GroupPreview";
 import { Payments } from "./app/Payments";
 import { Registrations } from "./app/Registrations";
 import { createRoot } from "react-dom/client";
@@ -32,6 +35,10 @@ createRoot(document.getElementById("root")!).render(
             </main>
           }
         />
+        <Route path="/competencias/preparar" element={<GroupPreview />} />
+        <Route path="/mis-competencias" element={<PlayerCompetition />} />
+        <Route path="/sustituciones" element={<ReplacementList />} />
+        <Route path="/administracion/correcciones" element={<CorrectionCases />} />
         <Route path="/pagos" element={<Payments />} />
         <Route path="/inscripciones" element={<Registrations />} />
         <Route path="/torneos" element={<Explorer />} />

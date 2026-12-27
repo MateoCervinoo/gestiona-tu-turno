@@ -127,6 +127,8 @@ class Manage(APIView):
             return error(409, "stale_version", "El torneo cambió. Usá «Recargar versión guardada» y revisá los datos antes de volver a guardar.")
         state = effective_state(t)
         started = t.published_windows.filter(start__lte=timezone.now()).exists()
+        if command in ("configure", "publish") and t.competitions.filter(draws__published=True).exists():
+            return error(409, "configuration_locked", "La estructura competitiva ya fue publicada.")
         if command in ("configure", "publish") and started:
             return error(409, "configuration_locked", "Ya comenzó la primera franja publicada. La configuración del torneo está cerrada.")
         if command == "configure":

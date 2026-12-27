@@ -95,3 +95,19 @@ F4-02 a F4-06 verificadas en integración. Pytest 48/48 en PostgreSQL con cola d
 ## Entrega de Fase 4
 
 Verificada la versión local con 48 pytest, 12 Vitest, 9 E2E y 50 rutas OpenAPI. La siguiente acción es la revisión y el commit manual de los 38 archivos del inventario de docs/devlog/2026-12-26-fase-4.md. Rama feat/fase-4 con seguimiento de origin/feat/fase-4. Consultar KNOWN-ISSUES.md por P03/P07. Fase 5 queda pendiente de autorización.
+
+## Inicio de Fase 5 · 26/12/2026
+Base ea3c030, feat/fase-5 limpia al inicio. Ver TASKS.md F5-01 a F5-09. Reutilizar Competition, RuleRevision, Publication, Entry y Participant. Verificar regresiones y desarrollar primero generación independiente de grupos. P04 y P05 consultadas al usuario.
+
+Checkpoint F5-02. Generación y validación de grupos y round robin terminadas como servicio puro. Llaves con byes explícitos y validación de sets disponibles. 38 pruebas nuevas pasaron. Regresión inicial en contenedores: Ruff, Django check, migraciones y 48 pytest aprobados. Frontend: ESLint, tsc/build y 12 Vitest aprobados. Chromium 8/9 en conjunto y prueba de inscripciones aprobada aislada. Un reintento intermedio con variables parciales incluyó otros recorridos (5 aprobados, 3 omitidos, 1 timeout de identidad). Siguiente tarea: tabla y cómputo de resoluciones excepcionales según aclaración del usuario.
+
+Corte vertical en progreso. Grupos y cuadro disponen de comandos privados, match_results conserva revisiones y participantes, result_views expone resultados publicados e historial autenticado. Seed --competitions crea un torneo con 11 y 6 parejas. Completar la prueba de integración test_motor y las interfaces pendientes antes de cierre.
+
+Reconciliación F5-07 EN CURSO. Git conserva el motor y las tres migraciones de tournaments (0006–0008) sin versionar, índice limpio. 0008 ya aplicada en base aislada. El registro anterior quedó atrasado respecto de sustituciones y expedientes. Repetir test de dos consentimientos con rol activo correcto, verificar atribución del siguiente partido y revisar dependencias/correcciones. Regresión conjunta anterior a la corrección del fixture: 91 aprobados y 1 error por falta de catálogo en prueba transaccional. La ejecución focalizada posterior obtuvo 2 aprobados y 1 fallo por cambio de contexto incorrecto del test.
+
+Checkpoint de integración. Pytest 94/94 en PostgreSQL, incluidos sustitución con dos consentimientos y fiscal, participantes posteriores, carrera de marcador y expediente único. Ruff corrigió un import, Django check y consistencia de migraciones aprobados. E2E conjunto previo 8/9 con timeout en ingreso de inscripciones; pendiente comprobar recorrido competitivo y capturas sobre build actual.
+
+27/12 · F5-09 EN CURSO. Ver docs/devlog/2026-12-27-fase-5.md. Base ea3c030 e índice limpio; conservar cambios locales. Verificar la revisión actual en PostgreSQL y el último recorrido de polling antes del informe.
+
+## Entrega local · 27/12/2026
+La última tarea verificada fue F5-09. Consultar el inventario completo, las capturas, los comandos manuales y las limitaciones en docs/devlog/2026-12-27-fase-5.md. El índice estaba limpio al cerrar. Siguiente acción del usuario: revisar el diff local y versionarlo si corresponde. La fase de horarios requiere autorización separada.

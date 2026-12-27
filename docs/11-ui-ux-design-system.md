@@ -20,3 +20,6 @@ El jugador accede a Inscripciones desde el panel y a Inscribirse desde una compe
 ### Fase 4
 
 Pagos aparece en los paneles de jugador, organizador y administrador. Las instrucciones bancarias se muestran durante la reserva habilitada. El historial de la pareja distingue importe presentado, validado neto, saldo, devolución y excedente. El organizador puede filtrar por torneo, competencia y estado, ordenar la revisión por fecha de vencimiento y abrir el borrador manual de WhatsApp. La descarga de comprobantes pasa por autorización de recurso.
+
+### Fase 5
+Preparación competitiva se abre desde el contexto organizador. Elegir torneo y competencia antes de generar estructuras o registrar actas. Cada resolución excepcional conserva su etiqueta en la vista de resultados. Mis competencias y el perfil deportivo consultan los participantes efectivos. Los resultados públicos se actualizan cada ocho segundos mientras la vista está activa y conservan la última lectura ante un error.
