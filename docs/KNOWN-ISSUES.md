@@ -28,3 +28,7 @@ Usuario confirma Actions verde en 4a79ddd. F0 cerrada. F1-01 en curso: servicio 
 
 - F4 · P03 conserva la reserva vencida hasta la baja expresa. La presentación en plazo todavía en revisión y los parciales al vencimiento necesitan resolución humana. No se fijó una duración adicional.
 - F4 · P07 continúa abierto para retención y tratamiento de comprobantes antes del piloto. La visibilidad del archivo del compañero y la política de autorrevisión siguen pendientes. La operación periódica de vencimientos y la entrega de correo en producción requieren configuración operativa.
+
+## Fase 5 · 26/12/2026
+P04/P05: ver aclaraciones del usuario en docs/00-decisiones.md. Cada sustitución repite el flujo de aprobación. La integración verifica atribución anterior y posterior, recálculo de dependencias y cierre de competencia. Un grupo sin una partición válida de tres o cuatro exige revisar la configuración.
+- F5-D01 (deportiva, decisión explícita). Un expediente que afecte descendientes disputados puede ratificarse con motivo. Si no se ratifica, queda abierto hasta aprobar la intervención extraordinaria. Bloquea la consolidación de la competencia afectada.

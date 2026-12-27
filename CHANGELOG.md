@@ -20,3 +20,6 @@ Inscripción propia y asistida, consentimientos personales, disponibilidad indep
 ## Fase 4 · Pagos de inscripciones
 
 Precio pactado por publicación, instrucciones bancarias privadas, comprobantes, transferencias parciales y devoluciones auditadas. Panel por rol, confirmación con reserva vigente, avisos de vencimiento y escenarios locales en dos organizaciones. Migraciones registrations 0007–0010.
+
+## Fase 5 · Motor competitivo (desarrollo local)
+Sorteos y borradores por competencia, cuadros con pases libres, marcadores versionados, tablas, sustituciones con consentimiento, historial por participantes efectivos y consulta periódica de resultados. Migraciones tournaments 0006–0009. Datos de desarrollo con seed_dev_data --competitions.

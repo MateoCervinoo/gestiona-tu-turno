@@ -1,3 +1,4 @@
+import { SportHistory } from "./PlayerCompetition";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../services/accounts";
@@ -40,6 +41,7 @@ export function PublicProfile() {
         {profile && (
           <>
             <p>{profile.category_label ?? "Sin categoría declarada"}</p>
+            {id && <SportHistory key={id} player={Number(id)} />}
             {profile.photo && (
               <a href={profile.photo} rel="noreferrer">
                 Ver foto

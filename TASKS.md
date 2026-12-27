@@ -114,3 +114,38 @@ F4-02 a F4-06 implementadas en primera versión. Migraciones 0007 y 0008 aplicad
 F4-02 a F4-06 verificadas en integración. Pytest 48/48 en PostgreSQL con cola de correo, concurrencia, archivos, carga asistida, baja y devolución. Siete E2E de regresión aprobados en base limpia con seed ampliado. F4-07 en curso para verificación final de contrato, roles en Chromium e inventario.
 
 Cierre F4-07. Las siete tareas están completas. P03/P07 quedan documentadas para decisión operativa antes del piloto.
+
+## Fase 5 · 26/12/2026
+- F5-01 EN CURSO. Regresión del punto de partida y contraste con cierres previos.
+- F5-02 EN CURSO. RN11/TC14: mismo padrón y semilla reproducen grupos, 11 admite 3/4/4, cinco devuelve conflicto, cada cruce ocurre una vez.
+- F5-03 Pendiente. Padrón confirmado, borrador editable, publicación con snapshot y bloqueo por competencia bajo transacción.
+- F5-04 Pendiente. RN12/TC15: tabla recalculada con empate doble, múltiple y resolución motivada.
+- F5-05 Pendiente. Llaves con dependencias y avance único, asignaciones pendientes bajo P04.
+- F5-06 Pendiente. RN13/15 y TC16/19/20: revisiones de marcadores, suspensión y correcciones con bloqueo de descendientes iniciados.
+- F5-07 Pendiente. RN10/16 y TC13/21: historial por participantes efectivos, privacidad y sustitución bajo P05.
+- F5-08 Pendiente. API, paneles React, cierre y polling con aislamiento y versiones verificadas.
+- F5-09 Pendiente. Seed local idempotente, integración PostgreSQL, concurrencia, E2E e inventario final.
+
+Checkpoint F5-02. Generación y validación de grupos y round robin terminadas como servicio puro. Llaves con byes explícitos y validación de sets disponibles. 38 pruebas nuevas pasaron. Regresión inicial en contenedores: Ruff, Django check, migraciones y 48 pytest aprobados. Frontend: ESLint, tsc/build y 12 Vitest aprobados. Chromium 8/9 en conjunto y prueba de inscripciones aprobada aislada. Un reintento intermedio con variables parciales incluyó otros recorridos (5 aprobados, 3 omitidos, 1 timeout de identidad). Siguiente tarea: tabla y cómputo de resoluciones excepcionales según aclaración del usuario.
+
+F5-03/04/05/06/08/09 EN CURSO. Validar tests de integración de publicación, concurrencia y cierre; ampliar seed y recorridos. F5-07 pendiente de sustituciones.
+
+Reconciliación F5-07 EN CURSO. Git conserva el motor y las tres migraciones de tournaments (0006–0008) sin versionar, índice limpio. 0008 ya aplicada en base aislada. El registro anterior quedó atrasado respecto de sustituciones y expedientes. Repetir test de dos consentimientos con rol activo correcto, verificar atribución del siguiente partido y revisar dependencias/correcciones. Regresión conjunta anterior a la corrección del fixture: 91 aprobados y 1 error por falta de catálogo en prueba transaccional. La ejecución focalizada posterior obtuvo 2 aprobados y 1 fallo por cambio de contexto incorrecto del test.
+
+Checkpoint de integración. Pytest 94/94 en PostgreSQL, incluidos sustitución con dos consentimientos y fiscal, participantes posteriores, carrera de marcador y expediente único. Ruff corrigió un import, Django check y consistencia de migraciones aprobados. E2E conjunto previo 8/9 con timeout en ingreso de inscripciones; pendiente comprobar recorrido competitivo y capturas sobre build actual.
+
+27/12 · F5-09 EN CURSO. Ver docs/devlog/2026-12-27-fase-5.md. Base ea3c030 e índice limpio; conservar cambios locales. Verificar la revisión actual en PostgreSQL y el último recorrido de polling antes del informe.
+
+### Estado de entrega · 27/12/2026
+| ID | Resultado local |
+| --- | --- |
+| F5-01 | Regresión previa ejecutada; Chromium verificado por lotes |
+| F5-02 | Grupos, semillas y cruces validados con TC14 |
+| F5-03 | Padrón, borradores, publicación y snapshot de formatos |
+| F5-04 | Clasificación, empates múltiples y orden manual versionado |
+| F5-05 | Llaves directas o desde grupos, byes explícitos y avance único |
+| F5-06 | Sets, estados, revisión, propagación y derivación a administrador |
+| F5-07 | Sustituciones consentidas, revisión fiscal e historial por participantes |
+| F5-08 | Paneles por rol, consulta pública, polling y cierre |
+| F5-09 | Seed repetido, regresión y reporte de entrega |
+La intervención extraordinaria que cambiaría un descendiente ya disputado sigue diferida por F5-D01.

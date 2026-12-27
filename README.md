@@ -149,3 +149,22 @@ Los eventos económicos conservan un envío pendiente si el correo falla. Para r
 ```sh
 docker compose exec backend python manage.py deliver_payment_notices
 ```
+
+## Fase 5 · Validación del motor competitivo
+
+En una base local de desarrollo, con las cuentas ficticias habilitadas según Fase 2.5, ejecutar desde la raíz:
+
+```sh
+docker compose up -d --build --wait
+docker compose exec -T backend python manage.py migrate --check
+docker compose exec -T backend python manage.py seed_dev_data --registrations --payments --competitions
+```
+
+La **Copa de grupos y llaves de prueba** queda preparada para realizar sorteos con 11 y 6 parejas. La **Copa de resultados de prueba** permite consultar resultados parciales, abandono por lesión, WO y una llave finalizada. El seed conserva las operaciones realizadas en estos torneos al repetirlo.
+
+1. Como organizador-1, abrir **Preparación competitiva** y elegir la copa de armado y su primera competencia. Ingresar mínimo 6, tamaño preferido 4, dos clasificados y semilla 42. Repetir la vista previa y comprobar los mismos tres grupos. Intercambiar dos parejas, guardar el borrador y publicar. Verificar los quince partidos.
+2. Seleccionar la segunda competencia. En **Cuadro eliminatorio**, indicar mínimo 4 y asignar dos pases libres para las seis parejas. Sortear, revisar los lados y publicar. Los pases libres omiten la primera ronda sin registrar victoria jugada.
+3. En la copa de resultados, abrir el detalle público desde otro navegador. Comparar el abandono, el WO y los games del grupo con la vista del organizador. Iniciar un partido preparado eligiendo cancha. Cargar 6-4 como set completo y finalizar con 6-4, 6-3. Mantener visible la otra ventana para recibir la actualización.
+4. Entrar como jugador en **Mis competencias**. Consultar los partidos y el historial. Usar la cuenta del organizador de la segunda organización para comprobar el aislamiento del padrón privado.
+5. En una llave en curso corregir el ganador de primera ronda antes de iniciar la siguiente. Verificar la nueva pareja en el cruce siguiente. Iniciar ese cruce y volver a solicitar la corrección. El marcador vigente se conserva y se abre expediente administrativo.
+6. Para el recorrido Chromium competitivo, configurar `E2E_COMPETITIONS_ORIGIN` con el origen de Vite y ejecutar `./node_modules/.bin/playwright test e2e/competition.spec.ts --workers=1` desde frontend.

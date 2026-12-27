@@ -15,6 +15,7 @@ const labels = {
 };
 const destinations = {
   admin: [
+    ["Correcciones deportivas", "/administracion/correcciones"],
     ["Pagos", "/pagos"],
     ["Revisión de inscripciones", "/inscripciones"],
     ["Administración", "/administracion"],
@@ -22,13 +23,14 @@ const destinations = {
     ["Gestionar torneos", "/organizaciones/torneos"],
   ],
   organizer: [
+    ["Preparación competitiva", "/competencias/preparar"],
     ["Pagos", "/pagos"],
     ["Inscripciones", "/inscripciones"],
     ["Mi organización", "/organizaciones"],
     ["Gestionar torneos", "/organizaciones/torneos"],
   ],
-  fiscal: [["Organizaciones asignadas", "/organizaciones"], ["Fiscalización", "/inscripciones"]],
-  player: [["Pagos", "/pagos"], ["Mi perfil", "/perfil"], ["Inscripciones", "/inscripciones"]],
+  fiscal: [["Sustituciones", "/sustituciones"], ["Organizaciones asignadas", "/organizaciones"], ["Fiscalización", "/inscripciones"]],
+  player: [["Mis competencias", "/mis-competencias"], ["Pagos", "/pagos"], ["Mi perfil", "/perfil"], ["Inscripciones", "/inscripciones"]],
 };
 export function ContextShell({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>();

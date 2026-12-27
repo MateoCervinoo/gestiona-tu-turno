@@ -11,10 +11,37 @@ from apps.registrations.availability import ParticipantAvailability
 from apps.registrations.sporting import Records
 from apps.tournaments import rules, venues
 from apps.tournaments import views as tournaments
+from apps.tournaments.elimination import Elimination, Finish, ResolveGroup
+from apps.tournaments.match_results import CorrectionQueue, MatchCommand, UpholdResult
+from apps.tournaments.preparation import GroupPreview, GroupStructure
+from apps.tournaments.replacements import (
+    ProposeReplacement,
+    ReplacementConsent,
+    ReplacementInbox,
+)
+from apps.tournaments.result_views import (
+    MyCompetitions,
+    PlayerHistory,
+    TournamentResults,
+)
 
 handler404 = missing
 
 urlpatterns = [
+    path("api/v1/admin/result-corrections/<int:pk>/uphold", UpholdResult.as_view()),
+    path("api/v1/players/me/competitions", MyCompetitions.as_view()),
+    path("api/v1/replacements", ReplacementInbox.as_view()),
+    path("api/v1/admin/result-corrections", CorrectionQueue.as_view()),
+    path("api/v1/org/competitions/<int:pk>/replacements", ProposeReplacement.as_view()),
+    path("api/v1/replacements/<int:pk>/accept", ReplacementConsent.as_view()),
+    path("api/v1/org/competitions/<int:pk>/finish", Finish.as_view(http_method_names=["post"])),
+    path("api/v1/org/competitions/<int:pk>/groups/<int:number>/decision", ResolveGroup.as_view(http_method_names=["post"])),
+    path("api/v1/tournaments/<int:pk>/results", TournamentResults.as_view()),
+    path("api/v1/players/<int:pk>/history", PlayerHistory.as_view()),
+    path("api/v1/org/competitions/<int:pk>/bracket", Elimination.as_view(http_method_names=["post"])),
+    path("api/v1/org/competitions/<int:pk>/matches/<int:number>", MatchCommand.as_view()),
+    path("api/v1/org/competitions/<int:pk>/group-preview", GroupPreview.as_view()),
+    path("api/v1/org/competitions/<int:pk>/groups", GroupStructure.as_view()),
     path("api/v1/payments", payment_views.Payments.as_view()),
     path("api/v1/payments/bank", payment_views.Bank.as_view()),
     path("api/v1/payments/<int:pk>/confirm", payment_views.Confirmation.as_view()),

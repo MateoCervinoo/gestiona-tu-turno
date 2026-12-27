@@ -82,6 +82,8 @@ export const states: Record<string, string> = {
   PUBLISHED: "Publicado",
   REGISTRATION_OPEN: "Inscripción abierta",
   REGISTRATION_CLOSED: "Inscripción cerrada",
+  IN_PROGRESS: "En curso",
+  FINISHED: "Finalizado",
 };
 export async function post<T>(path: string, body: Record<string, unknown>) {
   const { csrf } = await apiRequest<Session>("accounts/session");

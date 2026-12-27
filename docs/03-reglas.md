@@ -25,3 +25,10 @@ Las invariantes se ejecutan en servicios Django y restricciones PostgreSQL cuand
 ### Precisiones confirmadas para Fase 3
 
 RN05–07. La derivación ordinaria depende de la duda deportiva del organizador. Su propia inscripción exige fiscal independiente. La decisión provisional espera resolución; el caso terminado se consulta y un reclamo abre otro caso. Los cambios de competencia requieren dos aceptaciones en 24 horas, personales o registradas individualmente por el organizador si las recibió por WhatsApp. La reserva ocupa lugar hasta la baja confirmada por el organizador. El jugador ajusta disponibilidad hasta la recepción del comprobante. A partir de ese corte solicita el cambio y lo gestiona el organizador.
+
+### Precisiones confirmadas en Fase 5
+- Cada organizador fija el mínimo y selecciona cabezas de serie y destinatarios de pases libres. La publicación congela los formatos de grupos y eliminación. Los cruces se sortean y pueden editarse antes de publicarlos.
+- RN12 aplica el directo en un empate inicial de dos, incluida la victoria por WO. Para empate inicial múltiple se continúa con diferencias de sets y games. El orden manual exige un fundamento y se vincula a las versiones de los partidos.
+- RN13 admite sets ordinarios a seis, desde 5–5 a siete y en 6–6 tie-break a siete por dos. Gana dos sets. El tercero puede ser ordinario o super tie-break a diez por dos. Sus puntos se computan como games.
+- RN15 adjudica la victoria a la rival en caso de retiro por lesión. Se contabilizan sets completos y games efectivamente jugados. En WO el organizador acredita dos sets sin games o dos 6–0 y registra el motivo.
+- RN10 conserva integrantes efectivos. Cada reemplazo requiere consentimiento del sustituto y del compañero, aprobación de organización y fiscal cuando corresponda. Puede ingresar alguien eliminado. La intervención extraordinaria sobre dependencias disputadas se rige por F5-D01.

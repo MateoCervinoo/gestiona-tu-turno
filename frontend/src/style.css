@@ -56,3 +56,17 @@ button:disabled { opacity: .65; }
   .context-layout { display: block; }
   .context-layout > nav { flex-direction: row; flex-wrap: wrap; }
 }
+
+.competitive-results { min-width: 0; }
+.competitive-results section { margin-block: 1.5rem; }
+.sport-scroll { overflow-x: auto; max-width: 100%; }
+.sport-scroll table { border-collapse: collapse; width: 100%; }
+.sport-scroll th, .sport-scroll td { text-align: start; padding: .55rem .75rem; border-bottom: 1px solid #9bb8ad; white-space: nowrap; }
+@media (min-width: 64rem) {
+  .context-layout > main:has(.competitive-results) { max-width: 96rem; }
+}
+.sport-bracket { display: flex; gap: 1rem; overflow-x: auto; padding: .5rem; }
+.sport-bracket > section { min-width: 12rem; flex: 1 0 auto; }
+.sport-bracket details { border: 1px solid #9bb8ad; border-radius: .4rem; padding: .65rem; margin: .5rem 0; }
+.sport-bracket details p { margin: .5rem 0; font-size: 1rem; }
+@media (max-width: 36rem) { .sport-bracket > section { min-width: 10rem; } }

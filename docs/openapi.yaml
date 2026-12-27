@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: PádelID
-  version: 0.4.0
+  version: 0.5.0
 paths:
   /health/:
     get:
@@ -2307,6 +2307,1057 @@ paths:
                   format: uuid
               required:
               - action
+  /api/v1/org/competitions/{pk}/group-preview:
+    get:
+      summary: Consultar padrón confirmado por competencia
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pairs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        members:
+                          type: array
+                          items:
+                            type: string
+                        member_ids:
+                          type: array
+                          items:
+                            type: integer
+                  inconsistent_entries:
+                    type: array
+                    items:
+                      type: integer
+                  version:
+                    type: integer
+                  published:
+                    type: boolean
+                  formats:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        label:
+                          type: string
+                  courts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        court_id:
+                          type: integer
+                        court__name:
+                          type: string
+                  matches:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        number:
+                          type: integer
+                        state:
+                          type: string
+                        version:
+                          type: integer
+                        left_id:
+                          type: integer
+                        right_id:
+                          type: integer
+                  structure:
+                    type: object
+                    nullable: true
+    post:
+      summary: Previsualizar grupos y cruces
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  algorithm_version:
+                    type: integer
+                  seed:
+                    type: integer
+                  groups:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        number:
+                          type: integer
+                        entries:
+                          type: array
+                          items:
+                            type: integer
+                        matches:
+                          type: array
+                          items:
+                            type: array
+                            items:
+                              type: integer
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  algorithm_version:
+                    type: integer
+                  seed:
+                    type: integer
+                  groups:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        number:
+                          type: integer
+                        entries:
+                          type: array
+                          items:
+                            type: integer
+                        matches:
+                          type: array
+                          items:
+                            type: array
+                            items:
+                              type: integer
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                minimum:
+                  type: integer
+                preferred:
+                  type: integer
+                  enum:
+                  - 3
+                  - 4
+                qualifying:
+                  type: integer
+                seed:
+                  type: integer
+                seeded:
+                  type: array
+                  items:
+                    type: integer
+                groups:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      type: integer
+  /api/v1/org/competitions/{pk}/groups:
+    get:
+      summary: Consultar estructura vigente
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: integer
+                  published:
+                    type: boolean
+                  structure:
+                    type: object
+                    properties: {}
+    post:
+      summary: Guardar borrador o publicar grupos
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: integer
+                  published:
+                    type: boolean
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: integer
+                  published:
+                    type: boolean
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                minimum:
+                  type: integer
+                preferred:
+                  type: integer
+                  enum:
+                  - 3
+                  - 4
+                qualifying:
+                  type: integer
+                seed:
+                  type: integer
+                seeded:
+                  type: array
+                  items:
+                    type: integer
+                groups:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      type: integer
+                expected_version:
+                  type: integer
+                key:
+                  type: string
+                  format: uuid
+                publish:
+                  type: boolean
+                format_revision:
+                  type: integer
+                knockout_format:
+                  type: integer
+                  minimum: 1
+  /api/v1/org/competitions/{pk}/bracket:
+    post:
+      summary: Sortear y editar llave antes de publicarla
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  positions:
+                    type: array
+                    items:
+                      type: integer
+                  rounds:
+                    type: array
+                    items:
+                      type: array
+                      items:
+                        type: object
+                        properties: {}
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  positions:
+                    type: array
+                    items:
+                      type: integer
+                  rounds:
+                    type: array
+                    items:
+                      type: array
+                      items:
+                        type: object
+                        properties: {}
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key:
+                  type: string
+                  format: uuid
+                publish:
+                  type: boolean
+                seed:
+                  type: integer
+                minimum:
+                  type: integer
+                format_revision:
+                  type: integer
+                positions:
+                  type: array
+                  items:
+                    type: integer
+                    nullable: true
+                bye_entries:
+                  type: array
+                  items:
+                    type: integer
+                expected_version:
+                  type: integer
+                seeded:
+                  type: array
+                  items:
+                    type: integer
+  /api/v1/org/competitions/{pk}/finish:
+    post:
+      summary: Consolidar campeón y subcampeón
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  champion:
+                    type: integer
+                  runner_up:
+                    type: integer
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  champion:
+                    type: integer
+                  runner_up:
+                    type: integer
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+  /api/v1/org/competitions/{pk}/groups/{number}/decision:
+    post:
+      summary: Resolver un empate residual con motivo
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: path
+        name: number
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entries:
+                    type: array
+                    items:
+                      type: integer
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entries:
+                    type: array
+                    items:
+                      type: integer
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                entries:
+                  type: array
+                  items:
+                    type: integer
+                reason:
+                  type: string
+  /api/v1/org/competitions/{pk}/matches/{number}:
+    post:
+      summary: Registrar una revisión de partido
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: path
+        name: number
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: integer
+                  state:
+                    type: string
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: integer
+                  state:
+                    type: string
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key:
+                  type: string
+                  format: uuid
+                action:
+                  type: string
+                  enum:
+                  - start
+                  - sets
+                  - finish
+                  - suspend
+                  - resume
+                  - restart
+                  - cancel
+                  - walkover
+                  - retire
+                  - correct
+                expected_version:
+                  type: integer
+                sets:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      type: integer
+                side:
+                  type: integer
+                reason:
+                  type: string
+                award:
+                  type: string
+                unfinished:
+                  type: array
+                  items:
+                    type: integer
+                court:
+                  type: integer
+                tiebreaks:
+                  type: object
+                  additionalProperties:
+                    type: array
+                    items:
+                      type: integer
+  /api/v1/org/competitions/{pk}/replacements:
+    post:
+      summary: Proponer sustitución
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key:
+                  type: string
+                  format: uuid
+                member:
+                  type: integer
+                incoming:
+                  type: integer
+                injury:
+                  type: boolean
+                refer_fiscal:
+                  type: boolean
+                reason:
+                  type: string
+  /api/v1/replacements/{pk}/accept:
+    post:
+      summary: Registrar consentimiento o dictamen fiscal
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  applied:
+                    type: boolean
+        '409':
+          description: Versión obsoleta o dependencia bloqueada
+        '201':
+          description: Revisión creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  applied:
+                    type: boolean
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+  /api/v1/admin/result-corrections:
+    get:
+      summary: Consultar expedientes de corrección crítica
+      security:
+      - session: []
+      parameters: []
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    match_id:
+                      type: integer
+                    version:
+                      type: integer
+                    proposed:
+                      type: object
+                      properties: {}
+                    reason:
+                      type: string
+                    created_at:
+                      type: string
+                    actor_id:
+                      type: integer
+                    decision__reason:
+                      type: string
+                      nullable: true
+  /api/v1/players/{pk}/history:
+    get:
+      summary: Consultar historial deportivo registrado
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    tournament:
+                      type: string
+                    competition:
+                      type: integer
+                    category:
+                      type: string
+                    round:
+                      type: integer
+                    group:
+                      type: integer
+                    started_at:
+                      type: string
+                    state:
+                      type: string
+                    won:
+                      type: boolean
+                    sets:
+                      type: array
+                      items:
+                        type: array
+                        items:
+                          type: integer
+                    partner:
+                      type: array
+                      items:
+                        type: string
+                    opponents:
+                      type: array
+                      items:
+                        type: string
+                    substitution:
+                      type: boolean
+                    title:
+                      type: string
+                      nullable: true
+  /api/v1/tournaments/{pk}/results:
+    get:
+      summary: Consultar resultados deportivos publicados
+      security: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Consulta o comando aceptado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tournament:
+                    type: integer
+                  state:
+                    type: string
+                  competitions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        champion:
+                          type: integer
+                          nullable: true
+                        runner_up:
+                          type: integer
+                          nullable: true
+                        groups:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              number:
+                                type: integer
+                              complete:
+                                type: boolean
+                              table:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    entry:
+                                      type: integer
+                                    won:
+                                      type: integer
+                                    lost:
+                                      type: integer
+                                    played:
+                                      type: integer
+                                    position:
+                                      type: integer
+                                      nullable: true
+                                    sets_for:
+                                      type: integer
+                                    sets_against:
+                                      type: integer
+                                    games_for:
+                                      type: integer
+                                    games_against:
+                                      type: integer
+                                    set_diff:
+                                      type: integer
+                                    game_diff:
+                                      type: integer
+                                    qualified:
+                                      type: boolean
+                                      nullable: true
+                        matches:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              number:
+                                type: integer
+                              version:
+                                type: integer
+                              group:
+                                type: integer
+                                nullable: true
+                              round:
+                                type: integer
+                                nullable: true
+                              left:
+                                type: integer
+                                nullable: true
+                              right:
+                                type: integer
+                                nullable: true
+                              left_source:
+                                type: integer
+                                nullable: true
+                              right_source:
+                                type: integer
+                                nullable: true
+                              state:
+                                type: string
+                              winner:
+                                type: integer
+                                nullable: true
+                              sets:
+                                type: array
+                                items:
+                                  type: array
+                                  items:
+                                    type: integer
+                              award:
+                                type: string
+                                nullable: true
+                              names:
+                                type: array
+                                items:
+                                  type: array
+                                  items:
+                                    type: string
+                                nullable: true
+                              unfinished:
+                                type: array
+                                items:
+                                  type: integer
+                                nullable: true
+                              tiebreaks:
+                                type: object
+                                additionalProperties:
+                                  type: array
+                                  items:
+                                    type: integer
+  /api/v1/replacements:
+    get:
+      summary: Sustituciones pendientes para el jugador o fiscal activo
+      security:
+      - session: []
+      parameters: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    tournament:
+                      type: string
+                    outgoing:
+                      type: string
+                    incoming:
+                      type: string
+                    partner:
+                      type: string
+  /api/v1/players/me/competitions:
+    get:
+      summary: Competencias del jugador activo
+      security:
+      - session: []
+      parameters: []
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  player:
+                    type: integer
+                  competitions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        tournament:
+                          type: integer
+                        name:
+                          type: string
+                        category:
+                          type: string
+                        entries:
+                          type: array
+                          items:
+                            type: integer
+  /api/v1/admin/result-corrections/{pk}/uphold:
+    post:
+      summary: Ratificar resultado vigente con motivo
+      security:
+      - session: []
+      parameters:
+      - in: path
+        name: pk
+        required: true
+        schema:
+          type: integer
+      - in: header
+        name: X-CSRFToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Operación realizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  reason:
+                    type: string
+        '400':
+          description: Datos o transición inválidos
+        '403':
+          description: Rol o CSRF inválidos
+        '404':
+          description: Recurso fuera del alcance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
 components:
   schemas:
     EntryResult:

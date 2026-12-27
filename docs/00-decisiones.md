@@ -143,3 +143,21 @@ P02 · Una resolución provisional deja a la pareja a la espera de la decisión 
 P03 · Ambos integrantes tienen 24 horas para aceptar una propuesta de otra competencia. El organizador puede registrar una aceptación recibida por WhatsApp. Se conserva quién prestó cada consentimiento y quién lo registró, sin copiar la conversación privada.
 
 Las aclaraciones anteriores sustituyen para F3 la propuesta 69 y las interpretaciones previas de P02/P03 sobre edición, fiscalización, reconfirmación y liberación de cupos. El tratamiento contable de importes parciales o tardíos, comprobantes y devoluciones permanece en F4.
+
+### Aclaraciones deportivas de Fase 5 · 26/12/2026
+- CONFIRMADO por el usuario. El set ordinario se gana al llegar a seis games. Desde 5–5 se gana al llegar a siete. P04 mantiene pendiente la mecánica del 6–6 y los formatos por fase.
+- CONFIRMADO por el usuario. Si hay lesión durante el partido que impide continuar, pierde la pareja lesionada. P04 mantiene pendiente el cómputo de sets/games. P05 mantiene pendientes las condiciones para incorporar un reemplazo posterior.
+- CONFIRMADO por el usuario. En 6–6 se juega tie-break a siete puntos con diferencia de dos; el ganador registra el set 7–6.
+- CONFIRMADO. Gana quien obtiene dos sets. Cada fase elige tercer set ordinario o super tie-break a diez puntos con diferencia de dos.
+- CONFIRMADO. Abandono por lesión: victoria a la rival; contabilizar sets completados y todos los games efectivamente jugados. Mostrar la resolución a jugadores y organizador.
+- CONFIRMADO. WO por incomparecencia: el organizador elige entre acreditar dos sets sin games o dos sets por 6–0. Conservar la elección y distinguir la adjudicación de un resultado jugado.
+- CONFIRMADO. El organizador fija el mínimo de parejas al armar cada competencia y elige sus cabezas de serie.
+- CONFIRMADO. El organizador asigna los pases libres en la vista previa.
+- CONFIRMADO. Tras la derrota por lesión, el sustituto puede disputar el siguiente partido con aprobación de la organización y fiscalización si corresponde; puede haber sido eliminado de la competencia. La expectativa de un solo cambio no establece un límite obligatorio.
+- CONFIRMADO. Cruces desde grupos por sorteo inicial de posiciones clasificatorias (ejemplo 1A–2B y 2A–1B), con diagrama editable por el organizador durante el armado. El ejemplo no fija un patrón universal.
+- CONFIRMADO. El super tie-break cuenta un set y cada punto cuenta como un game para la diferencia (10–8 suma diez y ocho respectivamente).
+- CONFIRMADO. En cada sustitución consienten el integrante que continúa y el sustituto. Se repite la revisión de organización y, cuando corresponde, del fiscal. Un segundo reemplazo sigue el mismo flujo.
+- CONFIRMADO. Si una corrección afecta un partido dependiente iniciado, abrir expediente para resolución administrativa caso por caso y conservar visible el resultado vigente.
+- CONFIRMADO. En empate inicial de dos parejas cuenta la victoria por WO para el enfrentamiento directo.
+- CONFIRMADO. En empate múltiple inicial se sigue de diferencia de sets a diferencia de games aunque queden dos parejas; no se reaplica el directo.
+- CONFIRMADO. Si el administrador no ratifica el resultado y ya se disputó un partido dependiente, la intervención extraordinaria queda para una decisión posterior. Mantener expediente abierto, marcador vigente y cierre bloqueado.
