@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { post } from "../services/tournaments";
 
 export type MatchRow = {
+  round?: number | null;
   number: number;
   state: string;
   version: number;

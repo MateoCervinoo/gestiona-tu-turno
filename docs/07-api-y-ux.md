@@ -38,3 +38,10 @@ Cada pantalla tiene loading, vacío, error, sin permisos, conflicto concurrente,
 
 ## Integración React
 React Router separa rutas públicas y paneles autenticados; guards son UX, no autorización. Cliente central usa credenciales de mismo origen y header CSRF, normaliza errores y cancela peticiones obsoletas. TanStack Query mantiene caché por recurso y alcance; limpiar al cerrar sesión o cambiar organización/rol. No persistir caché privada en localStorage. Formularios accesibles, manejo de 409 con recarga y revisión explícita; no reintentar mutaciones financieras automáticamente sin idempotencia. La SPA no decide elegibilidad, saldo ni posiciones oficiales. OpenAPI excluye campos internos de esquemas públicos.
+
+### Contrato implementado de Fase 6
+La ruta privada de organización es `/api/v1/org/tournaments/{pk}/schedule`. GET devuelve recursos de edición, partidos, versión e historial. POST recibe un comando explícito con versión, reglas, franjas, bloqueos y asignaciones. La huella de entradas se comprueba al validar y publicar. La propuesta y el guardado admiten pendientes. La publicación requiere que todos los partidos tengan horario y que existan los cruces eliminatorios. La sesión del organizador debe pertenecer a la organización del torneo. Una versión obsoleta responde 409. Ver los DTO en openapi.yaml.
+
+El calendario personal en `/api/v1/players/me/schedule` consulta el contexto jugador. El explorador consulta `/api/v1/tournaments/{pk}/schedule` y solo recibe versiones oficiales. Para reservar cruces, el organizador envía posiciones de grupo y pases libres a `/api/v1/org/competitions/{pk}/group-slots`.
+
+POST `/api/v1/org/tournaments/{pk}/schedule/extensions` registra una cancha, inicio, fin, motivo y UUID. La operación crea una franja oficial, verifica la apertura y reserva de la cancha, agrega la opción al final de la disponibilidad y avisa a participantes confirmados. Repetir el mismo comando conserva el registro. GET del cronograma privado con `?version=N` devuelve asignaciones de esa publicación, actor y motivo.

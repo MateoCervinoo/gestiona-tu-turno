@@ -15,10 +15,10 @@ def deliver(pk):
         return False
     try:
         sent = send_mail(
-            "Inscripción al torneo",
+            "Cronograma del torneo" if item.notice.recipient_id else "Inscripción al torneo",
             item.message,
             settings.DEFAULT_FROM_EMAIL,
-            [item.notice.participant.email],
+            [item.notice.recipient.user.email if item.notice.recipient_id else item.notice.participant.email],
         )
     except (OSError, SMTPException):
         return False

@@ -16,6 +16,8 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--payments", action="store_true")
         parser.add_argument("--competitions", action="store_true")
+        parser.add_argument("--schedules", action="store_true")
+        parser.add_argument("--schedule-examples", action="store_true")
         parser.add_argument("--registrations", action="store_true")
 
     @transaction.atomic
@@ -77,4 +79,12 @@ class Command(BaseCommand):
             seed_competitions(accounts)
             seed_played_competition(accounts)
             seed_injury_example(accounts)
+        if options.get("schedules") or options.get("schedule_examples"):
+            from apps.tournaments.dev_schedules import seed_schedules
+
+            seed_schedules(accounts)
+            if options.get("schedule_examples"):
+                from apps.tournaments.dev_schedules import seed_schedule_examples
+
+                seed_schedule_examples(accounts)
         self.stdout.write("Datos ficticios disponibles.")

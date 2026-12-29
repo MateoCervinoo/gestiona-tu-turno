@@ -70,3 +70,10 @@ button:disabled { opacity: .65; }
 .sport-bracket details { border: 1px solid #9bb8ad; border-radius: .4rem; padding: .65rem; margin: .5rem 0; }
 .sport-bracket details p { margin: .5rem 0; font-size: 1rem; }
 @media (max-width: 36rem) { .sport-bracket > section { min-width: 10rem; } }
+
+main.planner { max-width: 100%; }
+.planner section { border-top: 1px solid currentColor; padding-block: .5rem; }
+.schedule-grid { overflow-x: auto; margin-block: 1rem; }
+.schedule-grid table { width: 100%; border-collapse: collapse; }
+.schedule-grid th, .schedule-grid td { border: 1px solid #b8c8c1; padding: .65rem; text-align: left; vertical-align: top; min-width: 9rem; }
+.schedule-grid thead { background: #eaf2ee; color: #163b2c; }

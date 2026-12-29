@@ -1,3 +1,4 @@
+import { PublishedSchedule } from "./PublishedSchedule";
 import { useEffect, useState } from "react";
 import { apiRequest } from "../services/accounts";
 import { post } from "../services/tournaments";
@@ -126,6 +127,7 @@ export function PlayerCompetition() {
   return (
     <main>
       <h1>Mis competencias</h1>
+      <PublishedSchedule />
       {error && <p role="alert">{error}</p>}
       {data && (
         <>

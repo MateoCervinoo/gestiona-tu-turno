@@ -334,7 +334,8 @@ def test_correction_propagates_only_before_descendant_starts(season):
 
 
 @pytest.mark.django_db
-def test_group_ties_block_publication_until_documented(season):
+@pytest.mark.parametrize("reserve_slots", [False, True])
+def test_group_ties_block_publication_until_documented(season, reserve_slots):
     api, _, comp, _ = season
     base = f"/api/v1/org/competitions/{comp.pk}"
     assert (
@@ -352,7 +353,13 @@ def test_group_ties_block_publication_until_documented(season):
         == 201
     )
     matches = CompetitiveMatch.objects.filter(draw__competition=comp)
-    for match in matches.order_by("number"):
+    reserved_ids = []
+    if reserve_slots:
+        positions = [[1,1], None, [2,1], None, [3,1], [1,2], [2,2], [3,2]]
+        assert post(api, base + "/group-slots", positions=positions).status_code == 201
+        reserved_ids = list(matches.filter(round__isnull=False).order_by("number").values_list("pk",flat=True))
+        assert len(reserved_ids) == 5
+    for match in matches.filter(group__isnull=False).order_by("number"):
         side = 0 if match.group == 1 and match.number == 2 else 1
         assert (
             post(
@@ -393,6 +400,8 @@ def test_group_ties_block_publication_until_documented(season):
         == 201
     )
     assert matches.filter(round__isnull=False).count() == 5
+    if reserve_slots:
+        assert reserved_ids == list(matches.filter(round__isnull=False).order_by("number").values_list("pk",flat=True))
 
 
 @pytest.mark.django_db

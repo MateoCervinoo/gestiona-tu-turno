@@ -233,3 +233,33 @@ class CorrectionDecision(models.Model):
     actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
     reason = models.CharField(max_length=500)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class GroupSlotPlan(models.Model):
+    resolved = models.BooleanField(default=False)
+    draw = models.OneToOneField(DrawRevision, on_delete=models.PROTECT, related_name="slot_plan")
+    positions = models.JSONField()
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ScheduleRevision(models.Model):
+    tournament = models.ForeignKey(Tournament, on_delete=models.PROTECT, related_name="schedules")
+    version = models.PositiveIntegerField()
+    official = models.BooleanField(default=False)
+    settings = models.JSONField()
+    assignments = models.JSONField()
+    reason = models.CharField(max_length=500, blank=True)
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["tournament", "version"], name="schedule_revision_version")]
+
+
+class ScheduleExtension(models.Model):
+    window = models.OneToOneField(PublishedWindow, on_delete=models.PROTECT, related_name="extension")
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    reason = models.CharField(max_length=500)
+    key = models.UUIDField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)

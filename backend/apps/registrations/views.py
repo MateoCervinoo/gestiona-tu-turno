@@ -157,7 +157,7 @@ class Entries(APIView):
                     ],
                     "notices": list(
                         Notice.objects.filter(
-                            participant__entry=e, participant__email=request.user.email
+                            Q(participant__email=request.user.email, recipient__isnull=True) | Q(recipient__user=request.user), participant__entry=e
                         )
                         .order_by("-pk")
                         .values_list("event", flat=True)

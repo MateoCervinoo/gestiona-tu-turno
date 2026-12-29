@@ -17,6 +17,12 @@ from .standings import Outcome, standings
 from .views import effective_state
 
 
+def bracket_defined(draw):
+    if hasattr(draw, "slot_plan"):
+        return draw.slot_plan.resolved
+    return draw.matches.filter(round__isnull=False).exists()
+
+
 def group_table(draw, group):
     matches = list(
         draw.matches.filter(group=group["number"]).prefetch_related("revisions")
@@ -79,7 +85,7 @@ class Elimination(GroupPreview):
             return error(409, "stale_draw", "Revisá la última versión del cuadro.")
         if effective_state(comp.tournament) not in ("REGISTRATION_CLOSED", "IN_PROGRESS"):
             raise serializers.ValidationError("Se requieren inscripciones cerradas.")
-        if published and published.matches.filter(round__isnull=False).exists():
+        if published and bracket_defined(published):
             return error(409, "bracket_locked", "El cuadro ya fue publicado.")
         origins = {}
         if published:
@@ -112,6 +118,13 @@ class Elimination(GroupPreview):
                 "Revisá los cabezas de serie de la llave."
             )
         positions = data.get("positions")
+        if published and hasattr(published, "slot_plan"):
+            from .group_slots import resolve_group_slots
+
+            reserved = resolve_group_slots(published.slot_plan.positions, origins)
+            if positions is not None and positions != reserved:
+                raise serializers.ValidationError("El orden debe respetar los cruces por grupo.")
+            positions = reserved
         if positions is None:
             byes = data["bye_entries"]
             capacity = 1 << (len(entries) - 1).bit_length()
@@ -169,7 +182,7 @@ class Elimination(GroupPreview):
         )
         if data["publish"]:
             draw = published or revision
-            offset = draw.matches.count()
+            offset = draw.matches.filter(round__isnull=True).count()
             sources = {}
             for stage, ties in enumerate(rounds, 1):
                 for tie in ties:
@@ -180,14 +193,19 @@ class Elimination(GroupPreview):
                         else:
                             slots[name + "_source"] = sources[slot.identifier]
                     ready = "left_id" in slots and "right_id" in slots
-                    sources[tie.identifier] = CompetitiveMatch.objects.create(
+                    sources[tie.identifier], _ = CompetitiveMatch.objects.update_or_create(
                         draw=draw,
-                        round=stage,
                         number=offset + tie.identifier,
-                        format=rule,
-                        state="READY" if ready else "WAITING_PARTICIPANTS",
-                        **slots,
+                        defaults=dict(round=stage, format=rule,
+                                      state="READY" if ready else "WAITING_PARTICIPANTS", **slots),
                     )
+            if hasattr(draw, "slot_plan"):
+                draw.slot_plan.resolved = True
+                draw.slot_plan.save(update_fields=["resolved"])
+                from .schedule_notices import announce_match
+
+                for match in sources.values():
+                    announce_match(match, "qualified")
         return Response(structure, status=201)
 
 
@@ -200,7 +218,7 @@ class ResolveGroup(GroupPreview):
         group = next(
             (g for g in draw.structure.get("groups", []) if g["number"] == number), None
         )
-        if not group or draw.matches.filter(round__isnull=False).exists():
+        if not group or bracket_defined(draw):
             raise serializers.ValidationError(
                 "El grupo no está disponible para desempatar."
             )
@@ -277,3 +295,49 @@ class Finish(GroupPreview):
             tournament.version += 1
             tournament.save(update_fields=["state", "version"])
         return Response({"champion": final.winner_id, "runner_up": runner})
+
+
+class ReserveGroupSlots(GroupPreview):
+    """Fija la procedencia de cada posición de la futura llave."""
+    @transaction.atomic
+    def post(self, request, pk):
+        from .group_slots import validate_group_slots
+        from .models import GroupSlotPlan
+
+        competition = self.competition(request, pk)
+        Competition.objects.select_for_update().get(pk=pk)
+        draw = get_object_or_404(competition.draws, published=True)
+        groups = draw.structure.get("groups")
+        if not groups or bracket_defined(draw):
+            raise serializers.ValidationError("Se requieren grupos publicados sin llave.")
+        slots = serializers.ListField(
+            child=serializers.ListField(child=serializers.IntegerField(min_value=1),
+                                        min_length=2, max_length=2, allow_null=True)
+        ).run_validation(request.data.get("positions"))
+        try:
+            rounds = validate_group_slots(groups, draw.structure["qualifying"], [
+                tuple(slot) if slot else None for slot in slots
+            ])
+        except ValueError as exc:
+            raise serializers.ValidationError(str(exc)) from exc
+        plan, created = GroupSlotPlan.objects.get_or_create(
+            draw=draw, defaults={"positions": slots, "actor": request.user}
+        )
+        if plan.positions != slots:
+            return error(409, "slot_plan_exists", "Ya se definieron los cruces para esta llave.")
+        if created:
+            create_reserved_matches(draw, rounds)
+        return Response({"positions": plan.positions}, status=201 if created else 200)
+
+
+def create_reserved_matches(draw, rounds):
+    offset = draw.matches.filter(round__isnull=True).count()
+    sources = {}
+    for stage, ties in enumerate(rounds, 1):
+        for tie in ties:
+            sources[tie.identifier] = CompetitiveMatch.objects.create(
+                draw=draw, round=stage, number=offset + tie.identifier,
+                format_id=draw.structure["knockout_format"],
+                left_source=sources.get(tie.left.identifier) if tie.left.origin == "winner" else None,
+                right_source=sources.get(tie.right.identifier) if tie.right.origin == "winner" else None,
+            )

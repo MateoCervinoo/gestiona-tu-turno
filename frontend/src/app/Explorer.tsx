@@ -1,3 +1,4 @@
+import { PublishedSchedule } from "./PublishedSchedule";
 import { LiveResults } from "./LiveResults";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -143,7 +144,7 @@ export function Explorer() {
       {status ? (
         <p role="status">{status}</p>
       ) : id && items[0] ? (
-        <><TournamentDetail item={items[0]} /><LiveResults key={items[0].id} tournament={items[0].id} /></>
+        <><TournamentDetail item={items[0]} /><PublishedSchedule tournament={items[0].id} /><LiveResults key={items[0].id} tournament={items[0].id} /></>
       ) : (
         <>
           {items.length === 0 && (

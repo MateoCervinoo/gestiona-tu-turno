@@ -161,3 +161,11 @@ Las aclaraciones anteriores sustituyen para F3 la propuesta 69 y las interpretac
 - CONFIRMADO. En empate inicial de dos parejas cuenta la victoria por WO para el enfrentamiento directo.
 - CONFIRMADO. En empate múltiple inicial se sigue de diferencia de sets a diferencia de games aunque queden dos parejas; no se reaplica el directo.
 - CONFIRMADO. Si el administrador no ratifica el resultado y ya se disputó un partido dependiente, la intervención extraordinaria queda para una decisión posterior. Mantener expediente abierto, marcador vigente y cierre bloqueado.
+
+### Fase 6 · P06 · 27/12/2026
+CONFIRMADO por el usuario. Los bloques ofrecidos sin marcar siguen disponibles como último recurso. Ante igual cobertura, minimizar su uso antes de optimizar preferencias de horario o sede. Los horarios imposibles son restricciones obligatorias.
+CONFIRMADO por el usuario. Antes de definir las parejas clasificadas, el organizador establece los cruces por posición de grupo. La llave definitiva debe respetar ese orden.
+CONFIRMADO por el usuario. Un intervalo imposible se extiende a todas las canchas de esa sede. Para excluir ese horario en tres sedes hay que indicarlo en las tres.
+CONFIRMADO 28/12. Cada jugador disputa todos sus partidos de una misma fecha local en una sola sede, incluso entre competencias. Puede cambiar de sede entre fechas distintas.
+CONFIRMADO 28/12. Cuando cambia la fecha local y el jugador cambia de sede, el intervalo debe cubrir el descanso mínimo más el tiempo de traslado.
+CONFIRMADO 28/12. El organizador puede ampliar fechas y canchas del cronograma tras el inicio con motivo, auditoría y aviso oficial. La publicación de inscripción y sus condiciones originales se conservan.

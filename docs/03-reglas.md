@@ -32,3 +32,6 @@ RN05–07. La derivación ordinaria depende de la duda deportiva del organizador
 - RN13 admite sets ordinarios a seis, desde 5–5 a siete y en 6–6 tie-break a siete por dos. Gana dos sets. El tercero puede ser ordinario o super tie-break a diez por dos. Sus puntos se computan como games.
 - RN15 adjudica la victoria a la rival en caso de retiro por lesión. Se contabilizan sets completos y games efectivamente jugados. En WO el organizador acredita dos sets sin games o dos 6–0 y registra el motivo.
 - RN10 conserva integrantes efectivos. Cada reemplazo requiere consentimiento del sustituto y del compañero, aprobación de organización y fiscal cuando corresponda. Puede ingresar alguien eliminado. La intervención extraordinaria sobre dependencias disputadas se rige por F5-D01.
+
+RN14 · En una misma fecha local un jugador permanece en una sola sede. La restricción alcanza a los participantes posibles de los cruces y a las demás competencias del jugador.
+En fechas distintas, el cambio de sede requiere descanso más traslado. Si falta el tiempo de traslado aplicable, el validador informa el dato faltante.

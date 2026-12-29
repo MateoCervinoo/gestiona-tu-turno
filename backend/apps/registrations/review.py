@@ -74,7 +74,9 @@ def check_players(entry, players):
 
 
 def compatible_windows(entry):
-    windows = entry.publication.snapshot["windows"]
+    from .offered_windows import availability_windows
+
+    windows = availability_windows(entry.publication)
     possible = set(range(len(windows)))
     for member in entry.participants.all():
         prefs = member.availability.order_by("-pk").first()

@@ -111,3 +111,21 @@ Checkpoint de integración. Pytest 94/94 en PostgreSQL, incluidos sustitución c
 
 ## Entrega local · 27/12/2026
 La última tarea verificada fue F5-09. Consultar el inventario completo, las capturas, los comandos manuales y las limitaciones en docs/devlog/2026-12-27-fase-5.md. El índice estaba limpio al cerrar. Siguiente acción del usuario: revisar el diff local y versionarlo si corresponde. La fase de horarios requiere autorización separada.
+
+## Inicio Fase 6 · 27/12/2026
+F6-01 en curso en feat/fase-6 sobre 377d3cd. Inicio sin cambios locales ni staged. El historial incluye los cierres F0 a F5, incluida F2.5. Reutilizar CompetitiveMatch, PublishedWindow, CourtWindow, Opening, Availability y Replacement. Plan y criterios en TASKS.md. Siguiente acción: verificar regresión y construir validador independiente. P06 requiere aclarar los bloques sin marca. La publicación exige parámetros explícitos.
+Regresión de la base reconstruida: 97 pytest, 13 Vitest, lint, typecheck, build, checks Django y de migraciones aprobados. Chromium base: 5 aprobados y 6 omitidos por configuración local. Implementación de dominio en progreso. El usuario confirmó posiciones de grupo predefinidas por el organizador.
+
+## 28/12 · F6-05 EN CURSO
+Reconciliado feat/fase-6, HEAD 377d3cd e índice limpio. Hay tres migraciones locales 0010–0012, servicios de horarios, vistas React y cinco pruebas del dominio. Continuar con snapshots de recursos oficiales, validación final y cobertura PostgreSQL. Pendientes comprobaciones de concurrencia, seed, contrato, rendimiento, E2E e inventario. No hay evidencia de cierre del proceso de regresión iniciado al terminar la sesión anterior.
+Ejecutado test_schedule_workflow.py con publicación concurrente y aislamiento. Siguiente acción: verificar las reservas previas de grupos con el servicio real, snapshots ante cambios, rendimiento e interfaz completa.
+Última regresión recogida: 104 pytest en 80,39 s y los once E2E anteriores por lotes. Pendiente ejecutar sobre el último diff los E2E de programación, nuevos tests y migración registrations/0011. El optimizador conserva la heurística si termina el presupuesto de tres segundos; benchmark preliminar documentado en ADR 0009.
+
+Retoma de verificación · F6-07 EN CURSO. HEAD 377d3cd, índice vacío. Se conservan cambios locales de todas las sesiones, incluidos cuatro archivos de migración, el selector de competencias, el seed --schedule-examples y el recorrido Chromium de F6. El entorno efímero anterior ya no está disponible. Siguiente acción: comprobar el seed, repetir suite sobre revisión final y registrar capturas e inventario.
+RF17 incorpora ampliaciones autorizadas. La revisión actual incluye cinco archivos de migración. Ver docs/devlog/2026-12-28-fase-6.md para distinguir los 106 pytest anteriores de las pruebas posteriores a la ampliación.
+
+29/12 · Última acción pendiente de F6-07: registrar las verificaciones de entrega del impacto del borrador y reconciliar la selección Git con el inventario completo.
+
+## Entrega local de Fase 6 · 29/12/2026
+
+F6-01 a F6-07 completadas. Se preservaron los cambios de todas las sesiones en feat/fase-6 sobre 377d3cd. El informe docs/devlog/fase-6/entrega.md contiene mediciones, cinco migraciones, dependencias, recorridos manuales, capturas y comandos Git con 67 rutas verificadas. El corte completo del backend pasó 110 pytest en 98,44 s. En el checkout de entrega se repitieron las cinco integraciones del cronograma en 27,99 s, Ruff, Django check, comprobaciones de migraciones, typecheck, lint, 13 Vitest y build. Chromium de agenda aprobado y once recorridos anteriores aprobados por lotes. Git diff --check aprobado, índice vacío. Siguiente acción del usuario: revisar el informe y versionar manualmente. Fase 7 pendiente de autorización.

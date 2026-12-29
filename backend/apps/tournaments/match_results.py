@@ -216,6 +216,7 @@ class MatchCommand(APIView):
             if (
                 action == "correct"
                 and match.group
+                and (not hasattr(match.draw, "slot_plan") or match.draw.slot_plan.resolved)
                 and match.draw.matches.filter(round__isnull=False).exists()
             ):
                 from .elimination import group_table
@@ -286,6 +287,9 @@ class MatchCommand(APIView):
                     ):
                         child.state = "READY"
                     child.save(update_fields=[field, "state", "version"])
+                    from .schedule_notices import announce_match
+
+                    announce_match(child, "participants")
             match.winner_id = winner
         match.version += 1
         match.state = target
@@ -304,6 +308,10 @@ class MatchCommand(APIView):
             actor=request.user,
             reason=values.get("reason", ""),
         )
+        if action in ("suspend", "resume"):
+            from .schedule_notices import announce_match
+
+            announce_match(match, action)
         return Response({"version": match.version, "state": target})
 
 

@@ -53,3 +53,6 @@ P03–P06: tests dependientes de política se marcan explícitamente pendientes;
 - TC08–09 · Casos independientes, prohibición de autofiscalizar, notas versionadas, privacidad, apelación y consentimiento de cambio de competencia, incluido el registro individual por WhatsApp.
 - TC10 · Dos conexiones PostgreSQL compiten por el último lugar. Una prueba adicional aprueba en orden inverso y verifica la promoción por presentación original. La republicación conserva el cupo ocupado y requiere ambas aceptaciones.
 - TC29 · Preferencias individuales y solicitud tramitada por organizador, incluso con edición directa bloqueada. Vitest comprueba la acción habilitada según el corte. Playwright recorre dos consentimientos, disponibilidad y aprobación con sesiones independientes.
+
+### Fase 6
+TC17/18/29/30 se verifican en test_scheduling.py, test_schedule_workflow.py y test_schedule_performance.py. Cubren la frontera local de Córdoba, separación por sede, descanso más traslado, recursos discontinuos, propuestas completas y parciales, cortes de búsqueda, participante potencial, concurrencia de publicación y visibilidad pública. test_motor.py comprueba el mismo desempate con y sin reserva previa de posiciones y conserva los identificadores de los partidos. scheduling.spec.ts verifica la versión entre Guardar y Validar y la consulta personal desde móvil.

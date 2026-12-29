@@ -34,8 +34,9 @@ class Participant(models.Model):
 
 
 class Notice(models.Model):
+    recipient = models.ForeignKey("accounts.Player", null=True, on_delete=models.PROTECT)
     participant = models.ForeignKey(Participant, on_delete=models.PROTECT)
-    event = models.CharField(max_length=24)
+    event = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

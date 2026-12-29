@@ -168,3 +168,25 @@ La **Copa de grupos y llaves de prueba** queda preparada para realizar sorteos c
 4. Entrar como jugador en **Mis competencias**. Consultar los partidos y el historial. Usar la cuenta del organizador de la segunda organización para comprobar el aislamiento del padrón privado.
 5. En una llave en curso corregir el ganador de primera ronda antes de iniciar la siguiente. Verificar la nueva pareja en el cruce siguiente. Iniciar ese cruce y volver a solicitar la corrección. El marcador vigente se conserva y se abre expediente administrativo.
 6. Para el recorrido Chromium competitivo, configurar `E2E_COMPETITIONS_ORIGIN` con el origen de Vite y ejecutar `./node_modules/.bin/playwright test e2e/competition.spec.ts --workers=1` desde frontend.
+
+## Fase 6 · Programación de horarios y canchas
+
+En desarrollo local con las herramientas ficticias habilitadas según Fase 2.5, desde la raíz ejecutar:
+
+```sh
+docker compose up -d --build --wait
+docker compose exec -T backend python manage.py migrate --check
+docker compose exec -T backend python manage.py seed_dev_data --schedules --schedule-examples
+```
+
+El arranque de Compose aplica las migraciones locales. Para aplicarlas explícitamente se usa `docker compose exec -T backend python manage.py migrate --noinput`. El seed conserva borradores preexistentes. Se puede usar solo `--schedules` para crear los cuatro torneos sin cronograma y generar propuestas desde cero. Con `--schedule-examples` se agregan borradores y versiones oficiales a los escenarios nuevos. No se requieren nuevas variables de entorno de aplicación. El backend incorpora las dependencias fijadas en requirements.lock, con OR-Tools 9.15.6755.
+
+1. Ingresar como **organizador-1**, abrir **Programación de partidos** y elegir el torneo de ocho parejas. Revisar las franjas y el historial de publicaciones por demora, cancha fuera de servicio y lluvia. Abrir una versión para ver sus horarios anteriores.
+2. Elegir el torneo de 16 parejas. Inspeccionar sus sedes, competencias y bloqueos. Al configurar cada fase, ingresar duración, descanso, preparación y margen en minutos, y seleccionar las franjas. Al habilitar dos sedes, ingresar cada sentido de traslado. Generar el borrador de todas las competencias o proteger el trabajo de las otras mediante selección parcial.
+3. Filtrar el tablero por fecha, cancha, sede o competencia. Mover un partido en el editor, guardar y comprobar el horario local. Intentar solapar dos partidos en una cancha o mover a un jugador de sede en la misma fecha. El servidor debe rechazar el cambio. Bloquear una asignación válida y regenerar para comprobar que se conserva.
+4. Con 24 parejas se puede revisar una propuesta parcial. Con 32, el ejemplo de bloqueo de las franjas deja partidos pendientes. Habilitar nuevos intervalos, revisar preferencias o usar el editor. **Validar** y **Publicar** requieren que esté completa la estructura competitiva con todos los partidos asignados.
+5. Para ampliar los recursos, abrir **Recursos y parámetros → Ampliar recursos del cronograma**. Elegir cancha, indicar instantes con zona horaria dentro de la apertura de la sede y registrar el motivo. Confirmar la ampliación y elegir la franja para la fase correspondiente. El formulario de disponibilidad conserva los índices anteriores y agrega al final la nueva opción.
+6. En preparación competitiva, antes de conocer a los clasificados, fijar el orden por grupo y posición. Los ganadores posteriores conservan el identificador de los partidos reservados. Un cambio de condiciones exige revisar el borrador antes de publicar.
+7. Abrir el torneo de ocho parejas como visitante y abrir **Mis competencias** como **jugador-1** desde una segunda sesión. Comparar las fechas con las publicadas. Cambiar y guardar un borrador en el organizador, verificar que el visitante conserva la versión anterior y publicar expresamente con motivo para actualizarla.
+
+Para repetir las mediciones: `docker compose exec -T backend pytest -q -s tests/test_schedule_performance.py`. Para el recorrido del editor y cronograma móvil: desde frontend, con datos locales de ejemplo, `E2E_SCHEDULE_ORIGIN=http://localhost:5173 npm run e2e -- e2e/scheduling.spec.ts --workers=1`. La variable opcional `E2E_SCREENSHOTS_DIR` selecciona el directorio local de capturas.

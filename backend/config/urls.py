@@ -11,8 +11,14 @@ from apps.registrations.availability import ParticipantAvailability
 from apps.registrations.sporting import Records
 from apps.tournaments import rules, venues
 from apps.tournaments import views as tournaments
-from apps.tournaments.elimination import Elimination, Finish, ResolveGroup
+from apps.tournaments.elimination import (
+    Elimination,
+    Finish,
+    ReserveGroupSlots,
+    ResolveGroup,
+)
 from apps.tournaments.match_results import CorrectionQueue, MatchCommand, UpholdResult
+from apps.tournaments.official_schedule import OfficialSchedule, PersonalSchedule
 from apps.tournaments.preparation import GroupPreview, GroupStructure
 from apps.tournaments.replacements import (
     ProposeReplacement,
@@ -24,10 +30,18 @@ from apps.tournaments.result_views import (
     PlayerHistory,
     TournamentResults,
 )
+from apps.tournaments.schedule_extensions import ScheduleExtensions
+from apps.tournaments.schedule_views import Schedule
 
 handler404 = missing
 
+
 urlpatterns = [
+    path("api/v1/org/tournaments/<int:pk>/schedule/extensions", ScheduleExtensions.as_view()),
+    path("api/v1/players/me/schedule", PersonalSchedule.as_view()),
+    path("api/v1/org/tournaments/<int:pk>/schedule", Schedule.as_view()),
+    path("api/v1/tournaments/<int:pk>/schedule", OfficialSchedule.as_view()),
+    path("api/v1/org/competitions/<int:pk>/group-slots", ReserveGroupSlots.as_view(http_method_names=["post"])),
     path("api/v1/admin/result-corrections/<int:pk>/uphold", UpholdResult.as_view()),
     path("api/v1/players/me/competitions", MyCompetitions.as_view()),
     path("api/v1/replacements", ReplacementInbox.as_view()),
