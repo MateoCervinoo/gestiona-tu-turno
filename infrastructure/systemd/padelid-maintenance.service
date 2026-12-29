@@ -1,0 +1,15 @@
+[Unit]
+Description=Procesar invitaciones, reservas y avisos de PádelID
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=padelid
+WorkingDirectory=/opt/padelid/backend
+EnvironmentFile=/etc/padelid/backend.env
+ExecStart=/opt/padelid/venv/bin/python manage.py expire_invitations --settings=config.settings.prod
+ExecStart=/opt/padelid/venv/bin/python manage.py expire_payment_reservations --settings=config.settings.prod
+ExecStart=/opt/padelid/venv/bin/python manage.py deliver_payment_notices --settings=config.settings.prod
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077

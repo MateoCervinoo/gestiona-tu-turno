@@ -35,3 +35,8 @@ P04/P05: ver aclaraciones del usuario en docs/00-decisiones.md. Cada sustitució
 
 F6 · En una instancia grande el presupuesto de candidatos o el tiempo de tres segundos del solver pueden interrumpir la búsqueda. La interfaz muestra los pendientes y permite completar el borrador. Un resultado parcial factible no demuestra que el torneo sea inviable. El E2E de inscripción necesita una base ficticia aislada sin una inscripción previa de las mismas parejas. En lotes separados pasaron los once recorridos anteriores (incluido el reintento de inscripción en 10,4 s).
 Los cruces sin participantes definidos usan todos sus candidatos posibles. Esta política conservadora puede dejar horarios pendientes hasta resolver el grupo. Los tiempos de espera y el reparto entre canchas son objetivos heurísticos. Un torneo cuyos partidos ya se jugaron antes de contar con una primera publicación de cronograma necesita revisión histórica: el editor ordinario protege las actas y las asignaciones de los partidos iniciados.
+
+## Fase 7 · hallazgos abiertos
+
+- P1 · RF21/TC23. Falta acreditar un flujo de fusión con revisión de conflictos e historial conservado. P07 requiere definir tratamiento de solicitudes y retención antes del piloto.
+- P1 · Operación. Compose arranca Django con runserver. El workflow comprueba el sistema, pero el despliegue con servidor productivo y la ejecución periódica de vencimientos y correo están pendientes de validación.

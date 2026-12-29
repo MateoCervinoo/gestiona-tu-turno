@@ -190,3 +190,7 @@ El arranque de Compose aplica las migraciones locales. Para aplicarlas explícit
 7. Abrir el torneo de ocho parejas como visitante y abrir **Mis competencias** como **jugador-1** desde una segunda sesión. Comparar las fechas con las publicadas. Cambiar y guardar un borrador en el organizador, verificar que el visitante conserva la versión anterior y publicar expresamente con motivo para actualizarla.
 
 Para repetir las mediciones: `docker compose exec -T backend pytest -q -s tests/test_schedule_performance.py`. Para el recorrido del editor y cronograma móvil: desde frontend, con datos locales de ejemplo, `E2E_SCHEDULE_ORIGIN=http://localhost:5173 npm run e2e -- e2e/scheduling.spec.ts --workers=1`. La variable opcional `E2E_SCREENSHOTS_DIR` selecciona el directorio local de capturas.
+
+## Ensayos aislados de Fase 7
+
+Desde la raíz, con Docker Compose, OpenSSL, Node y Chromium de Playwright instalados, ejecutar `sh infrastructure/rehearsal.sh e2e` o `sh infrastructure/rehearsal.sh recovery`. Cada ejecución construye una pila de nombre aleatorio con secretos efímeros y volumen propio. El modo E2E prepara los escenarios por lotes; el de recuperación crea 500 perfiles ficticios, mide el listado público y compara una restauración completa. La limpieza retira únicamente esa pila. El puerto predeterminado es 15173 y se puede cambiar con REHEARSAL_PORT. Los resultados de referencia y limitaciones están en docs/13 a docs/16.

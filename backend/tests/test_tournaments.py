@@ -140,3 +140,13 @@ def test_concurrent_publication_retries_share_revision():
         futures = [pool.submit(publish) for _ in range(2)]
         assert [f.result(timeout=20) for f in futures] == [200, 200]
     assert Publication.objects.filter(tournament=t).count() == 1
+
+
+@pytest.mark.django_db
+def test_explorer_uses_one_query_for_published_snapshots(schedule_seed, django_assert_num_queries):
+    from rest_framework.test import APIClient
+
+    with django_assert_num_queries(1):
+        response = APIClient().get("/api/v1/tournaments")
+    assert response.status_code == 200
+    assert response.json()["count"] >= 4
