@@ -149,3 +149,29 @@ Checkpoint de integración. Pytest 94/94 en PostgreSQL, incluidos sustitución c
 | F5-08 | Paneles por rol, consulta pública, polling y cierre |
 | F5-09 | Seed repetido, regresión y reporte de entrega |
 La intervención extraordinaria que cambiaría un descendiente ya disputado sigue diferida por F5-D01.
+
+## Fase 6 · RF11/17, RN14
+| ID | Estado | Criterio de aceptación |
+|---|---|---|
+| F6-01 | Completada | Reconciliar fases 0–5 y repetir regresión local |
+| F6-02 | Completada | Validador independiente rechaza recursos incompatibles, ventanas, descansos, traslados y dependencias (TC17/29/30) |
+| F6-03 | Completada | Comparar CP-SAT y heurística con límites y mediciones para 8–32 parejas |
+| F6-04 | Completada | Adaptar partidos F5 y disponibilidad F3, incluidos participantes posibles y reemplazos |
+| F6-05 | Completada | Persistir borradores y publicar versiones completas con locks, avisos deduplicados y detección de datos obsoletos (TC18) |
+| F6-06 | Completada | Editor accesible con asignación, bloqueo, regeneración y vistas oficiales por rol |
+| F6-07 | Completada | Seed idempotente, regresión, E2E, contratos e inventario verificables |
+
+F6-02 EN CURSO. Primer corte: validación de intervalos y separación entre partidos usando minutos UTC y participantes posibles.
+
+F6-03/04/05 en curso. Primer servicio CP-SAT y adaptación de recursos. API de revisión y migraciones en verificación.
+
+## 28/12 · F6-05 EN CURSO
+Reconciliado feat/fase-6, HEAD 377d3cd e índice limpio. Hay tres migraciones locales 0010–0012, servicios de horarios, vistas React y cinco pruebas del dominio. Continuar con snapshots de recursos oficiales, validación final y cobertura PostgreSQL. Pendientes comprobaciones de concurrencia, seed, contrato, rendimiento, E2E e inventario. No hay evidencia de cierre del proceso de regresión iniciado al terminar la sesión anterior.
+F6-05 verificada parcialmente con dos publicaciones concurrentes, rechazo de parcial y proyecciones privada/pública. F6-06/07 EN CURSO.
+F6-01 completada con regresión previa reconstruida y Chromium por lotes. F6-02/03 verificadas parcialmente con medición de 15, 30, 46 y 62 partidos. F6-04/05/06/07 en integración final.
+
+Retoma de verificación · F6-07 EN CURSO. HEAD 377d3cd, índice vacío. Se conservan cambios locales de todas las sesiones, incluidos cuatro archivos de migración, el selector de competencias, el seed --schedule-examples y el recorrido Chromium de F6. El entorno efímero anterior ya no está disponible. Siguiente acción: comprobar el seed, repetir suite sobre revisión final y registrar capturas e inventario.
+
+29/12 · F6-07 EN CURSO. Cierre de la evidencia del último corte y del informe con todas las sesiones.
+
+29/12 · F6-01 a F6-07 completadas localmente. Evidencia, inventario de sesiones y comandos manuales en docs/devlog/fase-6/entrega.md. Índice vacío; revisión y versionado a cargo del usuario.

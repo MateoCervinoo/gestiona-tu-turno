@@ -119,3 +119,18 @@ Checkpoint de integración. Pytest 94/94 en PostgreSQL, incluidos sustitución c
 
 ## Entrega local de Fase 5 · 27/12/2026
 RF16/18/19 y sustitución de RF15. Fuente de cierre: docs/devlog/2026-12-27-fase-5.md. Cuatro migraciones 0006–0009. Ruff y checks Django aprobados, 97 pytest en PostgreSQL y una repetición específica de snapshot; 13 Vitest, lint, typecheck y build aprobados; nueve E2E anteriores y dos competitivos aprobados por lotes. Contrato contrastado con 64 rutas ordinarias. F5-D01 diferida por decisión del usuario. Cambios locales pendientes de Git manual.
+
+## Inicio Fase 6 · 27/12/2026
+F6-01 en curso en feat/fase-6 sobre 377d3cd. Inicio sin cambios locales ni staged. El historial incluye los cierres F0 a F5, incluida F2.5. Reutilizar CompetitiveMatch, PublishedWindow, CourtWindow, Opening, Availability y Replacement. Plan y criterios en TASKS.md. Siguiente acción: verificar regresión y construir validador independiente. P06 requiere aclarar los bloques sin marca. La publicación exige parámetros explícitos.
+
+## 28/12 · F6-05 EN CURSO
+Reconciliado feat/fase-6, HEAD 377d3cd e índice limpio. Hay tres migraciones locales 0010–0012, servicios de horarios, vistas React y cinco pruebas del dominio. Continuar con snapshots de recursos oficiales, validación final y cobertura PostgreSQL. Pendientes comprobaciones de concurrencia, seed, contrato, rendimiento, E2E e inventario. No hay evidencia de cierre del proceso de regresión iniciado al terminar la sesión anterior.
+28/12 · F6-05 parcial con TC17/18. 6 pruebas específicas aprobaron en PostgreSQL y CP-SAT. Se confirmó una sola sede por jugador y fecha local; ver docs/00-decisiones.md. F6-07 incorpora seed sintético de 8/16/24/32 parejas.
+28/12 · Suite intermedia 104 pytest aprobados. Consultas públicas y personales, reserva de cruces, generación e historial ya presentes. Continúa la verificación sobre el código actualizado.
+
+Retoma de verificación · F6-07 EN CURSO. HEAD 377d3cd, índice vacío. Se conservan cambios locales de todas las sesiones, incluidos cuatro archivos de migración, el selector de competencias, el seed --schedule-examples y el recorrido Chromium de F6. El entorno efímero anterior ya no está disponible. Siguiente acción: comprobar el seed, repetir suite sobre revisión final y registrar capturas e inventario.
+28/12 · La ampliación oficial de recursos fue confirmada e implementada con migración tournaments/0013. Checkpoint de entrega: verificar migraciones, repetición idempotente del seed, suite final y Chromium tras corregir una carrera en Guardar–Validar.
+
+## Entrega local de Fase 6 · 29/12/2026
+
+F6-01 a F6-07 completadas. Se preservaron los cambios de todas las sesiones en feat/fase-6 sobre 377d3cd. El informe docs/devlog/fase-6/entrega.md contiene mediciones, cinco migraciones, dependencias, recorridos manuales, capturas y comandos Git con 67 rutas verificadas. El corte completo del backend pasó 110 pytest en 98,44 s. En el checkout de entrega se repitieron las cinco integraciones del cronograma en 27,99 s, Ruff, Django check, comprobaciones de migraciones, typecheck, lint, 13 Vitest y build. Chromium de agenda aprobado y once recorridos anteriores aprobados por lotes. Git diff --check aprobado, índice vacío. Siguiente acción del usuario: revisar el informe y versionar manualmente. Fase 7 pendiente de autorización.

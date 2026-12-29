@@ -70,6 +70,7 @@ const actionLabels: Record<string, string> = {
   whatsapp_acceptance: "Aceptación por WhatsApp",
 };
 function noticeText(event: string) {
+  if (event.startsWith("schedule-")) return "Se publicó una actualización de tu cronograma.";
   const economic: Record<string, string> = {
     RECEIVED: "Comprobante recibido",
     PARTIAL: "Pago parcial validado",

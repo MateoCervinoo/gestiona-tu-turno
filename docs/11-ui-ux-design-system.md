@@ -23,3 +23,6 @@ Pagos aparece en los paneles de jugador, organizador y administrador. Las instru
 
 ### Fase 5
 Preparación competitiva se abre desde el contexto organizador. Elegir torneo y competencia antes de generar estructuras o registrar actas. Cada resolución excepcional conserva su etiqueta en la vista de resultados. Mis competencias y el perfil deportivo consultan los participantes efectivos. Los resultados públicos se actualizan cada ocho segundos mientras la vista está activa y conservan la última lectura ante un error.
+
+### Fase 6
+Programación muestra las canchas en columnas y los inicios en filas, en la zona horaria del torneo. Las celdas identifican competencia, ronda y bloqueo mediante texto. Los formularios permiten editar desde teclado o móvil. El historial abre asignaciones previas. El calendario público y el personal filtran fecha, sede y competencia y enlazan al mapa de la sede.

@@ -1,0 +1,12 @@
+# Motor de asignación de horarios
+Decisión de implementación para RF17, verificada en desarrollo local. Usar candidatos discretos derivados de ventanas y parámetros explícitos. CP-SAT permite una variable por candidato y restricciones de exclusión por recurso, más precedencias condicionales. La optimalidad se refiere exclusivamente a los candidatos evaluados. Un dominio truncado no demuestra inviabilidad del torneo.
+
+Comparar con una asignación voraz reproducible. La prioridad es maximizar partidos, minimizar participantes asignados en bloques sin marcar y luego minimizar preferencias incumplidas. Los coeficientes se derivan de cotas de la instancia. Un solo hilo de búsqueda y un límite que incluya la construcción del modelo evitan búsquedas indefinidas. Evaluar memoria y duración antes de decidir el modo de ejecución HTTP.
+
+Python 3.13 aparece entre las versiones soportadas y pip seleccionó la rueda Linux cp313 en la imagen del proyecto. Consultas: [PyPI](https://pypi.org/project/ortools/) y [estados del solver](https://developers.google.com/optimization/cp/cp_solver).
+
+Medición local preliminar en Docker/Python 3.13.11, incluyendo preparación de datos y validación independiente. Con 8 parejas se asignaron 15/15 en 0,329 s (7.429 restricciones). Con 16, 25/30 en 3,267 s (135.085). Con 24, 33/46 en 3,578 s (116.224). Con 32, 31/62 en 3,698 s (139.249). Los tres últimos conservaron un incumbente factible. Los dos mayores truncaron candidatos. La heurística produjo respectivamente 15, 25, 33 y 31 asignaciones en 0,002 a 0,030 s. La demostración de optimalidad de la primera instancia corresponde al dominio discretizado. Se mantiene una ejecución local acotada con un trabajador por búsqueda. La evaluación de capacidad de producción requiere medir concurrencia HTTP y memoria en su entorno.
+
+Los desempates del optimizador favorecen conservar las asignaciones oficiales y adelantar el último fin. La heurística usa la ocupación de cancha y los antecedentes de espera y sede para desempatar alternativas. Los objetivos operativos son criterios técnicos revisables y se aplican después de cobertura y preferencias. Una búsqueda con presupuesto agotado conserva un borrador válido y la publicación vuelve a evaluar las reglas.
+
+La medición del corte de entrega, con enumeración alternada entre franjas y canchas, está en [el informe de Fase 6](../devlog/fase-6/entrega.md). Las cifras anteriores documentan la evaluación preliminar.

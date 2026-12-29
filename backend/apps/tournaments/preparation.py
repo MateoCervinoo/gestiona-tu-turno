@@ -101,7 +101,7 @@ class GroupPreview(APIView):
                 "matches": list(
                     CompetitiveMatch.objects.filter(draw__competition=competition)
                     .order_by("number")
-                    .values("number", "state", "version", "left_id", "right_id")
+                    .values("number", "state", "version", "left_id", "right_id", "round")
                 ),
                 "formats": list(
                     current_rules()

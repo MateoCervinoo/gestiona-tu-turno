@@ -23,3 +23,6 @@ Precio pactado por publicación, instrucciones bancarias privadas, comprobantes,
 
 ## Fase 5 · Motor competitivo (desarrollo local)
 Sorteos y borradores por competencia, cuadros con pases libres, marcadores versionados, tablas, sustituciones con consentimiento, historial por participantes efectivos y consulta periódica de resultados. Migraciones tournaments 0006–0009. Datos de desarrollo con seed_dev_data --competitions.
+
+## Fase 6 · Programación de horarios
+Propuestas automáticas con validador de recursos y participantes, editor manual, cronograma personal y consulta pública. Las revisiones oficiales conservan la asignación anterior y distinguen un partido pendiente de una reserva eliminatoria. La disponibilidad imposible se aplica por sede. La programación exige una sola sede por jugador y fecha local y contempla descanso más traslado entre fechas.

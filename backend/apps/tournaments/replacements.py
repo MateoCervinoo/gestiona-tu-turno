@@ -227,6 +227,13 @@ class ReplacementConsent(APIView):
                     )
             change.applied_at = timezone.now()
             change.save(update_fields=["applied_at"])
+            from .schedule_notices import announce_match
+
+            upcoming = CompetitiveMatch.objects.filter(draw__competition=change.competition,
+                state__in=["READY", "WAITING_PARTICIPANTS"]).filter(
+                    Q(left_id=change.member.entry_id) | Q(right_id=change.member.entry_id))
+            for match in upcoming:
+                announce_match(match, f"replacement-{change.pk}", [(change.member, change.outgoing)])
         return Response({"applied": bool(change.applied_at)})
 
 

@@ -1,3 +1,4 @@
+import { Schedule } from "./app/Schedule";
 import { CorrectionCases } from "./app/CorrectionCases";
 import { PlayerCompetition, ReplacementList } from "./app/PlayerCompetition";
 import { GroupPreview } from "./app/GroupPreview";
@@ -35,6 +36,7 @@ createRoot(document.getElementById("root")!).render(
             </main>
           }
         />
+        <Route path="/programacion" element={<Schedule />} />
         <Route path="/competencias/preparar" element={<GroupPreview />} />
         <Route path="/mis-competencias" element={<PlayerCompetition />} />
         <Route path="/sustituciones" element={<ReplacementList />} />

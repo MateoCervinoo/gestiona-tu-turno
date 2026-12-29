@@ -1,3 +1,4 @@
+import { GroupReservations } from "./GroupReservations";
 import { useEffect, useState, type FormEvent } from "react";
 import { accountRequest, apiRequest, type Session } from "../services/accounts";
 import type { Named, Tournament } from "../services/tournaments";
@@ -115,6 +116,7 @@ function DrawForm({
     <section>
       {notice && <p role="status">{notice}</p>}
       {error && <p role="alert">{error}</p>}
+      {roster?.published && roster.structure?.groups && !roster.matches.some(m=>m.round) && <GroupReservations base={endpoint.replace("/group-preview","")} groups={roster.structure.groups} qualifying={roster.structure.qualifying} refresh={async()=>setRoster(await apiRequest<Roster>(endpoint))}/>}
       {roster && (
         <form onSubmit={draw} onChange={() => setPreview(undefined)}>
           <h2>Parejas habilitadas ({roster.pairs.length})</h2>

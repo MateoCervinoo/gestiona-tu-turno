@@ -23,6 +23,7 @@ const destinations = {
     ["Gestionar torneos", "/organizaciones/torneos"],
   ],
   organizer: [
+    ["Programación de partidos", "/programacion"],
     ["Preparación competitiva", "/competencias/preparar"],
     ["Pagos", "/pagos"],
     ["Inscripciones", "/inscripciones"],

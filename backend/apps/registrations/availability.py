@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from .invitations import active_role
 from .models import Availability, AvailabilityRequest, Entry, Participant
+from .offered_windows import availability_windows
 
 
 class Block(serializers.Serializer):
@@ -43,7 +44,7 @@ class ParticipantAvailability(APIView):
         return Response(
             {
                 "locked": bool(participant.entry.availability_locked_at),
-                "windows": snapshot["windows"],
+                "windows": availability_windows(participant.entry.publication),
                 "timezone": snapshot["timezone"],
                 "requests": list(
                     participant.availabilityrequest_set.filter(status="PENDING").values(
@@ -94,7 +95,7 @@ class ParticipantAvailability(APIView):
         data = Preferences(data=request.data)
         data.is_valid(raise_exception=True)
         blocks, clubs = data.validated_data["blocks"], data.validated_data["clubs"]
-        windows = entry.publication.snapshot["windows"]
+        windows = availability_windows(entry.publication)
         indices = [b["index"] for b in blocks]
         if len(set(indices)) != len(indices) or any(i >= len(windows) for i in indices):
             raise ValidationError("Elegí bloques publicados sin repetir.")

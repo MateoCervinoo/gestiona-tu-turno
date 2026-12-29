@@ -17,9 +17,9 @@ from .models import Entry, Notice, Participant, PaymentMail
 from .payment_mail import deliver
 
 
-def notify(participant, event, message, *, economic=False):
-    notice, created = Notice.objects.get_or_create(participant=participant, event=event)
-    if created and economic:
+def notify(participant, event, message, *, economic=False, recipient=None):
+    notice, created = Notice.objects.get_or_create(participant=participant, event=event, defaults={"recipient":recipient})
+    if created and (economic or recipient is not None):
         item = PaymentMail.objects.create(notice=notice, message=message)
         transaction.on_commit(lambda: deliver(item.pk), robust=True)
     elif created:
