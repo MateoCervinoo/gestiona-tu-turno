@@ -169,3 +169,7 @@ CONFIRMADO por el usuario. Un intervalo imposible se extiende a todas las cancha
 CONFIRMADO 28/12. Cada jugador disputa todos sus partidos de una misma fecha local en una sola sede, incluso entre competencias. Puede cambiar de sede entre fechas distintas.
 CONFIRMADO 28/12. Cuando cambia la fecha local y el jugador cambia de sede, el intervalo debe cubrir el descanso mínimo más el tiempo de traslado.
 CONFIRMADO 28/12. El organizador puede ampliar fechas y canchas del cronograma tras el inicio con motivo, auditoría y aviso oficial. La publicación de inscripción y sus condiciones originales se conservan.
+
+### P07 · Atención de solicitudes en el MVP
+
+CONFIRMADO. El jugador solicita cambios de datos por WhatsApp al organizador del torneo. El organizador deriva la solicitud a Administración, que gestiona la corrección y el cierre. La posible autogestión de algunos cambios por el jugador queda para una etapa futura. El plazo de conservación de los comprobantes sigue pendiente de evaluación.

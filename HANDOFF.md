@@ -129,3 +129,15 @@ RF17 incorpora ampliaciones autorizadas. La revisión actual incluye cinco archi
 ## Entrega local de Fase 6 · 29/12/2026
 
 F6-01 a F6-07 completadas. Se preservaron los cambios de todas las sesiones en feat/fase-6 sobre 377d3cd. El informe docs/devlog/fase-6/entrega.md contiene mediciones, cinco migraciones, dependencias, recorridos manuales, capturas y comandos Git con 67 rutas verificadas. El corte completo del backend pasó 110 pytest en 98,44 s. En el checkout de entrega se repitieron las cinco integraciones del cronograma en 27,99 s, Ruff, Django check, comprobaciones de migraciones, typecheck, lint, 13 Vitest y build. Chromium de agenda aprobado y once recorridos anteriores aprobados por lotes. Git diff --check aprobado, índice vacío. Siguiente acción del usuario: revisar el informe y versionar manualmente. Fase 7 pendiente de autorización.
+
+## Fase 7 · inicio en 1572e2e
+
+F7-01 en curso. feat/fase-7 inició limpia sobre el merge de F6. Registrar la salida final de pytest desde Compose y contrastar las pruebas con RF01–21. No usar la base local de trabajo para simulaciones mutables ni restauraciones.
+
+Checkpoint F7-01 completada. F7-02 en curso. La matriz preliminar está en docs/12. El build se controla en CI y la restauración mínima se verificó localmente. Continuar verificando RF21 y completar la simulación integral con Compose aislado.
+
+Repetir pytest con el código actualizado del explorador. El primer lote E2E completo detectó límites de acceso en el entorno de demostración; revisar resultados de los lotes aislados antes de cerrar 7.4.
+
+Retoma en 1572e2e. Se reconciliaron los cambios sin versionar y el índice vacío. La regresión del explorador pasó 111 pruebas en 97,25 s antes del cambio de dependencias. El nuevo contenedor pasó Ruff, check --deploy, checks de migraciones y gunicorn --check-config. El informe provisional docs/22 inventaría el conjunto de cambios. Pendientes RF21, simulaciones completas y aceptación operativa.
+
+P07 tiene canal y responsable operativo confirmados. Falta evaluar retención y completar revisión profesional.

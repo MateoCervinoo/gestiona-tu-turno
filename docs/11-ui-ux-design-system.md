@@ -26,3 +26,7 @@ Preparación competitiva se abre desde el contexto organizador. Elegir torneo y 
 
 ### Fase 6
 Programación muestra las canchas en columnas y los inicios en filas, en la zona horaria del torneo. Las celdas identifican competencia, ronda y bloqueo mediante texto. Los formularios permiten editar desde teclado o móvil. El historial abre asignaciones previas. El calendario público y el personal filtran fecha, sede y competencia y enlazan al mapa de la sede.
+
+### Fase 7 · navegación contextual
+
+La ruta activa del menú lateral usa aria-current, un borde y mayor peso tipográfico. El foco de teclado tiene contorno visible. Los paneles admiten hasta 96 rem de ancho en escritorio y los formularios conservan un ancho de lectura independiente. La cabecera y la portada comparten brandName en frontend/src/app/brand.ts y aceptan VITE_BRAND.

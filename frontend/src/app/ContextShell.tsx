@@ -1,5 +1,6 @@
+import { brandName } from "./brand";
 import { useEffect, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   accountRequest,
   reloadSession,
@@ -83,7 +84,7 @@ export function ContextShell({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="context-bar">
-        <a href="/panel">{import.meta.env.VITE_BRAND || "PádelID"}</a>
+        <a href="/panel">{brandName}</a>
         <label>
           Rol activo
           <select
@@ -129,14 +130,14 @@ export function ContextShell({ children }: { children: ReactNode }) {
       </header>
       <div className="context-layout">
         <nav aria-label="Menú lateral">
-          <a href="/panel">Mi panel</a>
+          <NavLink to="/panel">Mi panel</NavLink>
           {links.map(([label, path]) => (
-            <a key={path} href={path}>
+            <NavLink key={path} to={path}>
               {label}
-            </a>
+            </NavLink>
           ))}
-          <a href="/torneos">Explorar torneos</a>
-          <a href="/cuenta/login">Mi cuenta</a>
+          <NavLink to="/torneos">Explorar torneos</NavLink>
+          <NavLink to="/cuenta/login">Mi cuenta</NavLink>
         </nav>
         {!busy && (pathname === "/panel" ? dashboard : children)}
       </div>

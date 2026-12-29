@@ -134,3 +134,15 @@ Retoma de verificación · F6-07 EN CURSO. HEAD 377d3cd, índice vacío. Se cons
 ## Entrega local de Fase 6 · 29/12/2026
 
 F6-01 a F6-07 completadas. Se preservaron los cambios de todas las sesiones en feat/fase-6 sobre 377d3cd. El informe docs/devlog/fase-6/entrega.md contiene mediciones, cinco migraciones, dependencias, recorridos manuales, capturas y comandos Git con 67 rutas verificadas. El corte completo del backend pasó 110 pytest en 98,44 s. En el checkout de entrega se repitieron las cinco integraciones del cronograma en 27,99 s, Ruff, Django check, comprobaciones de migraciones, typecheck, lint, 13 Vitest y build. Chromium de agenda aprobado y once recorridos anteriores aprobados por lotes. Git diff --check aprobado, índice vacío. Siguiente acción del usuario: revisar el informe y versionar manualmente. Fase 7 pendiente de autorización.
+
+## Fase 7 · línea base
+
+Frontend local: typecheck y ESLint aprobados, 13 Vitest aprobados, build Vite aprobado con dos advertencias MODULE_LEVEL_DIRECTIVE de React Router. JavaScript 334,05 kB (99,65 kB gzip).
+
+La regresión actual en Compose pasó 110 pytest en 97,03 s, Ruff y checks de Django y migraciones. Chromium sin variables de escenarios pasó 5 y omitió 7. Control del artefacto Vite aprobado. Ver docs/12, 13, 15 y 16 para el alcance de la evidencia y los pendientes.
+
+Retoma en 1572e2e. Se reconciliaron los cambios sin versionar y el índice vacío. La regresión del explorador pasó 111 pruebas en 97,25 s antes del cambio de dependencias. El nuevo contenedor pasó Ruff, check --deploy, checks de migraciones y gunicorn --check-config. El informe provisional docs/22 inventaría el conjunto de cambios. Pendientes RF21, simulaciones completas y aceptación operativa.
+
+Ensayo actualizado completado con 500 jugadores. El explorador registró p95 de 21,4/75,5/1112,3 ms con 1/8/30 trabajadores. Restauración completa con controles coincidentes. Detalles en docs/13 y docs/16.
+
+P07 parcialmente resuelto. El jugador solicita cambios de datos por WhatsApp al organizador del torneo. El organizador deriva la solicitud a Administración, que gestiona la corrección y el cierre. La posible autogestión de algunos cambios por el jugador queda para una etapa futura. El plazo de conservación de los comprobantes sigue pendiente de evaluación.

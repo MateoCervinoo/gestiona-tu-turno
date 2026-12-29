@@ -175,3 +175,20 @@ Retoma de verificación · F6-07 EN CURSO. HEAD 377d3cd, índice vacío. Se cons
 29/12 · F6-07 EN CURSO. Cierre de la evidencia del último corte y del informe con todas las sesiones.
 
 29/12 · F6-01 a F6-07 completadas localmente. Evidencia, inventario de sesiones y comandos manuales en docs/devlog/fase-6/entrega.md. Índice vacío; revisión y versionado a cargo del usuario.
+
+## Fase 7 · validación integral
+
+|Tarea|Estado|Criterio de aceptación|
+|---|---|---|
+|F7-01 Línea base|Completada|Conciliar historial, ejecutar regresión y distinguir errores del entorno.|
+|F7-02 Auditoría 7.1|EN CURSO|Cada RF vinculado a servicio, prueba, resultado y acción en docs/12.|
+|F7-03 Interfaz 7.2|EN CURSO|Revisar rutas de cuatro roles en seis anchos y conservar evidencia visual.|
+|F7-04 Seguridad 7.3|EN CURSO|Verificar controles por recurso, archivos, aislamiento de herramientas locales y settings productivos.|
+|F7-05 Integridad y carga|EN CURSO|Medir operaciones concurrentes con PostgreSQL y distinguir población, concurrencia y percentiles.|
+|F7-06 Simulación 7.4|EN CURSO|Registrar pasos, resultados y bloqueos de A–G.|
+|F7-07 Demo y E2E|EN CURSO|Verificar idempotencia del seed y dieciséis recorridos reales en navegador.|
+|F7-08 Operación 7.5|EN CURSO|Verificar build, servicio, tareas periódicas y CI reproducible.|
+|F7-09 Recuperación y costos|EN CURSO|Restaurar datos y archivos ficticios, verificar contenido y presupuestar hosting.|
+|F7-10 Manuales y cierre|EN CURSO|Manuales por rol, inventario de privacidad, checklist, incidencias y dictamen sustentado.|
+
+F7-03 y F7-05 EN CURSO. Aceptación puntual del explorador: una lectura SQL para el listado público con varios torneos, conservando filtros, estados y snapshots. Aceptación visual parcial: portada y acceso en los seis anchos.

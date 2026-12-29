@@ -2,6 +2,7 @@ from datetime import date, datetime
 from uuid import UUID
 
 from django.db import transaction
+from django.db.models import OuterRef, Subquery
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers
@@ -38,7 +39,10 @@ def organizations(user):
 
 
 def deadline(tournament):
-    latest = tournament.publications.order_by("-pk").values_list("snapshot", flat=True).first()
+    if hasattr(tournament, "latest_snapshot"):
+        latest = tournament.latest_snapshot
+    else:
+        latest = tournament.publications.order_by("-pk").values_list("snapshot", flat=True).first()
     value = latest and latest.get("closes_at")
     return datetime.fromisoformat(value) if value else None
 
@@ -178,10 +182,13 @@ class Explorer(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, pk=None):
-        rows = Tournament.objects.exclude(state="DRAFT").order_by("name", "pk")
+        latest = Publication.objects.filter(tournament=OuterRef("pk")).order_by("-pk")
+        rows = Tournament.objects.exclude(state="DRAFT").annotate(
+            latest_snapshot=Subquery(latest.values("snapshot")[:1])
+        ).order_by("name", "pk")
         if pk is not None:
             t = get_object_or_404(rows, pk=pk)
-            return Response({**t.publications.latest("pk").snapshot, "state": effective_state(t)})
+            return Response({**t.latest_snapshot, "state": effective_state(t)})
         filters = request.query_params
         page = serializers.IntegerField(min_value=1).run_validation(filters.get("page", 1))
         if filters.get("date"):
@@ -192,7 +199,7 @@ class Explorer(APIView):
         matches = []
         facets = {"club": {}, "category": {}, "division": {}}
         for t in rows:
-            item = t.publications.latest("pk").snapshot
+            item = t.latest_snapshot
             for window in item["windows"]:
                 facets["club"][window["club"]] = window["club_name"]
             for entry in item["competitions"]:

@@ -26,3 +26,6 @@ Sorteos y borradores por competencia, cuadros con pases libres, marcadores versi
 
 ## Fase 6 · Programación de horarios
 Propuestas automáticas con validador de recursos y participantes, editor manual, cronograma personal y consulta pública. Las revisiones oficiales conservan la asignación anterior y distinguen un partido pendiente de una reserva eliminatoria. La disponibilidad imposible se aplica por sede. La programación exige una sola sede por jugador y fecha local y contempla descanso más traslado entre fechas.
+
+## Fase 7 en curso
+- Verificación del contenido del build de producción en CI y primer ensayo local de restauración lógica documentado en docs/16-backups-y-recuperacion.md.

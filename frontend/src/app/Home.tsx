@@ -1,3 +1,4 @@
+import { brandName } from "./brand";
 import { useEffect, useState } from "react";
 import { getHealth } from "../services/health";
 
@@ -17,7 +18,7 @@ export function Home() {
   }, [attempt]);
   return (
     <main>
-      <header>{import.meta.env.VITE_BRAND || "PádelID"}</header>
+      <header>{brandName}</header>
       <nav><a href="/torneos">Explorar torneos</a> · <a href="/cuenta/login">Ingresar</a></nav>
       <section>
         <h1>Estado del servicio</h1>

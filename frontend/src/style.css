@@ -77,3 +77,21 @@ main.planner { max-width: 100%; }
 .schedule-grid table { width: 100%; border-collapse: collapse; }
 .schedule-grid th, .schedule-grid td { border: 1px solid #b8c8c1; padding: .65rem; text-align: left; vertical-align: top; min-width: 9rem; }
 .schedule-grid thead { background: #eaf2ee; color: #163b2c; }
+
+.context-layout > nav a {
+  border-inline-start: .2rem solid transparent;
+  padding: .45rem .7rem;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+.context-layout > nav a[aria-current="page"] {
+  background: #e1ece5;
+  border-color: currentColor;
+  font-weight: 700;
+}
+:focus-visible { outline: .18rem solid #166144; outline-offset: .15rem; }
+.context-bar > label, form, label { min-width: 0; }
+.context-bar > label { max-width: 100%; }
+@media (min-width: 64rem) {
+  .context-layout > main { max-width: 96rem; }
+}
